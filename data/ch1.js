@@ -150,13 +150,14 @@ export const CH1 = {
           tocTitle: 'تعريفات النظام الموزع و Enslow',
           slides: 'Lec 1 · Slides 11–13',
           html: `
-            <p>أوردت المحاضرة عدة تعريفات رسمية متكاملة للنظام الموزع (<span class="en">Distributed System</span>):</p>
-            <ul>
-              <li><strong>تعريف <span class="en">Tanenbaum</span> الأشهر:</strong> مجموعة من الحواسيب المستقلة (<span class="en">Independent Computers</span>) التي تظهر لمستخدميها كحاسوب واحد فقط (<span class="en">Single Coherent System</span>).</li>
-              <li><strong>تعريف المؤسسات:</strong> عدد من الحواسيب المستقلة المترابطة التي تقدم خدمات لتلبية احتياجات معالجة المعلومات في المؤسسات الحديثة.</li>
-              <li><strong>تعريف التعاون المتوازي:</strong> مجموعة من المكونات المتصلة تتعاون معاً لإنجاز مهمة واحدة بالتوازي (<span class="en">In parallel</span>)، أو أجهزة مترابطة تتشارك البيانات والموارد.</li>
-              <li><strong>دور الـ <span class="en">Middleware</span> (سلايد 12):</strong> يتكون النظام من أجهزة مستقلة (<span class="en">Autonomous Hosts / Nodes</span> — قد تكون أجهزة عتاد أو عمليات برمجية) مرتبطة بشبكة ومزوّدة ببرمجية وسيطة (<span class="en">Distribution Middleware</span>) تمكّن المكونات من التنسيق ومشاركة الموارد ليراه المستخدم كنظام واحد متماسك (<span class="en">Single Integrated / Coherent System</span>).</li>
-            </ul>
+            <p>أوردت المحاضرة عدة تعريفات رسمية للنظام الموزع (<span class="en">Definition of a Distributed System</span> — سلايدات 11–12) بنصّها الأصلي:</p>
+            <ol class="v-list">
+              <li><span class="v-num">1</span><div><div class="ltr-box" style="font-family:'Inter',sans-serif;color:#93c5fd;font-weight:600;">A distributed system is a collection of independent computers that appear to the users of the system as a single computer.</div>مجموعة من الحواسيب المستقلة التي تظهر لمستخدمي النظام وكأنها حاسوب واحد فقط.</div></li>
+              <li><span class="v-num">2</span><div><div class="ltr-box" style="font-family:'Inter',sans-serif;color:#93c5fd;font-weight:600;">A number of interconnected autonomous computers that provide services to meet the information processing needs of modern enterprises.</div>عدد من الحواسيب المستقلة المترابطة التي تقدم خدمات لتلبية احتياجات معالجة المعلومات في المؤسسات الحديثة.</div></li>
+              <li><span class="v-num">3</span><div><div class="ltr-box" style="font-family:'Inter',sans-serif;color:#93c5fd;font-weight:600;">A group of connected components that are cooperating to perform a single task (in parallel).</div>مجموعة من المكونات المتصلة تتعاون معاً لإنجاز مهمة واحدة بالتوازي.</div></li>
+              <li><span class="v-num">4</span><div><div class="ltr-box" style="font-family:'Inter',sans-serif;color:#93c5fd;font-weight:600;">Interconnected devices that are sharing data and resources.</div>أجهزة مترابطة تتشارك البيانات والموارد.</div></li>
+              <li><span class="v-num">5</span><div><div class="ltr-box" style="font-family:'Inter',sans-serif;color:#93c5fd;font-weight:600;">A distributed system consists of a collection of autonomous computers (hosts) linked by a computer network and equipped with distributed system software (distribution middleware).</div>مجموعة حواسيب مستقلة (<span class="en">Autonomous Hosts / Nodes</span> — قد تكون أجهزة عتاد أو عمليات برمجية) مرتبطة بشبكة ومزوّدة ببرمجية وسيطة (<span class="en">Distribution Middleware</span>) تمكّن المكونات من التنسيق ومشاركة العتاد والبرمجيات والبيانات ليراه المستخدم كنظام واحد متماسك (<span class="en">Single Integrated / Coherent System</span>).</div></li>
+            </ol>
             <div class="formula-box">
               <div style="font-weight:700;color:#ddd6fe;margin-bottom:0.4rem;">تعريف إنسلو (<span class="en">Enslow's Definition</span> — سلايد 13):</div>
               <div class="ltr-box" style="font-weight:700;color:#fff;margin-bottom:0.5rem;">Distributed System = Distributed Hardware + Distributed Control + Distributed Data</div>
