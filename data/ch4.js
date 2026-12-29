@@ -33,6 +33,35 @@ export const CH4 = {
               </ul>
               <strong>هيكل المجدول (صورتا سلايد 6):</strong> <code>Consumers (Tasks)</code> ↔ <code>Scheduler (Task Queue + Scheduling Algorithm/Policies)</code> ↔ <code>Processor Queues → Processors (P1..Pm) / Resources</code>.
             </div>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 680 140" width="680">
+                <defs><marker id="schArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#38bdf8"/></marker></defs>
+                <text x="26" y="42" fill="#fde68a" font-size="11" font-weight="700">T1</text>
+                <text x="26" y="74" fill="#fde68a" font-size="11" font-weight="700">T2</text>
+                <text x="26" y="106" fill="#fde68a" font-size="11" font-weight="700">Tn</text>
+                <line x1="48" y1="38" x2="90" y2="62" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#schArr)"/>
+                <line x1="48" y1="70" x2="90" y2="70" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#schArr)"/>
+                <line x1="48" y1="102" x2="90" y2="78" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#schArr)"/>
+                <rect x="94" y="24" width="246" height="92" rx="10" fill="#0d1526" stroke="#3b82f6" stroke-width="1.6"/>
+                <text x="217" y="42" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle">Scheduler</text>
+                <rect x="108" y="52" width="96" height="48" rx="7" fill="#1e293b" stroke="#64748b"/><text x="156" y="80" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">Task Queue</text>
+                <line x1="204" y1="76" x2="224" y2="76" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#schArr)"/>
+                <rect x="228" y="52" width="100" height="48" rx="7" fill="#1e3a8a" stroke="#60a5fa"/><text x="278" y="73" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Scheduling</text><text x="278" y="88" fill="#bfdbfe" font-size="10" text-anchor="middle">Algorithm</text>
+                <line x1="340" y1="54" x2="404" y2="34" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#schArr)"/>
+                <line x1="340" y1="70" x2="404" y2="70" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#schArr)"/>
+                <line x1="340" y1="86" x2="404" y2="108" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#schArr)"/>
+                <rect x="408" y="20" width="110" height="26" rx="5" fill="#131b2e" stroke="#a78bfa"/><text x="463" y="37" fill="#ddd6fe" font-size="9.5" text-anchor="middle">Queue 1</text>
+                <rect x="408" y="57" width="110" height="26" rx="5" fill="#131b2e" stroke="#a78bfa"/><text x="463" y="74" fill="#ddd6fe" font-size="9.5" text-anchor="middle">Queue 2</text>
+                <rect x="408" y="94" width="110" height="26" rx="5" fill="#131b2e" stroke="#a78bfa"/><text x="463" y="111" fill="#ddd6fe" font-size="9.5" text-anchor="middle">Queue m</text>
+                <line x1="518" y1="33" x2="564" y2="33" stroke="#34d399" stroke-width="1.6" marker-end="url(#schArr)"/>
+                <line x1="518" y1="70" x2="564" y2="70" stroke="#34d399" stroke-width="1.6" marker-end="url(#schArr)"/>
+                <line x1="518" y1="107" x2="564" y2="107" stroke="#34d399" stroke-width="1.6" marker-end="url(#schArr)"/>
+                <circle cx="592" cy="33" r="17" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/><text x="592" y="37" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">P1</text>
+                <circle cx="592" cy="70" r="17" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/><text x="592" y="74" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">P2</text>
+                <circle cx="592" cy="107" r="17" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/><text x="592" y="111" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">Pm</text>
+              </svg>
+              <div class="svg-caption">آلية عمل المجدول: من طابور المهام إلى طوابير المعالجات (Lec 6 · Slide 6)</div>
+            </div>
           `
         },
         {
@@ -44,7 +73,7 @@ export const CH4 = {
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">1</span> جدولة خاصة بالتطبيق (<span class="en">Application-Specific</span>)</div>
                 <div class="prop-card-body">
-                  هدفها تحسين زمن إتمام التطبيق وتقليل تكلفته الكلية، وتعتمد قراراتها على <strong>5 معاملات</strong> (سلايد 8): (1) <code>Application Performance</code>، (2) <code>Computational Requirements</code>، (3) <code>Task Inter-dependency</code>، (4) <code>Processing Load</code>، (5) <code>Availability of Resources</code>.
+هدفها تحسين زمن إتمام التطبيق وتقليل تكلفته الكلية، وتعتمد قراراتها على <strong>5 معاملات</strong> (سلايد 8):<ol class="v-list"><li><span class="v-num">1</span><div><code>Application Performance</code></div></li><li><span class="v-num">2</span><div><code>Computational Requirements</code></div></li><li><span class="v-num">3</span><div><code>Task Inter-dependency</code></div></li><li><span class="v-num">4</span><div><code>Processing Load</code></div></li><li><span class="v-num">5</span><div><code>Availability of Resources</code>.</div></li></ol>
                 </div>
               </div>
               <div class="prop-card">
@@ -166,8 +195,8 @@ export const CH4 = {
           tocTitle: 'مثال Task Assignment و Min Cutset',
           slides: 'Lec 6 · Slides 27–33 (+ Images S29, S33)',
           html: `
-            <p><strong>الافتراضات الخمسة (<span class="en">5 Assumptions</span> — سلايد 27):</strong> (1) تقسيم العملية لمهام عند حدود طبيعية (مثل Methods) لتقليل نقل البيانات، (2) معرفة كمية حساب كل مهمة وسرعة كل CPU، (3) معرفة تكلفة تنفيذ كل مهمة على كل عقدة، (4) معرفة علاقات الأسبقية (<span class="en">Precedence</span>)، (5) <strong>عدم إمكانية إعادة تعيين المهام</strong>.</p>
-            <p><strong>الأهداف الأربعة المتعارضة (سلايد 28):</strong> (1) تقليل التكلفة (يميل لوضع الكل على عقدة واحدة!)، (2) سرعة الإتمام، (3) درجة توازي عالية (تُقيَّد بعلاقات الأسبقية!)، (4) استغلال كفء للموارد (يميل لتوزيع المهام بالتساوي).</p>
+<p><strong>الافتراضات الخمسة (<span class="en">5 Assumptions</span> — سلايد 27):</strong></p><ol class="v-list"><li><span class="v-num">1</span><div>تقسيم العملية لمهام عند حدود طبيعية (مثل Methods) لتقليل نقل البيانات</div></li><li><span class="v-num">2</span><div>معرفة كمية حساب كل مهمة وسرعة كل CPU</div></li><li><span class="v-num">3</span><div>معرفة تكلفة تنفيذ كل مهمة على كل عقدة</div></li><li><span class="v-num">4</span><div>معرفة علاقات الأسبقية (<span class="en">Precedence</span>)</div></li><li><span class="v-num">5</span><div><strong>عدم إمكانية إعادة تعيين المهام</strong>.</div></li></ol>
+<p><strong>الأهداف الأربعة المتعارضة (سلايد 28):</strong></p><ol class="v-list"><li><span class="v-num">1</span><div>تقليل التكلفة (يميل لوضع الكل على عقدة واحدة!)</div></li><li><span class="v-num">2</span><div>سرعة الإتمام</div></li><li><span class="v-num">3</span><div>درجة توازي عالية (تُقيَّد بعلاقات الأسبقية!)</div></li><li><span class="v-num">4</span><div>استغلال كفء للموارد (يميل لتوزيع المهام بالتساوي).</div></li></ol>
 
             <div class="example-box">
               <strong>المثال الرقمي الكامل (سلايد 29–30 — الجدولان من صورة سلايد 29):</strong> لدينا عقدتان $\\{n_1, n_2\\}$ و 6 مهام $\\{t_1..t_6\\}$، مع معامِلَي: تكلفة التنفيذ $x_{ab}$ وتكلفة الاتصال $c_{ij}$. لاحظ أن $t_6$ لا تعمل على $n_1$ ($\\infty$) و $t_2$ لا تعمل على $n_2$ ($\\infty$) لعدم توفر الموارد!
@@ -215,8 +244,35 @@ export const CH4 = {
                 <li><strong>قاعدة بناء الرسم (انتبه للعكس!):</strong> وزن الضلع بين مهمتين $= c_{ij}$ (تكلفة الاتصال). أما وزن الضلع الواصل بين مهمة $t_k$ والعقدة <strong>$n_1$</strong> فيساوي <strong>تكلفة تنفيذها على $n_2$ ($x_{k2}$)</strong>، والضلع الواصل لـ <strong>$n_2$</strong> يساوي <strong>تكلفة تنفيذها على $n_1$ ($x_{k1}$)</strong>!</li>
                 <li><strong>لماذا العكس؟</strong> حتى عندما نقطع الرسم بـ <strong><span class="en">Cutset</span></strong> يفصل المهام المنسوبة لـ $n_1$ عن المهام المنسوبة لـ $n_2$، يكون مجموع أوزان الأضلاع المقطوعة بالضبط $= \\text{Execution Cost} + \\text{Communication Cost}$!</li>
                 <li><strong>القطع الأصغر (<span class="en">Minimum Cutset</span> — صورة سلايد 33):</strong> يفصل $\\{n_1, t_1..t_5\\}$ عن $\\{t_6, n_2\\}$ بقطع الأضلاع: $(n_1,t_6)=4$, $(t_2,n_2)=2$, $(t_1,t_6)=12$, $(t_1,n_2)=5$, $(t_3,n_2)=4$, $(t_4,n_2)=6$, $(t_5,n_2)=5$ ← <strong>المجموع $= 4+2+12+5+4+6+5 = \\mathbf{38}$</strong>!</li>
-                <li><strong>مقياسا تقييم المجدولات (سلايد 32):</strong> (1) أداء الجدول الناتج (<code>Schedule Length</code>)، (2) كفاءة المجدول نفسه (الوقت الذي يستغرقه لتوليد الجدول).</li>
+<li><strong>مقياسا تقييم المجدولات (سلايد 32):</strong><ol class="v-list"><li><span class="v-num">1</span><div>أداء الجدول الناتج (<code>Schedule Length</code>)</div></li><li><span class="v-num">2</span><div>كفاءة المجدول نفسه (الوقت الذي يستغرقه لتوليد الجدول).</div></li></ol></li>
               </ul>
+            </div>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 680 230" width="680">
+                <rect x="14" y="14" width="400" height="202" rx="12" fill="rgba(59,130,246,0.06)" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="115" y="34" fill="#93c5fd" font-size="10.5" font-weight="700" text-anchor="middle">Assigned to Node n1 ({t1..t5})</text>
+                <rect x="444" y="14" width="222" height="202" rx="12" fill="rgba(16,185,129,0.06)" stroke="#10b981" stroke-width="1.2"/>
+                <text x="555" y="34" fill="#6ee7b7" font-size="10.5" font-weight="700" text-anchor="middle">Assigned to Node n2 ({t6})</text>
+                <path d="M74,115 Q260,18 498,74" fill="none" stroke="#fb7185" stroke-width="1.8"/><text x="428" y="42" fill="#fda4af" font-size="10" font-weight="700">4</text>
+                <line x1="330" y1="68" x2="498" y2="74" stroke="#fb7185" stroke-width="2"/><text x="428" y="65" fill="#fda4af" font-size="10" font-weight="700">12</text>
+                <line x1="330" y1="68" x2="606" y2="122" stroke="#fb7185" stroke-width="1.6"/><text x="428" y="92" fill="#fda4af" font-size="10" font-weight="700">5</text>
+                <path d="M210,74 Q390,94 606,122" fill="none" stroke="#fb7185" stroke-width="1.5"/><text x="428" y="112" fill="#fda4af" font-size="10" font-weight="700">2</text>
+                <line x1="330" y1="118" x2="606" y2="122" stroke="#fb7185" stroke-width="1.6"/><text x="428" y="131" fill="#fda4af" font-size="10" font-weight="700">4</text>
+                <line x1="330" y1="158" x2="606" y2="122" stroke="#fb7185" stroke-width="1.6"/><text x="428" y="156" fill="#fda4af" font-size="10" font-weight="700">6</text>
+                <line x1="330" y1="194" x2="606" y2="122" stroke="#fb7185" stroke-width="1.6"/><text x="428" y="182" fill="#fda4af" font-size="10" font-weight="700">5</text>
+                <line x1="428" y1="12" x2="428" y2="218" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="6 4"/>
+                <rect x="352" y="200" width="152" height="22" rx="5" fill="#451a03" stroke="#f59e0b"/><text x="428" y="215" fill="#fef3c7" font-size="10" font-weight="700" text-anchor="middle">Min Cutset = 38</text>
+                <circle cx="74" cy="122" r="22" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/><text x="74" y="126" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">n1</text>
+                <circle cx="210" cy="74" r="16" fill="#1e293b" stroke="#60a5fa" stroke-width="1.6"/><text x="210" y="78" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">t2</text>
+                <circle cx="330" cy="68" r="16" fill="#1e293b" stroke="#60a5fa" stroke-width="1.6"/><text x="330" y="72" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">t1</text>
+                <circle cx="330" cy="118" r="16" fill="#1e293b" stroke="#60a5fa" stroke-width="1.6"/><text x="330" y="122" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">t3</text>
+                <circle cx="330" cy="158" r="16" fill="#1e293b" stroke="#60a5fa" stroke-width="1.6"/><text x="330" y="162" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">t4</text>
+                <circle cx="330" cy="194" r="16" fill="#1e293b" stroke="#60a5fa" stroke-width="1.6"/><text x="330" y="198" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">t5</text>
+                <circle cx="498" cy="74" r="16" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/><text x="498" y="78" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">t6</text>
+                <circle cx="606" cy="122" r="22" fill="#047857" stroke="#6ee7b7" stroke-width="2"/><text x="606" y="126" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">n2</text>
+                <line x1="514" y1="80" x2="585" y2="115" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 2"/><text x="556" y="92" fill="#94a3b8" font-size="10">∞</text>
+              </svg>
+              <div class="svg-caption">رسمة القطع الأصغر (Minimum Cutset = 4 + 12 + 5 + 2 + 4 + 6 + 5 = 38 — Lec 6 · Slide 33)</div>
             </div>
           `
         },

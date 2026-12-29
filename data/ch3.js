@@ -40,7 +40,7 @@ export const CH3 = {
             <ul>
               <li><strong>الملف (<span class="en">File</span>):</strong> مجموعة بيانات لها <strong>رؤية مستخدم (<span class="en">User View / File Structure</span>)</strong> و<strong>رؤية فيزيائية (<span class="en">Physical View / Blocks</span>)</strong>.</li>
               <li><strong>الدليل (<span class="en">Directory</span>):</strong> ملف يربط الأسماء النصية بمعرّفات الملفات الداخلية (<span class="en">Internal File Identifiers</span>).</li>
-              <li><strong>المهام الأربع لنظام الملفات (سلايد 10):</strong> (1) التسمية وتحديد الموقع (<span class="en">Naming &amp; Locating</span>)، (2) الوصول للملف (<code>create, delete, open, close, read, write, append</code>)، (3) التخصيص الفيزيائي (<span class="en">Physical Allocation</span>)، (4) الأمان والحماية (<span class="en">Security &amp; Protection</span>).</li>
+<li><strong>المهام الأربع لنظام الملفات (سلايد 10):</strong><ol class="v-list"><li><span class="v-num">1</span><div>التسمية وتحديد الموقع (<span class="en">Naming &amp; Locating</span>)</div></li><li><span class="v-num">2</span><div>الوصول للملف (<code>create, delete, open, close, read, write, append</code>)</div></li><li><span class="v-num">3</span><div>التخصيص الفيزيائي (<span class="en">Physical Allocation</span>)</div></li><li><span class="v-num">4</span><div>الأمان والحماية (<span class="en">Security &amp; Protection</span>).</div></li></ol></li>
               <li><strong>وحدات التنفيذ التقليدية (سلايد 12):</strong> <code>Directories</code> ← <code>Files</code> ← <code>Blocks</code> ← <code>Device</code>.</li>
             </ul>
             <div class="tbl-wrap">
@@ -119,6 +119,34 @@ export const CH3 = {
                 <div class="prop-card-body">يدمج الخدمتين في <strong>API موحدة</strong> للتطبيقات (يحاكي عمليات ملفات UNIX)، ويحتفظ بمواقع السيرفرات على الشبكة، ويحسّن الأداء بـ <strong>كاش للكتل الحديثة (<span class="en">Client Cache</span>)</strong>.</div>
               </div>
             </div>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 680 185" width="680">
+                <defs><marker id="dfsArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#38bdf8"/></marker></defs>
+                <!-- Client Computer -->
+                <rect x="14" y="14" width="230" height="156" rx="12" fill="#0d1526" stroke="#3b82f6" stroke-width="1.5"/>
+                <text x="129" y="34" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle">Client Computer</text>
+                <rect x="34" y="48" width="190" height="36" rx="7" fill="#1e293b" stroke="#64748b"/><text x="129" y="70" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">Application Program</text>
+                <line x1="129" y1="84" x2="129" y2="104" stroke="#38bdf8" stroke-width="2" marker-end="url(#dfsArr)"/>
+                <rect x="34" y="108" width="190" height="46" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.6"/>
+                <text x="129" y="128" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Client Module</text>
+                <text x="129" y="144" fill="#bfdbfe" font-size="9" text-anchor="middle">Unified API + Local Block Cache</text>
+                <!-- Network arrows -->
+                <line x1="244" y1="120" x2="364" y2="68" stroke="#38bdf8" stroke-width="2" marker-end="url(#dfsArr)"/>
+                <text x="302" y="84" fill="#fde68a" font-size="9" font-weight="700" text-anchor="middle">Name → UFID</text>
+                <line x1="244" y1="138" x2="364" y2="138" stroke="#34d399" stroke-width="2" marker-end="url(#dfsArr)"/>
+                <text x="304" y="153" fill="#6ee7b7" font-size="9" font-weight="700" text-anchor="middle">File Ops (UFID)</text>
+                <!-- Server Computer -->
+                <rect x="368" y="14" width="298" height="156" rx="12" fill="#0d1526" stroke="#10b981" stroke-width="1.5"/>
+                <text x="517" y="34" fill="#6ee7b7" font-size="11" font-weight="700" text-anchor="middle">Server Computer</text>
+                <rect x="386" y="44" width="262" height="48" rx="8" fill="#3b0764" stroke="#a78bfa" stroke-width="1.5"/>
+                <text x="517" y="63" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">Directory Service (Text Name ↔ UFID)</text>
+                <text x="517" y="80" fill="#ddd6fe" font-size="9" text-anchor="middle">Lookup · AddName · UnName · GetNames</text>
+                <rect x="386" y="106" width="262" height="50" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+                <text x="517" y="126" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">Flat File Service (Uses UFIDs)</text>
+                <text x="517" y="143" fill="#a7f3d0" font-size="9" text-anchor="middle">Read · Write · Create · Delete · Get/SetAttributes</text>
+              </svg>
+              <div class="svg-caption">معمارية خدمة الملفات ذات المكونات الثلاثة وجميع عملياتها (Lec 5 · Slides 15–17)</div>
+            </div>
             <div class="note-box">
               <strong>التحكم في الوصول (<span class="en">Access Control</span> — سلايد 18):</strong>
               <ol>
@@ -148,8 +176,8 @@ export const CH3 = {
                 <thead><tr><th>المقارنة</th><th>1. <span class="en">Upload / Download (Cached System)</span></th><th>2. <span class="en">Remote Access (Remote Service / RPC)</span></th></tr></thead>
                 <tbody>
                   <tr><td><strong>آلية العمل</strong></td><td>عمليتان فقط (<code>read file / write file</code>): يُنقل <strong>الملف كاملاً</strong> للعميل ← يعمل عليه محلياً ← يُعيده للسيرفر عند الانتهاء (مع الاحتفاظ بنسخة أصلية <span class="en">Master Copy</span> بالسيرفر وكاش محلي).</td><td><strong>الملف يبقى على السيرفر</strong>، ويوفر السيرفر عمليات متعددة (<code>open, close, read/write parts, seek, attributes</code>) عبر <strong><span class="en">RPC</span></strong>.</td></tr>
-                  <tr><td><strong>المميزات</strong></td><td>(1) وصول محلي فائق السرعة، (2) تواصل أقل مع السيرفر، (3) يقلل حمل السيرفر وترافيك الشبكة، (4) قابلية توسع أعلى، (5) عبء شبكي كلي أقل (نقل كتلة كبيرة أفضل من طلبات متفرقة كثيرة)، (6) واجهة بسيطة.</td><td>مناسب للأجهزة <strong>بلا قرص صلب (<span class="en">Diskless</span>) وذات الذاكرة الصغيرة</strong>، وممتاز عند وجود <strong>نشاط كتابة كثيف (<span class="en">Frequent Writes</span>)</strong>، كما أن الواجهة بين الأجهزة تطابق تماماً واجهة المستخدم المحلية.</td></tr>
-                  <tr><td><strong>العيوب والقيود</strong></td><td>(1) قد لا تكفي مساحة العميل للملف وإهدار الوقت/الـ BW لو احتاج جزءاً صغيراً فقط، (2) <strong>مشكلة اتساق الكاش (<span class="en">Cache-Consistency Problem</span>)</strong> وخصوصاً مع الكتابة المتكررة، واختلاف الواجهة السفلية عن العلوية.</td><td>كل عملية تمر عبر الشبكة ← ضريبة أعلى في ترافيك الشبكة وحمل السيرفر والأداء.</td></tr>
+                  <tr><td><strong>المميزات</strong></td><td><ol class="v-list"><li><span class="v-num">1</span><div>وصول محلي فائق السرعة</div></li><li><span class="v-num">2</span><div>تواصل أقل مع السيرفر</div></li><li><span class="v-num">3</span><div>يقلل حمل السيرفر وترافيك الشبكة</div></li><li><span class="v-num">4</span><div>قابلية توسع أعلى</div></li><li><span class="v-num">5</span><div>عبء شبكي كلي أقل (نقل كتلة كبيرة أفضل من طلبات متفرقة كثيرة)</div></li><li><span class="v-num">6</span><div>واجهة بسيطة.</div></li></ol></td><td>مناسب للأجهزة <strong>بلا قرص صلب (<span class="en">Diskless</span>) وذات الذاكرة الصغيرة</strong>، وممتاز عند وجود <strong>نشاط كتابة كثيف (<span class="en">Frequent Writes</span>)</strong>، كما أن الواجهة بين الأجهزة تطابق تماماً واجهة المستخدم المحلية.</td></tr>
+                  <tr><td><strong>العيوب والقيود</strong></td><td><ol class="v-list"><li><span class="v-num">1</span><div>قد لا تكفي مساحة العميل للملف وإهدار الوقت/الـ BW لو احتاج جزءاً صغيراً فقط</div></li><li><span class="v-num">2</span><div><strong>مشكلة اتساق الكاش (<span class="en">Cache-Consistency Problem</span>)</strong> وخصوصاً مع الكتابة المتكررة، واختلاف الواجهة السفلية عن العلوية.</div></li></ol></td><td>كل عملية تمر عبر الشبكة ← ضريبة أعلى في ترافيك الشبكة وحمل السيرفر والأداء.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -160,7 +188,36 @@ export const CH3 = {
           tocTitle: 'الكاش وسياسات الاتساق والتحديث',
           slides: 'Lec 5 · Slides 22–25',
           html: `
-            <p><strong>الأماكن الأربعة لتخزين الملفات أو أجزائها (صورة سلايد 22 — <span class="en">Fig. 5-9</span>):</strong> (1) قرص السيرفر (<span class="en">Server's Disk</span>)، (2) الذاكرة الرئيسية للسيرفر (<span class="en">Server's Main Memory</span>)، (3) الذاكرة الرئيسية للعميل (<span class="en">Client's Main Memory</span>)، (4) قرص العميل الاختياري (<span class="en">Client's Disk — optional</span>).</p>
+<p><strong>الأماكن الأربعة لتخزين الملفات أو أجزائها (صورة سلايد 22 — <span class="en">Fig. 5-9</span>):</strong></p><ol class="v-list"><li><span class="v-num">1</span><div>قرص السيرفر (<span class="en">Server's Disk</span>)</div></li><li><span class="v-num">2</span><div>الذاكرة الرئيسية للسيرفر (<span class="en">Server's Main Memory</span>)</div></li><li><span class="v-num">3</span><div>الذاكرة الرئيسية للعميل (<span class="en">Client's Main Memory</span>)</div></li><li><span class="v-num">4</span><div>قرص العميل الاختياري (<span class="en">Client's Disk — optional</span>).</div></li></ol>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 660 145" width="660">
+                <line x1="30" y1="115" x2="630" y2="115" stroke="#38bdf8" stroke-width="2.4"/>
+                <text x="580" y="133" fill="#7dd3fc" font-size="10.5" font-weight="700" text-anchor="middle">Network</text>
+                <!-- 3: Client Main Memory -->
+                <rect x="44" y="34" width="112" height="52" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.6"/>
+                <text x="100" y="55" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">3. Client RAM</text>
+                <text x="100" y="72" fill="#bfdbfe" font-size="9" text-anchor="middle">Fastest, Diskless OK</text>
+                <line x1="100" y1="86" x2="100" y2="115" stroke="#60a5fa" stroke-width="1.8"/>
+                <!-- 4: Client Disk (optional) -->
+                <rect x="184" y="34" width="116" height="52" rx="8" fill="#131b2e" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 3"/>
+                <text x="242" y="55" fill="#fde68a" font-size="10.5" font-weight="700" text-anchor="middle">4. Client Disk</text>
+                <text x="242" y="72" fill="#cbd5e1" font-size="9" text-anchor="middle">(Optional · Reliable)</text>
+                <line x1="156" y1="60" x2="184" y2="60" stroke="#94a3b8" stroke-width="1.6"/>
+                <!-- 2: Server Main Memory -->
+                <rect x="356" y="34" width="116" height="52" rx="8" fill="#3b0764" stroke="#a78bfa" stroke-width="1.6"/>
+                <text x="414" y="55" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">2. Server RAM</text>
+                <text x="414" y="72" fill="#ddd6fe" font-size="9" text-anchor="middle">Speeds Disk I/O</text>
+                <line x1="414" y1="86" x2="414" y2="115" stroke="#a78bfa" stroke-width="1.8"/>
+                <!-- 1: Server Disk -->
+                <rect x="502" y="34" width="116" height="52" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+                <text x="560" y="55" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">1. Server Disk</text>
+                <text x="560" y="72" fill="#a7f3d0" font-size="9" text-anchor="middle">Master Copy</text>
+                <line x1="472" y1="60" x2="502" y2="60" stroke="#34d399" stroke-width="1.8"/>
+                <text x="170" y="20" fill="#93c5fd" font-size="10.5" font-weight="700" text-anchor="middle">Client Side</text>
+                <text x="488" y="20" fill="#6ee7b7" font-size="10.5" font-weight="700" text-anchor="middle">Server Side</text>
+              </svg>
+              <div class="svg-caption">Fig. 5-9: الأماكن الأربعة لتخزين الملفات أو الكاش (Lec 5 · Slide 22)</div>
+            </div>
             <div class="prop-grid">
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">Disk</span> مميزات <span class="en">Disk Caches</span> (سلايد 23)</div>
@@ -168,7 +225,7 @@ export const CH3 = {
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">RAM</span> مميزات <span class="en">Main-Memory Caches</span> (سلايد 23)</div>
-                <div class="prop-card-body">(1) تسمح بمحطات عمل بلا قرص (<span class="en">Diskless</span>)، (2) وصول أسرع للبيانات، (3) تسريع أكبر في الذاكرات الكبيرة، (4) توحيد آلية الكاش بين السيرفر والعميل لأن كاش السيرفر دائماً في الـ Main Memory!</div>
+<div class="prop-card-body"><ol class="v-list"><li><span class="v-num">1</span><div>تسمح بمحطات عمل بلا قرص (<span class="en">Diskless</span>)</div></li><li><span class="v-num">2</span><div>وصول أسرع للبيانات</div></li><li><span class="v-num">3</span><div>تسريع أكبر في الذاكرات الكبيرة</div></li><li><span class="v-num">4</span><div>توحيد آلية الكاش بين السيرفر والعميل لأن كاش السيرفر دائماً في الـ Main Memory!</div></li></ol></div>
               </div>
             </div>
 
@@ -219,7 +276,7 @@ export const CH3 = {
             <div class="example-box">
               <strong>التكرار في نظام الملفات الموزع (<span class="en">DFS Replication</span> — سلايد 33–34):</strong> يُنفّذ للملفات المهمة المختارة بوضع كل نسخة على سيرفر مختلف:
               <ul>
-                <li><strong>المميزات:</strong> (1) تحسين الإتاحة (<span class="en">Availability</span> — نسخ احتياطية)، (2) تقصير زمن الخدمة (<span class="en">Shorten service time</span>) بتعدد السيرفرات.</li>
+<li><strong>المميزات:</strong><ol class="v-list"><li><span class="v-num">1</span><div>تحسين الإتاحة (<span class="en">Availability</span> — نسخ احتياطية)</div></li><li><span class="v-num">2</span><div>تقصير زمن الخدمة (<span class="en">Shorten service time</span>) بتعدد السيرفرات.</div></li></ol></li>
                 <li><strong><span class="en">Replication Transparency</span>:</strong> نظام التسمية يربط اسم الملف المكرر بنسخة محددة؛ وجود النسخ مخفي عن الطبقات العليا بينما تُميَّز بأسماء مختلفة في الطبقات السفلى.</li>
                 <li><strong>التحديثات (<span class="en">Updates</span>):</strong> بما أن النسخ تمثل نفس الكيان المنطقي، يجب أن ينعكس أي تحديث على نسخة واحدة على <strong>جميع النسخ الأخرى</strong>.</li>
               </ul>

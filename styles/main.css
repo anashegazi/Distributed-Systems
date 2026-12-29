@@ -294,6 +294,43 @@ pre {
 .prose ul, .prose ol { margin: 0.45rem 0 0.7rem; padding-right: 1.35rem; }
 .prose li { margin-bottom: 0.45rem; }
 
+/* Crisp Vertical Numbered Column Lists (1 under 2 under 3) */
+.v-list {
+  list-style: none !important;
+  margin: 0.5rem 0 0.65rem !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+.v-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0 !important;
+  padding: 0.42rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  line-height: 1.75;
+}
+.v-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 0.18rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+}
+
 /* Structured Property / Characteristics / Uses Grids */
 .prop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
 .prop-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0.75rem 0; }

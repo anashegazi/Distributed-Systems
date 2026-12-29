@@ -131,6 +131,38 @@ export const CH1 = {
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> غياب الساعة العالمية (<span class="en">Lack of Global Clock</span>)</div><div class="prop-card-body">لا يوجد مرجع زمني واحد مشترك يعتمد عليه النظام لترتيب الأحداث.</div></div>
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> الأعطال المستقلة (<span class="en">Independent Failures</span>)</div><div class="prop-card-body">تعطل جزء من النظام لا يوقف الكل؛ يجب التعامل مع الأعطال الجزئية (<span class="en">Partial Failures</span>) والاستمرار.</div></div>
             </div>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 680 185" width="680">
+                <defs><marker id="ensArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#38bdf8"/></marker></defs>
+                <rect x="18" y="14" width="188" height="44" rx="9" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.6"/>
+                <text x="112" y="34" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Distributed Hardware</text>
+                <text x="112" y="49" fill="#bfdbfe" font-size="9.5" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif">عدة أجهزة متصلة بشبكة</text>
+                <text x="225" y="41" fill="#fde68a" font-size="16" font-weight="700" text-anchor="middle">+</text>
+                <rect x="244" y="14" width="192" height="44" rx="9" fill="#3b0764" stroke="#a78bfa" stroke-width="1.6"/>
+                <text x="340" y="34" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Distributed Control</text>
+                <text x="340" y="49" fill="#ddd6fe" font-size="9.5" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif">تحكم مشترك بلا وحدة مركزية</text>
+                <text x="455" y="41" fill="#fde68a" font-size="16" font-weight="700" text-anchor="middle">+</text>
+                <rect x="474" y="14" width="188" height="44" rx="9" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+                <text x="568" y="34" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Distributed Data</text>
+                <text x="568" y="49" fill="#a7f3d0" font-size="9.5" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif">بيانات موزعة عبر الأجهزة</text>
+                <line x1="340" y1="58" x2="340" y2="86" stroke="#38bdf8" stroke-width="2" marker-end="url(#ensArr)"/>
+                <rect x="210" y="88" width="260" height="28" rx="7" fill="#0f172a" stroke="#f59e0b" stroke-width="1.4"/>
+                <text x="340" y="106" fill="#fde68a" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Enslow's 3 Resulting Characteristics</text>
+                <line x1="250" y1="116" x2="112" y2="136" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#ensArr)"/>
+                <line x1="340" y1="116" x2="340" y2="136" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#ensArr)"/>
+                <line x1="430" y1="116" x2="568" y2="136" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#ensArr)"/>
+                <rect x="18" y="138" width="188" height="38" rx="8" fill="#131b2e" stroke="#38bdf8" stroke-width="1.3"/>
+                <text x="112" y="155" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">1. Concurrency</text>
+                <text x="112" y="169" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif">تنفيذ متوازٍ للمكونات</text>
+                <rect x="244" y="138" width="192" height="38" rx="8" fill="#131b2e" stroke="#f59e0b" stroke-width="1.3"/>
+                <text x="340" y="155" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">2. No Global Clock</text>
+                <text x="340" y="169" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif">لا يوجد توقيت عالمي موحّد</text>
+                <rect x="474" y="138" width="188" height="38" rx="8" fill="#131b2e" stroke="#f43f5e" stroke-width="1.3"/>
+                <text x="568" y="155" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">3. Independent Failures</text>
+                <text x="568" y="169" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif">أعطال جزئية مستقلة</text>
+              </svg>
+              <div class="svg-caption">خريطة بصرية لتعريف Enslow والخصائص الثلاث الناتجة عنه (Lec 1 · Slide 13)</div>
+            </div>
           `
         },
         {
@@ -273,14 +305,14 @@ export const CH1 = {
                 <div class="prop-card-body">
                   <ul>
                     <li><strong>الأنسب لـ:</strong> المشاكل عالية الانتظام مثل معالجة الصور والرسوميات، وعمليات المصفوفات والمتجهات (<span class="en">Matrices &amp; Vectors</span>) ومعالجات <span class="en">GPUs</span> الحديثة.</li>
-                    <li><strong>نوعان:</strong> (1) <strong><span class="en">Processor Arrays</span></strong> (أمثلة: <span class="en">Thinking Machines CM-2, MasPar MP-1 &amp; MP-2, ILLIAC IV</span>)، و (2) <strong><span class="en">Vector Pipelines</span></strong> (أمثلة: <span class="en">IBM 9000, Cray X-MP/Y-MP/C90, Fujitsu VP, NEC SX-2, Hitachi S820, ETA10</span>).</li>
+<li><strong>نوعان:</strong><ol class="v-list"><li><span class="v-num">1</span><div><strong><span class="en">Processor Arrays</span></strong> (أمثلة: <span class="en">Thinking Machines CM-2, MasPar MP-1 &amp; MP-2, ILLIAC IV</span>)</div></li><li><span class="v-num">2</span><div><strong><span class="en">Vector Pipelines</span></strong> (أمثلة: <span class="en">IBM 9000, Cray X-MP/Y-MP/C90, Fujitsu VP, NEC SX-2, Hitachi S820, ETA10</span>).</div></li></ol></li>
                   </ul>
                 </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">CU</span> دور Master CU و PEs (سلايد 10)</div>
                 <div class="prop-card-body">
-                  تعمل عناصر المعالجة (<span class="en">PEs</span>) كـ <strong>توابع (<span class="en">Slaves</span>)</strong> تحت تحكم <strong>وحدة تحكم رئيسية (<span class="en">Master CU</span>)</strong> تقوم بـ: (1) فك تشفير التعليمة، (2) توليد العمليات الدقيقة (<span class="en">Micro-operations</span>) للـ PEs، (3) توليد وبث عناوين الذاكرة المشتركة، (4) استقبال البيانات من PEs وإنتاج النتيجة النهائية في الذاكرة المشتركة.
+تعمل عناصر المعالجة (<span class="en">PEs</span>) كـ <strong>توابع (<span class="en">Slaves</span>)</strong> تحت تحكم <strong>وحدة تحكم رئيسية (<span class="en">Master CU</span>)</strong> تقوم بـ:<ol class="v-list"><li><span class="v-num">1</span><div>فك تشفير التعليمة</div></li><li><span class="v-num">2</span><div>توليد العمليات الدقيقة (<span class="en">Micro-operations</span>) للـ PEs</div></li><li><span class="v-num">3</span><div>توليد وبث عناوين الذاكرة المشتركة</div></li><li><span class="v-num">4</span><div>استقبال البيانات من PEs وإنتاج النتيجة النهائية في الذاكرة المشتركة.</div></li></ol>
                 </div>
               </div>
             </div>
@@ -290,7 +322,7 @@ export const CH1 = {
               <strong>مثال 2 — التنفيذ الانتقائي (<span class="en">Active / Inactive Mask</span> — سلايد 12):</strong><br/>
               لدينا 8 معالجات على المصفوفة <code>[5, 12, 3, 9, 20, 1, 15, 4]</code> ونريد مضاعفة القيم الأكبر من 10 فقط: يُشفَّر داخل التعليمة أي معالج يكون <strong>نشطاً (<span class="en">Active</span>: معالجات 12, 20, 15)</strong> وأيها يكون <strong>خاملاً (<span class="en">Inactive</span>: معالجات 5, 3, 9, 1, 4 تنتظر التعليمة التالية)</strong>!
             </div>
-            <p><strong>التواصل بين المعالجات في SIMD و MIMD (سلايد 12):</strong> يتم بطريقتين: (1) ذاكرة ومتغيرات مشتركة (<span class="en">Shared Memory &amp; Shared Variables</span>)، أو (2) شبكة ترابط وتمرير رسائل (<span class="en">Interconnection Network &amp; Message Passing / Distributed Memory</span>).</p>
+<p><strong>التواصل بين المعالجات في SIMD و MIMD (سلايد 12):</strong> يتم بطريقتين:</p><ol class="v-list"><li><span class="v-num">1</span><div>ذاكرة ومتغيرات مشتركة (<span class="en">Shared Memory &amp; Shared Variables</span>)</div></li><li><span class="v-num">2</span><div>شبكة ترابط وتمرير رسائل (<span class="en">Interconnection Network &amp; Message Passing / Distributed Memory</span>).</div></li></ol>
           `
         },
         {
@@ -369,6 +401,33 @@ export const CH1 = {
               </table>
             </div>
             <div class="note-box"><strong>ملاحظة جوهرية (سلايد 23):</strong> ليس هذا التقسيم مطلقاً دائماً! يمكن بناء نظام <strong><span class="en">Physically Loosely Coupled</span></strong> لكنه <strong><span class="en">Logically Tightly Coupled</span></strong> باستخدام أدوات نظام التشغيل (مثل الـ <span class="en">Grid</span> والـ <span class="en">Clusters</span> التي تتعاون بنظام تشغيل موحّد يوزّع المهام ويضمن تزامنها لإنجاز مهمة واحدة!).</div>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 680 185" width="680">
+                <!-- Left: Tightly Coupled -->
+                <rect x="12" y="10" width="318" height="165" rx="12" fill="#0d1526" stroke="#3b82f6" stroke-width="1.5"/>
+                <text x="171" y="30" fill="#93c5fd" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Tightly Coupled (Shared Memory)</text>
+                <rect x="34" y="45" width="70" height="30" rx="6" fill="#1e3a8a" stroke="#60a5fa"/><text x="69" y="64" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">CPU 1</text>
+                <rect x="136" y="45" width="70" height="30" rx="6" fill="#1e3a8a" stroke="#60a5fa"/><text x="171" y="64" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">CPU 2</text>
+                <rect x="238" y="45" width="70" height="30" rx="6" fill="#1e3a8a" stroke="#60a5fa"/><text x="273" y="64" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">CPU N</text>
+                <line x1="69" y1="75" x2="69" y2="100" stroke="#60a5fa" stroke-width="2"/>
+                <line x1="171" y1="75" x2="171" y2="100" stroke="#60a5fa" stroke-width="2"/>
+                <line x1="273" y1="75" x2="273" y2="100" stroke="#60a5fa" stroke-width="2"/>
+                <rect x="34" y="96" width="274" height="16" rx="4" fill="#1d4ed8"/><text x="171" y="108" fill="#fff" font-size="9.5" font-weight="700" text-anchor="middle">High-Speed Bus / Crossbar / Omega</text>
+                <line x1="171" y1="112" x2="171" y2="128" stroke="#60a5fa" stroke-width="2"/>
+                <rect x="66" y="128" width="210" height="34" rx="7" fill="#064e3b" stroke="#34d399"/><text x="171" y="149" fill="#a7f3d0" font-size="10.5" font-weight="700" text-anchor="middle">Common Shared Memory (Single OS)</text>
+                <!-- Right: Loosely Coupled -->
+                <rect x="350" y="10" width="318" height="165" rx="12" fill="#0d1526" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="509" y="30" fill="#fde68a" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Loosely Coupled (Message Passing)</text>
+                <rect x="372" y="45" width="76" height="48" rx="7" fill="#1e293b" stroke="#f59e0b"/><text x="410" y="65" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">P1 + M1</text><text x="410" y="82" fill="#cbd5e1" font-size="9" text-anchor="middle">Private Mem</text>
+                <rect x="471" y="45" width="76" height="48" rx="7" fill="#1e293b" stroke="#f59e0b"/><text x="509" y="65" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">P2 + M2</text><text x="509" y="82" fill="#cbd5e1" font-size="9" text-anchor="middle">Private Mem</text>
+                <rect x="570" y="45" width="76" height="48" rx="7" fill="#1e293b" stroke="#f59e0b"/><text x="608" y="65" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">PN + MN</text><text x="608" y="82" fill="#cbd5e1" font-size="9" text-anchor="middle">Private Mem</text>
+                <line x1="410" y1="93" x2="410" y2="122" stroke="#f59e0b" stroke-width="2"/>
+                <line x1="509" y1="93" x2="509" y2="122" stroke="#f59e0b" stroke-width="2"/>
+                <line x1="608" y1="93" x2="608" y2="122" stroke="#f59e0b" stroke-width="2"/>
+                <rect x="372" y="122" width="274" height="38" rx="8" fill="#451a03" stroke="#f59e0b"/><text x="509" y="140" fill="#fef3c7" font-size="10.5" font-weight="700" text-anchor="middle">Message Passing Network</text><text x="509" y="154" fill="#fde68a" font-size="9" text-anchor="middle">(Grid / Hypercube / Cluster / Cloud)</text>
+              </svg>
+              <div class="svg-caption">الفرق البصري بين Tightly Coupled (ذاكرة مشتركة) و Loosely Coupled (تمرير رسائل — Lec 2 · Slides 18–22)</div>
+            </div>
           `
         }
       ]
@@ -393,7 +452,7 @@ export const CH1 = {
                 <div class="prop-card-body">
                   تنفيذ عدة عمليات <strong>في نفس اللحظة فعلياً (<span class="en">Simultaneously</span>)</strong> عبر تقسيم المشكلة الكبيرة لمهام فرعية متشابهة تُحل بالتوازي ثم تُدمج نتائجها.
                   <ul>
-                    <li><strong>أنواع التوازي الأربعة (سلايد 11 + ملاحظات):</strong> (1) <strong><span class="en">Bit-level</span></strong> (زيادة عدد البتات مثل 64-bit مقابل 32-bit)، (2) <strong><span class="en">Instruction-level</span></strong> (تنفيذ عدة تعليمات في نفس الدورة)، (3) <strong><span class="en">Data Parallelism</span></strong> (نفس العملية على ملايين الصور/البيانات)، (4) <strong><span class="en">Task Parallelism</span></strong> (تنفيذ مهام مختلفة كالحساب والتخزين والعرض معاً).</li>
+<li><strong>أنواع التوازي الأربعة (سلايد 11 + ملاحظات):</strong><ol class="v-list"><li><span class="v-num">1</span><div><strong><span class="en">Bit-level</span></strong> (زيادة عدد البتات مثل 64-bit مقابل 32-bit)</div></li><li><span class="v-num">2</span><div><strong><span class="en">Instruction-level</span></strong> (تنفيذ عدة تعليمات في نفس الدورة)</div></li><li><span class="v-num">3</span><div><strong><span class="en">Data Parallelism</span></strong> (نفس العملية على ملايين الصور/البيانات)</div></li><li><span class="v-num">4</span><div><strong><span class="en">Task Parallelism</span></strong> (تنفيذ مهام مختلفة كالحساب والتخزين والعرض معاً).</div></li></ol></li>
                     <li><strong>لماذا زاد الاهتمام بها حديثاً؟ (سلايد 12):</strong> قيود فيزيائية منعت الاستمرار في <strong>رفع تردد المعالج (<span class="en">Frequency Scaling</span>)</strong> بسبب <strong>استهلاك الطاقة وتوليد الحرارة وصعوبة التبريد</strong> ← فصار الحل هو <strong>المعالجات متعددة الأنوية (<span class="en">Multi-Core Processors</span>)</strong>!</li>
                   </ul>
                 </div>
@@ -423,7 +482,7 @@ export const CH1 = {
                 <tbody>
                   <tr><td><strong>الهيكل واتخاذ القرار</strong></td><td>معمارية <span class="en">Client/Server</span>: العملاء يتصلون مباشرة بسيرفر مركزي واحد. مكوناته: <code>Node</code> + <code>Server</code> + <code>Communication Link</code>.</td><td>كل عقدة (<span class="en">Node</span>) تتخذ قرارها بنفسها؛ السلوك النهائي هو محصلة قرارات العقد دون كيان واحد مركزي.</td></tr>
                   <tr><td><strong>قابلية التوسع (<span class="en">Scaling</span>)</strong></td><td><strong>توسع رأسي فقط (<span class="en">Vertical Scaling Only</span>)</strong>؛ التوسع الأفقي يناقض فكرة الكيان المركزي الواحد!</td><td><strong>وحدات مركزية متعددة (<span class="en">Multiple Central Units</span>)</strong> تستقبل الاتصالات وتدعم التوسع بمرونة.</td></tr>
-                  <tr><td><strong>القيود / الخصائص</strong></td><td>(1) لا يمكن التوسع الرأسي بعد حد معين، (2) <strong>اختناقات (<span class="en">Bottlenecks</span>)</strong> عند ذروة الزوار (كالتخفيضات Sale) لأن للسيرفر عدداً محدوداً من الـ <span class="en">Ports</span>، مما يعرضه لهجمات <strong><span class="en">DoS</span></strong> (من جهاز واحد) و <strong><span class="en">DDoS</span></strong> (من أجهزة موزعة حول العالم).</td><td>(1) <strong><span class="en">Lack of Global Clock</span></strong> (كل عقدة بساعتها الخاصة)، (2) <strong><span class="en">Multiple Central Units</span></strong>، (3) <strong><span class="en">Dependent Failure of Components</span></strong>: سقوط عقدة مركزية يعطل <em>جزءاً</em> من النظام وليس النظام كله.</td></tr>
+                  <tr><td><strong>القيود / الخصائص</strong></td><td><ol class="v-list"><li><span class="v-num">1</span><div>لا يمكن التوسع الرأسي بعد حد معين</div></li><li><span class="v-num">2</span><div><strong>اختناقات (<span class="en">Bottlenecks</span>)</strong> عند ذروة الزوار (كالتخفيضات Sale) لأن للسيرفر عدداً محدوداً من الـ <span class="en">Ports</span>، مما يعرضه لهجمات <strong><span class="en">DoS</span></strong> (من جهاز واحد) و <strong><span class="en">DDoS</span></strong> (من أجهزة موزعة حول العالم).</div></li></ol></td><td><ol class="v-list"><li><span class="v-num">1</span><div><strong><span class="en">Lack of Global Clock</span></strong> (كل عقدة بساعتها الخاصة)</div></li><li><span class="v-num">2</span><div><strong><span class="en">Multiple Central Units</span></strong></div></li><li><span class="v-num">3</span><div><strong><span class="en">Dependent Failure of Components</span></strong>: سقوط عقدة مركزية يعطل <em>جزءاً</em> من النظام وليس النظام كله.</div></li></ol></td></tr>
                 </tbody>
               </table>
             </div>
@@ -471,7 +530,7 @@ export const CH1 = {
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">06</span> الاعتمادية والإتاحة (<span class="en">Reliability &amp; Availability</span>)</div><div class="prop-card-body">حدوث خلل (<span class="en">Disruption</span>) لا يوقف النظام كله لأن الموارد موزعة على عدة حواسيب.</div></div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">07</span> تحسين الأداء (<span class="en">Improved Performance</span>)</div>
-                <div class="prop-card-body">عبر <span class="en">Load Balancing</span> و <span class="en">Resource Replication</span>. يتأثر بـ <strong>4 عوامل</strong> (سلايد 23): (1) أداء كل محطة عمل، (2) سرعة البنية التحتية للاتصالات، (3) مدى الاعتمادية (التكرار والاتساق لهما Overhead كبير)، (4) مرونة توزيع الحمل (تخصيص المعالجات الخاملة تلقائياً).</div>
+<div class="prop-card-body">عبر <span class="en">Load Balancing</span> و <span class="en">Resource Replication</span>. يتأثر بـ <strong>4 عوامل</strong> (سلايد 23):<ol class="v-list"><li><span class="v-num">1</span><div>أداء كل محطة عمل</div></li><li><span class="v-num">2</span><div>سرعة البنية التحتية للاتصالات</div></li><li><span class="v-num">3</span><div>مدى الاعتمادية (التكرار والاتساق لهما Overhead كبير)</div></li><li><span class="v-num">4</span><div>مرونة توزيع الحمل (تخصيص المعالجات الخاملة تلقائياً).</div></li></ol></div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">08</span> قابلية التوسع (<span class="en">Scalability</span>)</div>
@@ -552,6 +611,44 @@ export const CH1 = {
                   </ul>
                 </li>
               </ul>
+            </div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 640 225" width="640">
+                <!-- Axes -->
+                <line x1="60" y1="190" x2="585" y2="190" stroke="#64748b" stroke-width="1.6"/>
+                <line x1="60" y1="22" x2="60" y2="190" stroke="#64748b" stroke-width="1.6"/>
+                <!-- Horizontal grid & Y labels (0..20) -->
+                <line x1="60" y1="173" x2="580" y2="173" stroke="#1e293b" stroke-dasharray="4 4"/>
+                <text x="50" y="177" fill="#94a3b8" font-size="10" text-anchor="end">2×</text>
+                <line x1="60" y1="156" x2="580" y2="156" stroke="#1e293b" stroke-dasharray="4 4"/>
+                <text x="50" y="160" fill="#94a3b8" font-size="10" text-anchor="end">4×</text>
+                <line x1="60" y1="106" x2="580" y2="106" stroke="#1e293b" stroke-dasharray="4 4"/>
+                <text x="50" y="110" fill="#94a3b8" font-size="10" text-anchor="end">10×</text>
+                <line x1="60" y1="26" x2="580" y2="26" stroke="#1e293b" stroke-dasharray="4 4"/>
+                <text x="50" y="30" fill="#94a3b8" font-size="10" text-anchor="end">20×</text>
+                <!-- X labels -->
+                <text x="65" y="207" fill="#94a3b8" font-size="9.5" text-anchor="middle">1</text>
+                <text x="165" y="207" fill="#94a3b8" font-size="9.5" text-anchor="middle">5</text>
+                <text x="245" y="207" fill="#94a3b8" font-size="9.5" text-anchor="middle">10</text>
+                <text x="325" y="207" fill="#94a3b8" font-size="9.5" text-anchor="middle">20</text>
+                <text x="440" y="207" fill="#94a3b8" font-size="9.5" text-anchor="middle">128</text>
+                <text x="560" y="207" fill="#94a3b8" font-size="9.5" text-anchor="middle">∞ (65536)</text>
+                <text x="325" y="221" fill="#cbd5e1" font-size="10" font-weight="700" text-anchor="middle">Number of Processors (P)</text>
+                <!-- Curves: 95% (green -> 20x), 90% (violet -> 10x), 75% (rose -> 4x), 50% (sky -> 2x) -->
+                <path d="M65,181 C140,165 240,120 350,65 C430,36 500,28 575,26" fill="none" stroke="#34d399" stroke-width="2.5"/>
+                <text x="520" y="20" fill="#6ee7b7" font-size="10" font-weight="700">95% parallel → Max 20×</text>
+                <path d="M65,181 C140,168 230,145 325,132 C410,115 490,108 575,106" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+                <text x="520" y="99" fill="#ddd6fe" font-size="10" font-weight="700">90% parallel → Max 10×</text>
+                <circle cx="165" cy="160" r="3.5" fill="#ddd6fe"/><text x="168" y="151" fill="#ddd6fe" font-size="9">3.6×</text>
+                <circle cx="245" cy="146" r="3.5" fill="#ddd6fe"/><text x="248" y="138" fill="#ddd6fe" font-size="9">5.3×</text>
+                <circle cx="325" cy="132" r="3.5" fill="#ddd6fe"/><text x="328" y="124" fill="#ddd6fe" font-size="9">6.9×</text>
+                <path d="M65,181 C150,170 250,160 360,157 L575,156" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="5 3"/>
+                <text x="520" y="149" fill="#fda4af" font-size="10" font-weight="700">75% parallel → Max 4×</text>
+                <path d="M65,181 C140,176 240,174 350,173 L575,173" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+                <text x="520" y="185" fill="#7dd3fc" font-size="10" font-weight="700">50% parallel → Max 2×</text>
+              </svg>
+              <div class="svg-caption">منحنى قانون Amdahl's Law وحدود التسريع القصوى مهما زاد عدد المعالجات (Lec 3 · Slides 33–36)</div>
             </div>
 
             <p><strong>العوامل الثلاثة التي تُقيّد التسريع (<span class="en">Factors that Limit Speedup</span> — سلايد 37 + ملاحظات):</strong></p>

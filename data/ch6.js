@@ -24,7 +24,7 @@ export const CH6 = {
           slides: 'Lec 8 · Slides 4–7 (+ Images S6, S7)',
           html: `
             <p>عندما تتشارك عدة عمليات بيانات مشتركة (تُسمى <strong>المنطقة الحرجة — <span class="en">Critical Section / CS</span></strong>)، يجب ضمان ألا تقرأها أو تعدّلها أكثر من عملية واحدة في نفس اللحظة منعاً لعدم الاتساق؛ هذه الآلية تُسمى <strong>الاستبعاد المتبادل (<span class="en">Mutual Exclusion</span>)</strong>، ولها 3 منهجيات: <code>Token-based</code>، <code>Non-token-based</code>، و <code>Permission-based</code>.</p>
-            <p><strong>نموذج النظام (<span class="en">System Model</span> — سلايد 5):</strong> يتكون من $N$ مواقع $S_1, S_2, \\dots, S_N$ يعمل على كل موقع $S_i$ عملية واحدة $p_i$. لكل موقع <strong>3 حالات</strong>: (1) <strong><span class="en">Requesting the CS</span></strong> (محجوب <span class="en">Blocked</span> ولا يمكنه طلب مزيد من الطلبات)، (2) <strong><span class="en">Executing the CS</span></strong>، (3) <strong><span class="en">Idle</span></strong> (ينفذ خارج الـ CS).</p>
+<p><strong>نموذج النظام (<span class="en">System Model</span> — سلايد 5):</strong> يتكون من $N$ مواقع $S_1, S_2, \\dots, S_N$ يعمل على كل موقع $S_i$ عملية واحدة $p_i$. لكل موقع <strong>3 حالات</strong>:</p><ol class="v-list"><li><span class="v-num">1</span><div><strong><span class="en">Requesting the CS</span></strong> (محجوب <span class="en">Blocked</span> ولا يمكنه طلب مزيد من الطلبات)</div></li><li><span class="v-num">2</span><div><strong><span class="en">Executing the CS</span></strong></div></li><li><span class="v-num">3</span><div><strong><span class="en">Idle</span></strong> (ينفذ خارج الـ CS).</div></li></ol>
             <div class="prop-grid">
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> تعقيد الرسائل (<span class="en">Message Complexity</span>)</div><div class="prop-card-body">عدد الرسائل المطلوبة لكل تنفيذ واحد للـ <code>CS</code> بواسطة موقع (مثل رسائل التحقق والتأكيد والتحديث في تطبيق بنكي).</div></div>
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> تأخير التزامن (<span class="en">Synchronization Delay — SD</span>)</div><div class="prop-card-body">الفترة الزمنية الفاصلة بين <strong>خروج آخر موقع من الـ CS</strong> وحتى <strong>دخول الموقع التالي للـ CS</strong> (<code>Figure 1</code>).</div></div>
@@ -36,6 +36,28 @@ export const CH6 = {
                   <div class="formula-box" style="margin:0.45rem 0 0;">$$\\text{System Throughput} = \\frac{1}{SD + E}$$ حيث $SD$ هو <span class="en">Synchronization Delay</span> و $E$ هو متوسط زمن تنفيذ المنطقة الحرجة (<span class="en">Average CS Execution Time</span>).</div>
                 </div>
               </div>
+            </div>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 660 150" width="660">
+                <defs><marker id="meArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#38bdf8"/></marker></defs>
+                <!-- Fig 1: SD -->
+                <text x="165" y="20" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle">Figure 1: Synchronization Delay (SD)</text>
+                <line x1="20" y1="88" x2="310" y2="88" stroke="#64748b" stroke-width="1.8" marker-end="url(#meArr)"/>
+                <line x1="88" y1="42" x2="88" y2="112" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <text x="88" y="36" fill="#fde68a" font-size="9" text-anchor="middle">Last exits CS</text>
+                <line x1="230" y1="42" x2="230" y2="112" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <text x="230" y="36" fill="#6ee7b7" font-size="9" text-anchor="middle">Next enters CS</text>
+                <rect x="88" y="96" width="142" height="24" rx="5" fill="#1e3a8a" stroke="#60a5fa"/><text x="159" y="112" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Synchronization Delay (SD)</text>
+                <!-- Fig 2: Response Time -->
+                <text x="500" y="20" fill="#fde68a" font-size="11" font-weight="700" text-anchor="middle">Figure 2: Response Time</text>
+                <line x1="350" y1="88" x2="646" y2="88" stroke="#64748b" stroke-width="1.8" marker-end="url(#meArr)"/>
+                <line x1="395" y1="42" x2="395" y2="132" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 3"/><text x="395" y="36" fill="#7dd3fc" font-size="8.8" text-anchor="middle">Req Sent</text>
+                <line x1="505" y1="42" x2="505" y2="104" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 3"/><text x="505" y="36" fill="#6ee7b7" font-size="8.8" text-anchor="middle">Enters CS</text>
+                <line x1="615" y1="42" x2="615" y2="132" stroke="#f43f5e" stroke-width="1.6" stroke-dasharray="4 3"/><text x="615" y="36" fill="#fda4af" font-size="8.8" text-anchor="middle">Exits CS</text>
+                <rect x="505" y="72" width="110" height="16" rx="4" fill="#064e3b" stroke="#34d399"/><text x="560" y="83" fill="#a7f3d0" font-size="8.5" font-weight="700" text-anchor="middle">CS Execution (E)</text>
+                <rect x="395" y="108" width="220" height="24" rx="5" fill="#451a03" stroke="#f59e0b"/><text x="505" y="124" fill="#fef3c7" font-size="10" font-weight="700" text-anchor="middle">Total Response Time</text>
+              </svg>
+              <div class="svg-caption">الفرق البصري بين Synchronization Delay (Fig. 1) و Response Time (Fig. 2) — Lec 8 · Slides 6–7</div>
             </div>
           `
         },
@@ -173,6 +195,31 @@ export const CH6 = {
             <div class="example-box">
               <strong>تتبع المثال الرسمي (صورة سلايد 25 — حلقة من 5 عقد <code>1, 2, 3, 4, 5</code> وتعطّل <code>5</code>):</strong><br/>
               تبدأ العقدة <code>2</code> الانتخاب ← ترسل <code>ELECTION: 2</code> إلى <code>3</code> ← ترسل <code>3</code> <code>ELECTION: 2,3</code> إلى <code>4</code> ← تتخطى <code>4</code> العقدة المتعطلة <code>5</code> وترسل <code>ELECTION: 2,3,4</code> إلى <code>1</code> ← ترسل <code>1</code> <code>ELECTION: 2,3,4,1</code> عائدة إلى <code>2</code>! تعود القائمة كاملة لـ <code>2</code> (أعلى رقم حي هو <strong>4</strong>)، فتدور رسالة <code>COORDINATOR</code> حول الحلقة لإعلام جميع العقد الحية!
+            </div>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 600 175" width="600">
+                <defs><marker id="rngArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#38bdf8"/></marker></defs>
+                <!-- Ring circle nodes: 1(top), 2(right-top), 3(right-bot), 4(bot), 5(left - crashed) -->
+                <circle cx="195" cy="34" r="18" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.8"/><text x="195" y="38" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">1</text>
+                <circle cx="290" cy="70" r="18" fill="#064e3b" stroke="#34d399" stroke-width="2"/><text x="290" y="74" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">2</text>
+                <circle cx="255" cy="144" r="18" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.8"/><text x="255" y="148" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">3</text>
+                <circle cx="135" cy="144" r="18" fill="#78350f" stroke="#f59e0b" stroke-width="2.2"/><text x="135" y="148" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">4 ★</text>
+                <circle cx="100" cy="70" r="18" fill="#3f111d" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="4 3"/><text x="100" y="74" fill="#fda4af" font-size="11" font-weight="700" text-anchor="middle">5 ✕</text>
+                <!-- Election arrows -->
+                <line x1="284" y1="88" x2="265" y2="127" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#rngArr)"/>
+                <line x1="236" y1="144" x2="155" y2="144" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#rngArr)"/>
+                <path d="M126,128 Q128,70 176,38" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#rngArr)"/>
+                <line x1="213" y1="40" x2="272" y2="62" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#rngArr)"/>
+                <!-- Labels box on right -->
+                <rect x="355" y="22" width="230" height="132" rx="10" fill="#131b2e" stroke="#38bdf8" stroke-width="1.4"/>
+                <text x="470" y="44" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle">Ring Election Trace (5 Crashed)</text>
+                <text x="370" y="68" fill="#e2e8f0" font-size="10">1) 2 → 3 : ELECTION [2]</text>
+                <text x="370" y="88" fill="#e2e8f0" font-size="10">2) 3 → 4 : ELECTION [2, 3]</text>
+                <text x="370" y="108" fill="#fde68a" font-size="10">3) 4 skips 5 → 1 : [2, 3, 4]</text>
+                <text x="370" y="128" fill="#e2e8f0" font-size="10">4) 1 → 2 : [2, 3, 4, 1]</text>
+                <text x="370" y="146" fill="#6ee7b7" font-size="10" font-weight="700">✓ Max = 4 → COORDINATOR!</text>
+              </svg>
+              <div class="svg-caption">مسار خوارزمية الحلقة (Ring Election Algorithm) وتخطي العقدة المتعطلة 5 (Lec 8 · Slide 25)</div>
             </div>
           `
         }
