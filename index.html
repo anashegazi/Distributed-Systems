@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
   <title>الأنظمة الموزعة — Distributed Systems (CCE4131 · د. أسماء علي حجر)</title>
-  <meta name="description" content="الشرح الشامل والمفصّل لمادة الأنظمة الموزعة CCE4131 (8 محاضرات · 6 شباتر · 260 سلايد) بدون تفويت معلومة واحدة."/>
+  <meta name="description" content="الشرح الشامل لمادة الأنظمة الموزعة CCE4131 (6 شباتر · 260 سلايد) + الامتحانات الرسمية (33 سؤال مقالي) + بنك 50 سؤال مقالي متوقع موزّعة على كل درس."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
@@ -31,46 +31,70 @@
           <div class="brand-meta">
             <span><span class="en" dir="ltr">CCE4131</span> · د. أسماء علي حجر</span>
             <span>·</span>
-            <span>6 شباتر · 8 محاضرات · 260 سلايد (تغطية 100%)</span>
+            <span>6 شباتر · 260 سلايد · 83 سؤال مقالي محلول</span>
           </div>
         </div>
       </div>
 
       <div class="header-actions">
-        <button id="open-search-btn" class="search-btn" title="بحث سريع في كل المحاضرات (Ctrl+K)">
+        <button id="open-search-btn" class="search-btn" title="بحث سريع في الشرح والامتحانات وبنك الأسئلة (Ctrl+K)">
           <i data-lucide="search" style="width:15px;height:15px;"></i>
-          <span class="desktop-only">ابحث في كل الشباتر...</span>
+          <span class="desktop-only">ابحث في الشرح والأسئلة...</span>
           <kbd class="kbd desktop-only">Ctrl K</kbd>
         </button>
-        <div id="global-progress-pill" class="progress-pill" title="نسبة الدروس التي أنهيتها">
-          <span id="global-progress-text">0 / 14</span>
+        <div id="global-progress-pill" class="progress-pill" title="الدروس المكتملة">
+          <span id="global-progress-text">0 / 14 ✓</span>
         </div>
       </div>
     </div>
 
-    <!-- Chapter Tabs Bar -->
-    <div class="chapter-bar-wrap">
+    <!-- Primary 3-Mode Bar (Lessons / Official Exams / 50-Q Essay Bank) -->
+    <div class="mode-bar-wrap">
+      <nav id="mode-tabs" class="mode-tabs custom-scroll" aria-label="الأقسام الرئيسية">
+        <button class="mode-tab active" data-mode="lessons">
+          <i data-lucide="book-open" style="width:15px;height:15px;"></i>
+          <span>الشرح الشامل + أسئلة كل درس</span>
+          <span class="mode-count">14 درس</span>
+        </button>
+        <button class="mode-tab" data-mode="exams">
+          <i data-lucide="file-check-2" style="width:15px;height:15px;"></i>
+          <span>الامتحانات الرسمية (د. أسماء)</span>
+          <span class="mode-count">33 سؤال</span>
+        </button>
+        <button class="mode-tab" data-mode="bank50">
+          <i data-lucide="sparkles" style="width:15px;height:15px;"></i>
+          <span>بنك 50 سؤال مقالي متوقع</span>
+          <span class="mode-count">50 سؤال</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Chapter Tabs Bar (visible in Lessons mode) -->
+    <div id="chapter-bar-wrap" class="chapter-bar-wrap">
       <nav id="chapter-tabs" class="chapter-tabs custom-scroll" aria-label="الشباتر"></nav>
     </div>
   </header>
 
-  <!-- Main Workspace Layout -->
-  <div class="app-layout">
+  <!-- Main Workspace Layout (Lessons Mode) -->
+  <div id="lessons-workspace" class="app-layout">
     <div id="drawer-backdrop" class="drawer-backdrop"></div>
 
     <!-- Lesson Sidebar (Right in RTL) -->
     <aside id="lesson-sidebar" class="lesson-sidebar custom-scroll" aria-label="دروس الشابتر"></aside>
 
-    <!-- Active Lesson Content -->
+    <!-- Active Lesson Content + Embedded Carousel -->
     <main id="lesson-root" class="lesson-main" tabindex="-1"></main>
   </div>
+
+  <!-- Dedicated Full-Width Views (Official Exams / 50-Q Essay Bank) -->
+  <main id="standalone-root" class="standalone-main hidden" tabindex="-1"></main>
 
   <!-- Search Modal -->
   <div id="search-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="البحث الشامل">
     <div class="search-dialog">
       <div class="search-input-row">
         <i data-lucide="search" style="width:16px;height:16px;color:#94a3b8;"></i>
-        <input id="search-input" type="text" autocomplete="off" placeholder="ابحث بالعربي أو الإنجليزي... (Flynn, Amdahl, EREW, Napster, DFS, Lamport, Bully, شفافية)"/>
+        <input id="search-input" type="text" autocomplete="off" placeholder="ابحث في الشرح والامتحانات وبنك الـ 50... (Amdahl, Lamport, Bully, NTP, EREW, Thrashing)"/>
         <kbd class="kbd">Esc</kbd>
       </div>
       <div id="search-results" class="search-results custom-scroll"></div>

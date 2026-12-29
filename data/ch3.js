@@ -41,7 +41,16 @@ export const CH3 = {
               <li><strong>الملف (<span class="en">File</span>):</strong> مجموعة بيانات لها <strong>رؤية مستخدم (<span class="en">User View / File Structure</span>)</strong> و<strong>رؤية فيزيائية (<span class="en">Physical View / Blocks</span>)</strong>.</li>
               <li><strong>الدليل (<span class="en">Directory</span>):</strong> ملف يربط الأسماء النصية بمعرّفات الملفات الداخلية (<span class="en">Internal File Identifiers</span>).</li>
 <li><strong>المهام الأربع لنظام الملفات (سلايد 10):</strong><ol class="v-list"><li><span class="v-num">1</span><div>التسمية وتحديد الموقع (<span class="en">Naming &amp; Locating</span>)</div></li><li><span class="v-num">2</span><div>الوصول للملف (<code>create, delete, open, close, read, write, append</code>)</div></li><li><span class="v-num">3</span><div>التخصيص الفيزيائي (<span class="en">Physical Allocation</span>)</div></li><li><span class="v-num">4</span><div>الأمان والحماية (<span class="en">Security &amp; Protection</span>).</div></li></ol></li>
-              <li><strong>وحدات التنفيذ التقليدية (سلايد 12):</strong> <code>Directories</code> ← <code>Files</code> ← <code>Blocks</code> ← <code>Device</code>.</li>
+              <li><strong>وحدات التنفيذ الست لنظام الملفات (<span class="en">6 File System Modules</span> — سلايد 12):</strong>
+                <ol class="v-list">
+                  <li><span class="v-num">1</span><div><strong><span class="en">Directory Module</span>:</strong> يربط أسماء الملفات بمعرّفاتها (<code>File IDs</code>).</div></li>
+                  <li><span class="v-num">2</span><div><strong><span class="en">File Module</span>:</strong> يربط معرّفات الملفات بالملفات الفعلية.</div></li>
+                  <li><span class="v-num">3</span><div><strong><span class="en">Access Control Module</span>:</strong> يتحقق من صلاحية العملية المطلوبة.</div></li>
+                  <li><span class="v-num">4</span><div><strong><span class="en">File Access Module</span>:</strong> يقرأ أو يكتب بيانات الملف أو خصائصه (<span class="en">Attributes</span>).</div></li>
+                  <li><span class="v-num">5</span><div><strong><span class="en">Block Module</span>:</strong> يصل إلى كتل القرص (<span class="en">Disk Blocks</span>) ويخصصها.</div></li>
+                  <li><span class="v-num">6</span><div><strong><span class="en">Device Module</span>:</strong> يدير الإدخال والإخراج للقرص (<span class="en">Disk I/O &amp; Buffering</span>).</div></li>
+                </ol>
+              </li>
             </ul>
             <div class="tbl-wrap">
               <table class="doc-tbl">
