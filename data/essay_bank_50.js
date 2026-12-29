@@ -16,27 +16,28 @@ export const ESSAY_BANK_50 = [
     category: 'theory',
     priority: 'high',
     marks: '3 Marks',
-    question: 'State Enslow’s definition of a Distributed System, its three main characteristics, and list the seven motivations for building distributed systems.',
+    question: 'State Enslow’s definition of a Distributed System, its three resulting characteristics, and list the seven motivations for building distributed systems.',
     answer: `
-      <p><strong>تعريف <span class="en">Enslow</span> للنظام الموزع:</strong> نظام يتكون من عدة حواسيب مستقلة (<span class="en">Autonomous Computers</span>) مرتبطة بشبكة، تظهر للمستخدم وكأنها <strong>نظام واحد متماسك (<span class="en">Single Coherent System</span>)</strong>.</p>
-      <p><strong>الخصائص الثلاث الأساسية حسب <span class="en">Enslow</span>:</strong></p>
+      <p><strong>تعريف <span class="en">Enslow</span> (<span class="en">Lec 1 · Slide 13</span>):</strong></p>
+      <div class="formula-box ltr-box"><strong>Distributed System = Distributed Hardware + Distributed Control + Distributed Data</strong></div>
+      <p><strong>الخصائص الثلاث الناتجة عن تعريف <span class="en">Enslow</span>:</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong><span class="en">Multiple Resources</span>:</strong> وجود عدة معالجات أو عقد مستقلة.</div></li>
-        <li><span class="v-num">2</span><div><strong><span class="en">Cooperative Autonomy</span>:</strong> كل عقدة مستقلة لكنها تتعاون لتحقيق هدف مشترك بلا تحكم رئيسي صارم.</div></li>
-        <li><span class="v-num">3</span><div><strong><span class="en">System Transparency</span>:</strong> يطلب المستخدم الخدمة بالاسم دون معرفة موقعها الفيزيائي.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Concurrency of components</span>:</strong> ينفّذ النظام عدة عمليات بالتوازي في نفس الوقت.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Lack of a global clock</span>:</strong> لا يمكن للنظام الاعتماد على مرجع زمني عالمي موحّد لترتيب الأحداث.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Independent failures of components</span>:</strong> تعطل جزء من النظام لا يوقف الكل؛ يجب التعامل مع الأعطال الجزئية والاستمرار.</div></li>
       </ol>
-      <p><strong>الدوافع السبعة (<span class="en">7 Motivations</span>):</strong></p>
+      <p><strong>الدوافع السبعة (<span class="en">7 Motivations — Lec 1 · Slides 9–10</span>):</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong><span class="en">Resource Sharing</span>:</strong> مشاركة الطابعات والملفات وقواعد البيانات.</div></li>
-        <li><span class="v-num">2</span><div><strong><span class="en">Computation Speedup</span>:</strong> تقسيم العمليات الثقيلة على عدة عقد.</div></li>
-        <li><span class="v-num">3</span><div><strong><span class="en">Reliability &amp; Fault Tolerance</span>:</strong> استمرار العمل عند تعطل عقدة.</div></li>
-        <li><span class="v-num">4</span><div><strong><span class="en">Scalability</span>:</strong> إضافة أجهزة جديدة بسهولة بتكلفة أقل من حاسوب عملاق واحد.</div></li>
-        <li><span class="v-num">5</span><div><strong><span class="en">Geographic Distribution</span>:</strong> فروع متباعدة جغرافياً (بنوك، شركات).</div></li>
-        <li><span class="v-num">6</span><div><strong><span class="en">Communication</span>:</strong> تسهيل التواصل وتبادل المعلومات بين المستخدمين.</div></li>
-        <li><span class="v-num">7</span><div><strong><span class="en">Cost-Effectiveness (Price/Performance)</span>:</strong> نسبة أداء إلى سعر أعلى من <span class="en">Mainframes</span>.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Resource Sharing</span>:</strong> مشاركة العتاد والبرمجيات والبيانات ومنع التكرار.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Improved Performance</span>:</strong> تقسيم المهام والمعالجة المتوازية لتنفيذ أسرع من النظام المركزي.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Reliability and Fault Tolerance</span>:</strong> إتاحة أعلى بلا نقطة فشل وحيدة (<span class="en">No SPOF</span>) مع <span class="en">Backup &amp; Redundancy</span>.</div></li>
+        <li><span class="v-num">4</span><div><strong><span class="en">Scalability</span>:</strong> سهولة إضافة أجهزة جديدة عند زيادة الطلب دون إعادة تصميم النظام.</div></li>
+        <li><span class="v-num">5</span><div><strong><span class="en">Cost Effectiveness</span>:</strong> استخدام عدة أجهزة رخيصة بدلاً من كمبيوتر واحد عملاق ومكلف.</div></li>
+        <li><span class="v-num">6</span><div><strong><span class="en">Better Communication and Collaboration</span>:</strong> رفع الإنتاجية والعمل الجماعي ومشاركة الملفات والعمل عن بُعد.</div></li>
+        <li><span class="v-num">7</span><div><strong><span class="en">Flexibility and Openness</span>:</strong> التكيف والنمو المستقبلي ودعم البيئات غير المتجانسة (<span class="en">Heterogeneous Environments</span>).</div></li>
       </ol>
     `,
-    tip: 'Enslow = Multiple Resources + Cooperative Autonomy + Transparency. والدوافع 7: Sharing, Speedup, Reliability, Scalability, Geography, Communication, Cost.'
+    tip: 'Enslow = Distributed HW + Control + Data → (1) Concurrency (2) Lack of Global Clock (3) Independent Failures.'
   },
   {
     id: 'eb-02',
@@ -49,14 +50,14 @@ export const ESSAY_BANK_50 = [
     question: 'List the eight main Application Domains of Distributed Systems and give one brief example for each.',
     answer: `
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong><span class="en">Finance &amp; Commerce</span>:</strong> التجارة الإلكترونية (<span class="en">Amazon / eBay</span>)، الصرافات الآلية (<span class="en">ATMs</span>) والأنظمة البنكية.</div></li>
-        <li><span class="v-num">2</span><div><strong><span class="en">Information Society</span>:</strong> شبكة الويب (<span class="en">WWW</span>)، محركات البحث (<span class="en">Google</span>)، ووسائل التواصل الاجتماعي.</div></li>
-        <li><span class="v-num">3</span><div><strong><span class="en">Creative Industries &amp; Entertainment</span>:</strong> الألعاب الجماعية أونلاين، البث المباشر (<span class="en">Netflix / YouTube</span>).</div></li>
-        <li><span class="v-num">4</span><div><strong><span class="en">Healthcare</span>:</strong> السجلات الصحية الإلكترونية (<span class="en">EHR</span>) والطب عن بُعد (<span class="en">Telemedicine</span>).</div></li>
-        <li><span class="v-num">5</span><div><strong><span class="en">Education</span>:</strong> منصات التعلم الإلكتروني (<span class="en">LMS / MOOCs</span>) والمكتبات الرقمية.</div></li>
-        <li><span class="v-num">6</span><div><strong><span class="en">Transport &amp; Logistics</span>:</strong> أنظمة <span class="en">GPS</span>، تتبع الشحنات، وحجز تذاكر الطيران.</div></li>
-        <li><span class="v-num">7</span><div><strong><span class="en">Science</span>:</strong> الحوسبة الشبكية (<span class="en">Grid Computing</span>) لتحليل بيانات الفيزياء والجينوم.</div></li>
-        <li><span class="v-num">8</span><div><strong><span class="en">Environmental Management</span>:</strong> شبكات الاستشعار (<span class="en">Sensor Networks</span>) لمراقبة الطقس والزلازل والتلوث.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Finance &amp; Commerce</span>:</strong> التجارة الإلكترونية (<span class="en">Amazon, eBay, PayPal</span>) والبنوك والتداول الإلكتروني.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">The Information Society</span>:</strong> معلومات الويب ومحركات البحث، <span class="en">Wikipedia</span>، و <span class="en">Facebook / MySpace</span>.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Creative Industries &amp; Entertainment</span>:</strong> الألعاب الأونلاين، الموسيقى والأفلام، و <span class="en">YouTube / Flickr</span>.</div></li>
+        <li><span class="v-num">4</span><div><strong><span class="en">Healthcare</span>:</strong> المعلوماتية الصحية، سجلات المرضى عبر الإنترنت، ومراقبة المرضى عن بُعد.</div></li>
+        <li><span class="v-num">5</span><div><strong><span class="en">Education</span>:</strong> التعليم الإلكتروني (<span class="en">e-learning</span>) والتعلم عن بُعد (<span class="en">Distance Learning</span>).</div></li>
+        <li><span class="v-num">6</span><div><strong><span class="en">Transport &amp; Logistics</span>:</strong> أنظمة <span class="en">GPS</span> وخدمات الخرائط مثل <span class="en">Google Maps &amp; Google Earth</span>.</div></li>
+        <li><span class="v-num">7</span><div><strong><span class="en">Science</span>:</strong> الشبكة الحاسوبية (<span class="en">The Grid</span>) للتعاون البحثي بين العلماء.</div></li>
+        <li><span class="v-num">8</span><div><strong><span class="en">Environmental Management</span>:</strong> تقنيات الاستشعار (<span class="en">Sensor Technology</span>) لرصد الزلازل والفيضانات والتسونامي.</div></li>
       </ol>
     `,
     tip: 'احفظ 8 مجالات: Finance · Info Society · Entertainment · Healthcare · Education · Transport · Science · Environment.'
@@ -65,52 +66,52 @@ export const ESSAY_BANK_50 = [
     id: 'eb-03',
     num: 3,
     chapterId: 'ch1',
-    lessonId: 'ch1-1',
+    lessonId: 'ch1-3',
     category: 'theory',
     priority: 'high',
     marks: '4 Marks',
-    question: 'Explain the eight types of Transparency in Distributed Systems with a brief definition of each.',
+    question: 'Explain the eight types of Transparency in Distributed Systems with a brief definition and example for each.',
     answer: `
-      <p>الشفافية (<span class="en">Transparency</span>) تعني إخفاء أن النظام موزع عبر عدة أجهزة بحيث يبدو للمستخدم والمبرمج كنظام واحد (الاختصار: <code>A-L-M-R-C-F-P-S</code>):</p>
+      <p><strong>أنواع الشفافية الثمانية (<span class="en">8 Types of Transparency — Lec 3 · Slides 27–29</span>)</strong> لإظهار النظام كـ <strong><span class="en">Single System Image</span></strong>:</p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong><span class="en">Access Transparency</span>:</strong> الوصول للموارد المحلية والبعيدة بنفس الطريقة وبنفس العمليات.</div></li>
-        <li><span class="v-num">2</span><div><strong><span class="en">Location Transparency</span>:</strong> الوصول للمورد دون معرفة مكانه الفيزيائي أو عنوان <span class="en">IP</span> الخاص به.</div></li>
-        <li><span class="v-num">3</span><div><strong><span class="en">Migration / Relocation Transparency</span>:</strong> إمكانية نقل مورد من جهاز لآخر دون تغيير اسمه أو انقطاع استخدامه.</div></li>
-        <li><span class="v-num">4</span><div><strong><span class="en">Replication Transparency</span>:</strong> إخفاء وجود عدة نسخ مكررة من نفس المورد أو البيانات.</div></li>
-        <li><span class="v-num">5</span><div><strong><span class="en">Concurrency Transparency</span>:</strong> مشاركة عدة مستخدمين لنفس المورد في وقت واحد دون تداخل أو تضارب.</div></li>
-        <li><span class="v-num">6</span><div><strong><span class="en">Failure Transparency</span>:</strong> إخفاء تعطل أحد المكونات وتعافي النظام تلقائياً دون إزعاج المستخدم.</div></li>
-        <li><span class="v-num">7</span><div><strong><span class="en">Persistence Transparency</span>:</strong> إخفاء ما إذا كان المورد محفوظاً في الذاكرة (<span class="en">RAM</span>) أم على القرص (<span class="en">Disk</span>).</div></li>
-        <li><span class="v-num">8</span><div><strong><span class="en">Scaling Transparency</span>:</strong> توسّع النظام والأحمال دون الحاجة لتغيير بنية التطبيق أو خوارزمياته.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Access Transparency</span>:</strong> الوصول للموارد المحلية والبعيدة بنفس العمليات تماماً (مثال: تصفح الويب، استعلامات <span class="en">SQL</span>).</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Location Transparency</span>:</strong> لا يعرف المستخدم مكان الموارد ولا يتضمن اسم المورد موقعه (مثال: صفحات الويب).</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Migration (Mobility) Transparency</span>:</strong> حرية نقل الموارد من موقع لآخر دون تغيير أسمائها (مثال: <span class="en">Web Pages</span>).</div></li>
+        <li><span class="v-num">4</span><div><strong><span class="en">Replication Transparency</span>:</strong> إنشاء نسخ إضافية للأداء أو الاعتمادية دون ملاحظة المستخدم.</div></li>
+        <li><span class="v-num">5</span><div><strong><span class="en">Concurrency Transparency</span>:</strong> لا يشعر المستخدم بوجود مستخدمين آخرين حتى لو تشاركوا نفس المورد (مثال: <span class="en">ATM, DBMS</span>).</div></li>
+        <li><span class="v-num">6</span><div><strong><span class="en">Failure Transparency</span>:</strong> إخفاء الأعطال (<span class="en">Concealment of faults</span>) وإكمال المهام رغم سقوط مكونات (مثال: <span class="en">DBMS</span>).</div></li>
+        <li><span class="v-num">7</span><div><strong><span class="en">Performance Transparency</span>:</strong> تغيّر الحمل لا يدهور الأداء؛ إعادة تهيئة تلقائية حسب الحمل (<span class="en">Automatic Reconfiguration</span>).</div></li>
+        <li><span class="v-num">8</span><div><strong><span class="en">Scaling Transparency</span>:</strong> توسّع النظام والتطبيقات في الحجم دون تغيير هيكل النظام أو خوارزميات التطبيق (مثال: <span class="en">WWW</span>).</div></li>
       </ol>
     `,
-    tip: 'كلمة السر A-L-M-R-C-F-P-S: Access, Location, Migration, Replication, Concurrency, Failure, Persistence, Scaling.'
+    tip: 'A-L-M-R-C-F-P-S (من محاضرة 3): Access, Location, Migration, Replication, Concurrency, Failure, Performance, Scaling.'
   },
   {
     id: 'eb-04',
     num: 4,
     chapterId: 'ch1',
-    lessonId: 'ch1-1',
+    lessonId: 'ch1-3',
     category: 'compare',
     priority: 'medium',
     marks: '3 Marks',
     question: 'Discuss the three main Disadvantages of Distributed Systems, and differentiate between Masking Failures and Failing Gracefully in Fault Tolerance.',
     answer: `
-      <p><strong>العيوب الثلاثة الرئيسية للأنظمة الموزعة:</strong></p>
+      <p><strong>العيوب الثلاثة الرئيسية للأنظمة الموزعة (<span class="en">Lec 3 · Slide 19</span>):</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong><span class="en">Software Complexity</span>:</strong> صعوبة تصميم وتصحيح الأخطاء في البرمجيات الموزعة مقارنة بالمركزية.</div></li>
-        <li><span class="v-num">2</span><div><strong><span class="en">Network Dependency</span>:</strong> تشبّع الشبكة أو انقطاعها أو فقدان الحزم يوقف أو يبطئ النظام.</div></li>
-        <li><span class="v-num">3</span><div><strong><span class="en">Security &amp; Privacy Risks</span>:</strong> سهولة الوصول للشبكة توسّع سطح الهجوم وتزيد خطر تسرب البيانات السرية.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Software Complexity</span>:</strong> صعوبة وتعقيد تطوير أنظمة التشغيل ولغات البرمجة والتطبيقات الموزعة.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Networking Problems</span>:</strong> ضياع الرسائل (<span class="en">Loss of messages</span>) وزيادة الحمل (<span class="en">Overloading</span>).</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Security Problems</span>:</strong> المشاركة الواسعة تخلق تحديات كبيرة لحماية سرية البيانات.</div></li>
       </ol>
-      <p><strong>الفرق بين أسلوبَي التعامل مع الأعطال (<span class="en">Fault Tolerance</span>):</strong></p>
+      <p><strong>الفرق بين أسلوبَي <span class="en">Fault Tolerance</span> (<span class="en">Lec 3 · Slide 26</span>):</strong></p>
       <div class="tbl-wrap"><table class="doc-tbl">
-        <thead><tr><th>الأسلوب</th><th>المعنى والآلية</th><th>مثال</th></tr></thead>
+        <thead><tr><th>الأسلوب</th><th>المعنى والآلية</th></tr></thead>
         <tbody>
-          <tr><td><strong><span class="en">Mask Failures</span></strong></td><td>إخفاء العطل تماماً عن المستخدم بإعادة المحاولة أو تحويل الطلب لنسخة بديلة.</td><td>إعادة إرسال رسالة مفقودة أو قراءة ملف من <span class="en">Replica</span> سليمة.</td></tr>
-          <tr><td><strong><span class="en">Fail Gracefully</span></strong></td><td>التوقف المنظم والآمن مع إبلاغ المستخدم وحماية البيانات من التلف عند تعذر الإخفاء.</td><td>ظهور رسالة «الخدمة غير متاحة مؤقتاً» بدلاً من تجمّد النظام أو تلف قاعدة البيانات.</td></tr>
+          <tr><td><strong><span class="en">Mask the fault</span></strong></td><td>إخفاء العطل عن المستخدم مع استمرار العمل (حتى لو بأداء أقل) دون فقدان للبيانات.</td></tr>
+          <tr><td><strong><span class="en">Fail gracefully</span></strong></td><td>التوقف المنظم والمتوقع مؤقتاً دون فقدان أو تلف للبيانات عند تعذر إخفاء العطل.</td></tr>
         </tbody>
       </table></div>
     `,
-    tip: '3 Disadvantages: Software · Network · Security. والـ Fault Tolerance نوعان: Mask (إخفاء) أو Fail Gracefully (انسحاب آمن).'
+    tip: '3 Disadvantages (Lec 3 S19): Software · Networking · Security. Fault Tolerance (Lec 3 S26): Mask the fault vs. Fail gracefully.'
   },
   {
     id: 'eb-05',
@@ -120,20 +121,20 @@ export const ESSAY_BANK_50 = [
     category: 'compare',
     priority: 'high',
     marks: '4 Marks',
-    question: 'Explain Flynn’s Taxonomy of computer architectures (SISD, SIMD, MISD, MIMD) and compare them in terms of instruction streams, data streams, and real-world examples.',
+    question: 'Explain Flynn’s Taxonomy of computer architectures (SISD, SIMD, MISD, MIMD) and compare them in terms of instruction streams, data streams, and lecture examples.',
     answer: `
-      <p>يصنّف <strong><span class="en">Flynn's Taxonomy</span></strong> معماريات الحاسوب حسب عدد تدفقات التعليمات (<span class="en">Instruction Streams</span>) وتدفقات البيانات (<span class="en">Data Streams</span>):</p>
+      <p>يصنّف <strong><span class="en">Flynn's Taxonomy</span></strong> (<span class="en">Lec 2 · Slides 4–17</span>) معماريات الحاسوب حسب عدد تدفقات التعليمات (<span class="en">Instruction Streams</span>) وتدفقات البيانات (<span class="en">Data Streams</span>):</p>
       <div class="tbl-wrap"><table class="doc-tbl">
-        <thead><tr><th>التصنيف</th><th>الاسم الكامل</th><th>التعليمات / البيانات</th><th>طريقة العمل ومثال</th></tr></thead>
+        <thead><tr><th>التصنيف</th><th>الاسم الكامل</th><th>التعليمات / البيانات</th><th>طريقة العمل ومثال المحاضرة</th></tr></thead>
         <tbody>
-          <tr><td><strong><span class="en">SISD</span></strong></td><td><span class="en">Single Instruction, Single Data</span></td><td>تعليمة واحدة · بيان واحد</td><td>حاسوب تسلسلي تقليدي (<span class="en">Von Neumann</span>) — معالج واحد ينفذ تعليمة واحدة في اللحظة.</td></tr>
-          <tr><td><strong><span class="en">SIMD</span></strong></td><td><span class="en">Single Instruction, Multiple Data</span></td><td>تعليمة واحدة · بيانات متعددة</td><td>وحدة تحكم رئيسية (<span class="en">Master CU</span>) تبث نفس التعليمة لكل الـ <span class="en">PEs</span> على بيانات مختلفة (مثل <strong><span class="en">GPUs</span></strong> ومعالجة الصور والمصفوفات).</td></tr>
-          <tr><td><strong><span class="en">MISD</span></strong></td><td><span class="en">Multiple Instruction, Single Data</span></td><td>تعليمات متعددة · بيان واحد</td><td>نادر عملياً — يُستخدم في أنظمة التسامح مع الأعطال (<span class="en">Fault-Tolerant</span>) مثل حواسيب مكوك الفضاء التي تفحص نفس البيان بعدة خوارزميات.</td></tr>
-          <tr><td><strong><span class="en">MIMD</span></strong></td><td><span class="en">Multiple Instruction, Multiple Data</span></td><td>تعليمات متعددة · بيانات متعددة</td><td>الأكثر شيوعاً — عدة معالجات مستقلة تنفذ برامج مختلفة على بيانات مختلفة (معالجات <span class="en">Multi-Core</span>، العناقيد، والأنظمة الموزعة).</td></tr>
+          <tr><td><strong><span class="en">SISD</span></strong></td><td><span class="en">Single Instruction, Single Data</span></td><td>تعليمة واحدة · بيان واحد</td><td>حواسيب <span class="en">von Neumann</span> أحادية المعالج (<span class="en">Uniprocessors</span>) — آلة تسلسلية بلا توازي.</td></tr>
+          <tr><td><strong><span class="en">SIMD</span></strong></td><td><span class="en">Single Instruction, Multiple Data</span></td><td>تعليمة واحدة · بيانات متعددة</td><td><span class="en">Master CU</span> تبث نفس التعليمة لكل الـ <span class="en">PEs</span> على بيانات مختلفة (<span class="en">Array &amp; Vector Processors / GPUs</span> — مثل جمع المصفوفات).</td></tr>
+          <tr><td><strong><span class="en">MISD (SDMI)</span></strong></td><td><span class="en">Multiple Instruction, Single Data</span></td><td>تعليمات متعددة · بيان واحد</td><td>$N$ تيارات تعليمات على نفس تيار البيانات — أمثلة المحاضرة: <strong><span class="en">Pipelined Processors</span></strong> ومثال فحص العدد الأولي (<span class="en">Prime Number Check</span>).</td></tr>
+          <tr><td><strong><span class="en">MIMD</span></strong></td><td><span class="en">Multiple Instruction, Multiple Data</span></td><td>تعليمات متعددة · بيانات متعددة</td><td>الأعم والأقوى: عدة معالجات مستقلة غير متزامنة — تنقسم إلى <strong><span class="en">Multiprocessors</span></strong> و <strong><span class="en">Multi-computers</span></strong>.</td></tr>
         </tbody>
       </table></div>
     `,
-    tip: 'SISD = تقليدي · SIMD = GPU/مصفوفات · MISD = نادر/فضاء · MIMD = Multi-Core والأنظمة الموزعة.'
+    tip: 'SISD = von Neumann · SIMD = Array/Vector/GPU · MISD = Pipelined/Prime Check · MIMD = Multiprocessors & Multi-computers.'
   },
   {
     id: 'eb-06',
@@ -143,26 +144,26 @@ export const ESSAY_BANK_50 = [
     category: 'theory',
     priority: 'medium',
     marks: '3 Marks',
-    question: 'List the four techniques used to speed up SISD processors, outline the five stages of Instruction Pipelining, and state the time complexity of summing N numbers on an SISD machine.',
+    question: 'List the four techniques used to speed up SISD processors, outline the five stages of Pipelining, and state the time complexity of summing N numbers on an SISD machine.',
     answer: `
-      <p><strong>1) الطرق الأربع لتسريع معالجات <span class="en">SISD</span>:</strong></p>
+      <p><strong>1) الطرق الأربع لتسريع معالجات <span class="en">SISD</span> (<span class="en">Lec 2 · Slide 7</span>):</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong><span class="en">Instruction Pipelining</span>:</strong> تداخل مراحل تنفيذ التعليمات المتتابعة مثل خط إنتاج المصنع.</div></li>
-        <li><span class="v-num">2</span><div><strong><span class="en">Superscalar Execution</span>:</strong> تنفيذ أكثر من تعليمة مستقلة في نفس دورة الساعة عبر وحدات تنفيذ متعددة.</div></li>
-        <li><span class="v-num">3</span><div><strong><span class="en">Cache Memory</span>:</strong> ذاكرة سريعة جداً قرب المعالج لتقليل زمن الوصول للـ <span class="en">RAM</span>.</div></li>
-        <li><span class="v-num">4</span><div><strong><span class="en">Increasing Clock Speed</span>:</strong> رفع تردد الساعة (له حد فيزيائي بسبب الحرارة والطاقة).</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Multiprogramming</span>:</strong> تشارك أكثر من برنامج للـ CPU بالتناوب بشرائح زمنية (مثل <span class="en">Round Robin</span>).</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Simultaneous I/O</span>:</strong> تنفيذ عمليات الإدخال والإخراج (<span class="en">I/O</span>) بالتوازي مع تنفيذ برنامج المستخدم.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Multifunction PU</span>:</strong> وجود وحدات وظيفية متوازية داخل المعالج، لكل وحدة وظيفتها وتيار بياناتها.</div></li>
+        <li><span class="v-num">4</span><div><strong><span class="en">Pipelining</span>:</strong> تقسيم تنفيذ التعليمة إلى مراحل متداخلة كخط تجميع.</div></li>
       </ol>
-      <p><strong>2) المراحل الخمس لخط الأنابيب (<span class="en">5-Stage Pipeline</span>):</strong></p>
+      <p><strong>2) المراحل الخمس للـ <span class="en">Pipelining</span> (<span class="en">Lec 2 · Slide 7</span>):</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong><span class="en">IF (Instruction Fetch)</span>:</strong> جلب التعليمة من الذاكرة.</div></li>
-        <li><span class="v-num">2</span><div><strong><span class="en">ID (Instruction Decode)</span>:</strong> فك شفرة التعليمة وقراءة السجلات.</div></li>
-        <li><span class="v-num">3</span><div><strong><span class="en">EX (Execute)</span>:</strong> تنفيذ العملية الحسابية/المنطقية في الـ <code>ALU</code>.</div></li>
-        <li><span class="v-num">4</span><div><strong><span class="en">MEM (Memory Access)</span>:</strong> قراءة أو كتابة البيانات في الذاكرة إن لزم.</div></li>
-        <li><span class="v-num">5</span><div><strong><span class="en">WB (Write Back)</span>:</strong> كتابة الناتج النهائي في السجل (<span class="en">Register</span>).</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Fetch</span>:</strong> جلب التعليمة من الذاكرة.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Decode</span>:</strong> فك تشفير التعليمة.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Operand Fetch</span>:</strong> جلب المعطيات/المعاملات.</div></li>
+        <li><span class="v-num">4</span><div><strong><span class="en">ALU Execute</span>:</strong> تنفيذ العملية في وحدة الحساب والمنطق.</div></li>
+        <li><span class="v-num">5</span><div><strong><span class="en">Write Back</span>:</strong> كتابة النتيجة.</div></li>
       </ol>
-      <p><strong>3) التعقيد الزمني لجمع $N$ أرقام على <span class="en">SISD</span>:</strong> يحتاج $N-1$ عملية جمع متسلسلة ← التعقيد الزمني هو <strong>$O(N)$</strong>.</p>
+      <p><strong>3) التعقيد الزمني لجمع $N$ أرقام على <span class="en">SISD</span>:</strong> يحتاج $N$ وصولاً للذاكرة و $N-1$ عملية جمع متسلسلة ← التعقيد الزمني هو <strong>$O(N)$</strong>.</p>
     `,
-    tip: '5 Pipeline Stages: IF → ID → EX → MEM → WB. وجمع N أرقام على SISD = O(N).'
+    tip: '4 SISD Speedups: Multiprogramming · Simultaneous I/O · Multifunction PU · Pipelining. و5 مراحل: Fetch → Decode → Operand Fetch → ALU Execute → Write Back.'
   },
   {
     id: 'eb-07',
@@ -387,14 +388,14 @@ export const ESSAY_BANK_50 = [
     marks: '4 Marks',
     question: '(Solved Problem — Parallel Search & Summing Complexities) (a) Compare the time complexity of searching an array of m elements on N processors across EREW, CREW, ERCW, and CRCW. (b) Compare the time complexity of summing m numbers on: Uniprocessor, Shared Memory (N processors), and Square Mesh (N processors).',
     answer: `
-      <p><strong>(a) التعقيد الزمني للبحث عن عنصر في مصفوفة طولها $m$ على $N$ معالجاً:</strong></p>
+      <p><strong>(a) التعقيد الزمني لخوارزمية <span class="en">Shared_Memory_Search</span> على $m$ عنصر و $N$ معالجاً (<span class="en">Lec 4 · Slides 10–13</span>):</strong></p>
       <div class="tbl-wrap"><table class="doc-tbl">
-        <thead><tr><th>النموذج</th><th>التعقيد الزمني للبحث</th><th>السبب</th></tr></thead>
+        <thead><tr><th>النموذج</th><th>Step 1 (قراءة $x$)</th><th>Step 2 (بحث $m/N$)</th><th>Step 3 (كتابة $K$)</th><th>التعقيد الكلي</th></tr></thead>
         <tbody>
-          <tr><td><strong><span class="en">EREW</span></strong></td><td>$O(m/N + \\log N)$</td><td>توزيع قيمة البحث وجمع النتيجة يحتاج شجرة ثنائية $O(\\log N)$ لمنع القراءة/الكتابة المتزامنة.</td></tr>
-          <tr><td><strong><span class="en">CREW</span></strong></td><td>$O(m/N + \\log N)$</td><td>القراءة المتزامنة مسموحة لكن الكتابة حصرية ← جمع النتيجة لا يزال يحتاج $\\log N$.</td></tr>
-          <tr><td><strong><span class="en">ERCW</span></strong></td><td>$O(m/N + \\log N)$</td><td>توزيع قيمة البحث حصري ← يحتاج $\\log N$ للبث.</td></tr>
-          <tr><td><strong><span class="en">CRCW</span></strong></td><td><strong>$O(m/N)$</strong></td><td>القراءة والكتابة متزامنتان معاً ← كل معالج يقرأ المفتاح ويكتب النتيجة فوراً (الأسرع!).</td></tr>
+          <tr><td><strong><span class="en">EREW</span></strong></td><td>$O(N)$</td><td>$O(m/N)$</td><td>$O(N)$</td><td><strong>$O(N) + O(m/N)$</strong></td></tr>
+          <tr><td><strong><span class="en">ERCW</span></strong></td><td>$O(N)$</td><td>$O(m/N)$</td><td>$O(1)$</td><td><strong>$O(N) + O(m/N)$</strong></td></tr>
+          <tr><td><strong><span class="en">CREW</span></strong></td><td>$O(1)$</td><td>$O(m/N)$</td><td>$O(N)$</td><td><strong>$O(N) + O(m/N)$</strong></td></tr>
+          <tr><td><strong><span class="en">CRCW</span></strong></td><td>$O(1)$</td><td>$O(m/N)$</td><td>$O(1)$</td><td><strong>$O(m/N)$ (الأسرع!)</strong></td></tr>
         </tbody>
       </table></div>
       <p><strong>(b) مقارنة تعقيد جمع $m$ أرقام على المعماريات الثلاث:</strong></p>
@@ -585,16 +586,16 @@ export const ESSAY_BANK_50 = [
           <tr><td><strong><span class="en">Push Model</span></strong></td><td>الخادم يدفع الكود للعميل أو لعقدة أخرى تلقائياً.</td><td>إرسال استعلامات أو تحديثات منسّقة لتُنفَّذ قرب البيانات.</td></tr>
         </tbody>
       </table></div>
-      <p><strong>3) الأسباب الأربعة لهجرة الكود (<span class="en">4 Reasons for Code Migration</span>):</strong></p>
+      <p><strong>3) الأسباب الأربعة لهجرة الكود (<span class="en">4 Reasons of Code Migration — Lec 4 Notes</span>):</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong><span class="en">Load Balancing</span>:</strong> نقل العمليات من أجهزة مزدحمة لأخرى خاملة.</div></li>
-        <li><span class="v-num">2</span><div><strong><span class="en">Reducing Network Traffic</span>:</strong> نقل الكود الصغير للبيانات الضخمة بدلاً من نقل البيانات.</div></li>
-        <li><span class="v-num">3</span><div><strong><span class="en">Dynamic Configuration</span>:</strong> تحميل البروتوكولات أو التعريفات عند الحاجة فقط.</div></li>
-        <li><span class="v-num">4</span><div><strong><span class="en">Exploiting Parallelism</span>:</strong> تشغيل أجزاء من الكود على عدة عقد معاً.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Load Balancing</span>:</strong> نقل العمل من نظام مزدحم إلى نظام خفيف.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Computation Speed Up</span>:</strong> تسريع تنفيذ الحسابات عبر نقل الكود للبيانات أو لمعالج أسرع.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Software Preference</span>:</strong> الانتقال لجهاز تتوفر عليه البرمجيات أو المكتبات المطلوبة.</div></li>
+        <li><span class="v-num">4</span><div><strong><span class="en">Hardware Preference</span>:</strong> الانتقال لجهاز تتوفر فيه إمكانيات العتاد المناسبة للعملية.</div></li>
       </ol>
-      <p><strong>4) <span class="en">Thin Client / Compute Server</span>:</strong> طبقة واجهة خفيفة (<span class="en">GUI</span>) على جهاز العميل فقط، بينما ينفّذ <code>Compute Server</code> القوي التطبيقات الثقيلة بالكامل ويرسل تحديثات الشاشة للعميل.</p>
+      <p><strong>4) <span class="en">Thin Client / Compute Server</span>:</strong> طبقة واجهة خفيفة (<span class="en">Windows-based UI</span>) على جهاز العميل فقط، بينما ينفّذ <code>Compute Server</code> القوي التطبيقات الثقيلة بالكامل ويرسل تحديثات الشاشة للعميل.</p>
     `,
-    tip: 'Code Migration: Load Balancing · Less Traffic · Dynamic Config · Parallelism.'
+    tip: 'Code Migration (4 Reasons): Load Balancing · Computation Speed Up · Software Preference · Hardware Preference.'
   },
 
   // =========================================================================
@@ -943,30 +944,32 @@ export const ESSAY_BANK_50 = [
     category: 'problem',
     priority: 'high',
     marks: '5 Marks',
-    question: '(Solved Problem — Task Assignment Cost & Minimum Cutset) Using the lecture’s 6-task (t1..t6) execution costs on nodes n1, n2 and inter-task communication costs (IPC): (a) Calculate the total cost (Execution + IPC) for Assignment 1 (Serial: all on n1) vs. Assignment 2 (Optimal split: {t1,t2,t3} on n1 and {t4,t5,t6} on n2). (b) Explain how the Static Assignment Graph Minimum Cutset finds the optimal assignment.',
+    question: '(Solved Problem — Task Assignment Cost & Minimum Cutset) Using the lecture’s 6-task (t1..t6) execution costs on nodes n1, n2 and inter-task communication costs c_ij: (a) Calculate the total cost (Execution + Communication) for Assignment 1 ({t1,t2,t3}→n1, {t4,t5,t6}→n2) vs. Assignment 2 ({t1,t2,t3,t4,t5}→n1, {t6}→n2). (b) Explain how the Static Assignment Graph Minimum Cutset finds the optimal cost (38).',
     answer: `
-      <p><strong>معطيات المحاضرة (<span class="en">Lec 6</span>):</strong></p>
+      <p><strong>معطيات المحاضرة (<span class="en">Lec 6 · Slides 29–33</span>):</strong></p>
       <div class="tbl-wrap"><table class="doc-tbl">
         <thead><tr><th>المهمة</th><th>$t_1$</th><th>$t_2$</th><th>$t_3$</th><th>$t_4$</th><th>$t_5$</th><th>$t_6$</th></tr></thead>
         <tbody>
-          <tr><td><strong>التنفيذ على $n_1$</strong></td><td>5</td><td>2</td><td>4</td><td>6</td><td>5</td><td>2</td></tr>
-          <tr><td><strong>التنفيذ على $n_2$</strong></td><td>10</td><td>$\\infty$</td><td>4</td><td>3</td><td>2</td><td>4</td></tr>
+          <tr><td><strong>التنفيذ على $n_1$ ($x_{a1}$)</strong></td><td>5</td><td>2</td><td>4</td><td>6</td><td>5</td><td>$\\infty$</td></tr>
+          <tr><td><strong>التنفيذ على $n_2$ ($x_{a2}$)</strong></td><td>10</td><td>$\\infty$</td><td>4</td><td>3</td><td>2</td><td>4</td></tr>
         </tbody>
       </table></div>
-      <p>تكاليف التواصل (<span class="en">IPC</span>) بين المهام فقط إذا وُضعت على <strong>عقدتين مختلفتين</strong>: $(t_1,t_2)=6,\\; (t_1,t_3)=4,\\; (t_2,t_3)=8,\\; (t_2,t_4)=12,\\; (t_3,t_5)=11,\\; (t_4,t_5)=5,\\; (t_4,t_6)=3,\\; (t_5,t_6)=4$ (مثال توزيع مقطعي).</p>
-      <p><strong>(a) حساب التكلفة الكلية = تكلفة التنفيذ (<span class="en">Execution</span>) + تكلفة التواصل العابر (<span class="en">Cross-Node IPC</span>):</strong></p>
+      <p>تكاليف الاتصال ($c_{ij}$) غير الصفرية: $(t_1,t_2)=6,\\; (t_1,t_3)=4,\\; (t_1,t_6)=12,\\; (t_2,t_3)=8,\\; (t_2,t_4)=12,\\; (t_2,t_5)=3,\\; (t_3,t_5)=11,\\; (t_4,t_5)=5$.</p>
+      <p><strong>(a) حساب التكلفة الكلية = تكلفة التنفيذ ($x$) + تكلفة الاتصال العابر ($c$):</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>الإسناد الأول (مقارنة المحاضرة — توزيع غير أمثل: <code>Total = 58</code>):</strong> عندما تُوزَّع مهام مترابطة بتكلفة تواصل عالية بين $n_1$ و $n_2$، يرتفع مجموع التنفيذ + التواصل العابر إلى <strong>$58$</strong>!</div></li>
-        <li><span class="v-num">2</span><div><strong>الإسناد الأمثل (<span class="en">Optimal Assignment</span> — <code>{t1,t2,t3}→n1</code> و <code>{t4,t5,t6}→n2</code> أو المقطع الأدنى = <code>38</code>):</strong>
-          <br/>• نلاحظ أن $t_2$ لا يمكنها العمل على $n_2$ لأن تكلفتها $\\infty$.
-          <br/>• تجميع المهام المتفاعلة بكثافة معاً يخفض التكلفة الإجمالية إلى <strong>$38$</strong> (توفير $20$ وحدة تكلفة مقارنة بـ $58$!).</div></li>
+        <li><span class="v-num">1</span><div><strong>التعيين 1 (<code>{t1,t2,t3}→n1</code> و <code>{t4,t5,t6}→n2</code>):</strong>
+          <br/>• التنفيذ: $x = 5 + 2 + 4 + 3 + 2 + 4 = \\mathbf{20}$.
+          <br/>• الاتصال العابر: $c = c_{16}(12) + c_{24}(12) + c_{25}(3) + c_{35}(11) = \\mathbf{38}$.
+          <br/>• <strong>الإجمالي = $20 + 38 = \\mathbf{58}$</strong>.</div></li>
+        <li><span class="v-num">2</span><div><strong>التعيين 2 — الأمثل (<code>{t1,t2,t3,t4,t5}→n1</code> و <code>{t6}→n2</code>):</strong>
+          <br/>• التنفيذ: $x = 5 + 2 + 4 + 6 + 5 + 4 = \\mathbf{26}$.
+          <br/>• الاتصال العابر: $c = c_{16} = \\mathbf{12}$ (باقي الأزواج على نفس العقدة $n_1$).
+          <br/>• <strong>الإجمالي = $26 + 12 = \\mathbf{38}$</strong> (أقل بـ 20 وحدة!).</div></li>
       </ol>
-      <p><strong>(b) طريقة الرسم البياني والقطع الأدنى (<span class="en">Static Assignment Graph — Minimum Cutset</span>):</strong></p>
+      <p><strong>(b) طريقة <span class="en">Static Assignment Graph &amp; Minimum Cutset</span> (سلايد 33):</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div>نرسم العقدتين $n_1, n_2$ والمهام $t_1..t_6$ كرؤوس في الرسم البياني.</div></li>
-        <li><span class="v-num">2</span><div>نصل كل مهمة $t_i$ بالعقدة $n_1$ بوزن يساوي <strong>تكلفة تنفيذها على $n_2$</strong> (العكس!)، ونصلها بـ $n_2$ بوزن يساوي <strong>تكلفة تنفيذها على $n_1$</strong> — حتى إذا قطعنا الوصلة نحو $n_2$ (أي أبقينا المهمة مع $n_1$) نحسب تكلفة تنفيذها على $n_1$!</div></li>
-        <li><span class="v-num">3</span><div>نصل بين كل مهمتين $t_i, t_j$ بوزن يساوي تكلفة التواصل <code>IPC(ti, tj)</code>.</div></li>
-        <li><span class="v-num">4</span><div>نبحث عن <strong><span class="en">Minimum Cutset</span></strong> الذي يفصل $n_1$ عن $n_2$ بأقل مجموع أوزان ممكن ← هذا القطع يمثل تلقائياً <strong>أقل مجموع لـ (التنفيذ + التواصل) = الحل الأمثل!</strong></div></li>
+        <li><span class="v-num">1</span><div>نصل كل مهمة $t_k$ بالعقدة $n_1$ بوزن <strong>تكلفة تنفيذها على $n_2$ ($x_{k2}$)</strong>، ونصلها بـ $n_2$ بوزن <strong>تكلفة تنفيذها على $n_1$ ($x_{k1}$)</strong> (بالعكس!)، ونصل المهام ببعضها بوزن $c_{ij}$.</div></li>
+        <li><span class="v-num">2</span><div>القطع الأصغر (<strong><span class="en">Minimum Cutset</span></strong>) يفصل $\\{n_1, t_1..t_5\\}$ عن $\\{t_6, n_2\\}$ بقطع الأضلاع: $(n_1,t_6)=4,\\; (t_2,n_2)=2,\\; (t_1,t_6)=12,\\; (t_1,n_2)=5,\\; (t_3,n_2)=4,\\; (t_4,n_2)=6,\\; (t_5,n_2)=5$ ← <strong>المجموع $= 38$</strong>!</div></li>
       </ol>
     `,
     tip: 'سر الـ Min Cutset: وزن الضلع (t_i, n_1) = تكلفة تنفيذ t_i على n_2 (بالعكس!) حتى يحسب القطع تكلفة التنفيذ الصحيحة + الـ IPC العابر.'
@@ -1296,17 +1299,17 @@ export const ESSAY_BANK_50 = [
     category: 'problem',
     priority: 'high',
     marks: '4 Marks',
-    question: '(Solved Problem — Ring Election Algorithm Trace) Processes 0 through 7 are arranged in a logical ring (0→1→2→3→4→5→6→7→0). Suppose processes 7 (coordinator), 6, and 5 have crashed, and Process 2 notices the failure and initiates an election. Trace the ELECTION and COORDINATOR messages around the ring and determine the new coordinator.',
+    question: '(Solved Problem — Ring Election Algorithm Trace, Lec 8 Slide 25) Five processes {1, 2, 3, 4, 5} are arranged in a logical ring (1→2→3→4→5→1). Suppose Process 5 (coordinator) has crashed, and Process 2 notices the failure and initiates an election. Trace the ELECTION and COORDINATOR messages around the ring and determine the new coordinator.',
     answer: `
-      <p><strong>قاعدة <span class="en">Ring Election Algorithm</span>:</strong> لا يُستخدم توكن؛ كل عملية تعرف خليفتها الحي التالي وتضيف رقمها إلى قائمة داخل رسالة <code>ELECTION</code> حتى تدور دورة كاملة.</p>
+      <p><strong>قاعدة <span class="en">Ring Election Algorithm</span> (<span class="en">Lec 8 · Slides 24–25</span>):</strong> كل عملية تعرف خليفتها (<span class="en">Successor</span>) وتضيف رقمها لقائمة داخل رسالة <code>ELECTION</code> وتتخطى أي عقدة متعطلة حتى تدور دورة كاملة.</p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div>تبدأ العملية <code>2</code> بإرسال رسالة <code>ELECTION([2])</code> إلى جارتها الحية <code>3</code>.</div></li>
-        <li><span class="v-num">2</span><div>تضيف <code>3</code> رقمها وترسل <code>ELECTION([2, 3])</code> إلى <code>4</code>.</div></li>
-        <li><span class="v-num">3</span><div>تضيف <code>4</code> رقمها وتحاول الإرسال إلى <code>5</code> (ميتة) ثم <code>6</code> (ميتة) ثم <code>7</code> (ميتة) ← <strong>تتخطاها جميعاً</strong> وترسل <code>ELECTION([2, 3, 4])</code> إلى أول حي وهو <strong><code>0</code></strong>!</div></li>
-        <li><span class="v-num">4</span><div>تضيف <code>0</code> رقمها ← <code>[2, 3, 4, 0]</code> إلى <code>1</code>، ثم تضيف <code>1</code> رقمها ← <code>[2, 3, 4, 0, 1]</code> وتعود الرسالة إلى <strong><code>2</code></strong>.</div></li>
-        <li><span class="v-num">5</span><div>ترى <code>2</code> أن رقمها موجود بالفعل في القائمة (اكتملت الدورة!) فتختار <strong>أكبر رقم في القائمة = <code>4</code></strong>، وتُحوّل الرسالة إلى <strong><code>COORDINATOR(4, members=[2,3,4,0,1])</code></strong> لتدور دورة ثانية لإبلاغ الجميع ثم تُحذف عند عودتها لـ <code>2</code>.</div></li>
+        <li><span class="v-num">1</span><div>تبدأ العملية <code>2</code> بإرسال رسالة <code>ELECTION: [2]</code> إلى خليفتها <code>3</code>.</div></li>
+        <li><span class="v-num">2</span><div>تضيف <code>3</code> رقمها وترسل <code>ELECTION: [2, 3]</code> إلى <code>4</code>.</div></li>
+        <li><span class="v-num">3</span><div>تضيف <code>4</code> رقمها وتكتشف أن <code>5</code> متعطلة ← <strong>تتخطى <code>5</code></strong> وترسل <code>ELECTION: [2, 3, 4]</code> إلى <strong><code>1</code></strong>!</div></li>
+        <li><span class="v-num">4</span><div>تضيف <code>1</code> رقمها وترسل <code>ELECTION: [2, 3, 4, 1]</code> عائدة إلى <strong><code>2</code></strong>.</div></li>
+        <li><span class="v-num">5</span><div>تكتمل الدورة عند <code>2</code> فتختار <strong>أكبر رقم في القائمة = <code>4</code></strong>، وتُرسل رسالة <strong><code>COORDINATOR(4)</code></strong> حول الحلقة لإبلاغ جميع العقد الحية!</div></li>
       </ol>
-      <div class="formula-box"><strong>الفائز:</strong> العملية <strong><code>4</code></strong> · <strong>إجمالي الدورات:</strong> دورتان كاملتان (دورة <code>ELECTION</code> + دورة <code>COORDINATOR</code>).</div>
+      <div class="formula-box"><strong>الفائز:</strong> العملية <strong><code>4</code></strong> · <strong>إجمالي الدورات:</strong> دورتان (دورة <code>ELECTION</code> + دورة <code>COORDINATOR</code>).</div>
     `,
     tip: 'في Ring: تتخطى العقد الميتة تلقائياً، وعندما تعود الرسالة للمُبادِر يختار max(List) ويرسل COORDINATOR دورة ثانية.'
   },
