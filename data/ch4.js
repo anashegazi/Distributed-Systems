@@ -79,7 +79,11 @@ export const CH4 = {
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">2</span> جدولة خاصة بالنظام (<span class="en">System-Specific</span>)</div>
                 <div class="prop-card-body">
-                  هدفها الأول لمزود الموارد هو <strong>استغلال الموارد (<span class="en">Resource Utilization</span>)</strong> وخاصة المعالجات والذاكرة (مع مراعاة الموارد غير المتجانسة)، إضافةً لأهداف مثل <code>Load Balancing</code> وعدد المعالجات (ثابت أم غير محدود).
+                  <ul class="b-list">
+                    <li>هدفها الأول لمزود الموارد هو <strong>استغلال الموارد (<span class="en">Resource Utilization</span>)</strong> وخاصة المعالجات والذاكرة.</li>
+                    <li>مراعاة الموارد غير المتجانسة (<span class="en">Heterogeneous Resources</span>).</li>
+                    <li>أهداف إضافية: موازنة الحمل (<code>Load Balancing</code>) وتحديد عدد المعالجات (ثابت أم غير محدود).</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -87,7 +91,13 @@ export const CH4 = {
               <strong>تعريف <span class="en">Resource Utilization</span> وخطر <span class="en">Overutilization</span> (سلايد 9):</strong> <code>Resource Utilization</code> = نسبة الوقت التي يكون فيها المورد مشغولاً. لكن <strong>الاستغلال المفرط (<span class="en">Overutilization</span>)</strong> لمورد نادر يعني عدم توفره حين يحتاجه التطبيق ← مما <strong>يزيد زمن الانتظار (<span class="en">Waiting Time</span>)</strong> وبالتالي <strong>يزيد زمن الإتمام (<span class="en">Higher Completion Time</span>)</strong>!
             </div>
             <div class="note-box">
-              <strong>مصطلحات مهمة من ملاحظات الدكتورة (سلايد 2):</strong> <strong><span class="en">Makespan</span></strong> (الزمن الكلي لإنهاء جميع المهام — هدفنا تقليله)، <strong><span class="en">Scheduling Type</span></strong> (فورية/دورية/ذات أولوية)، <strong><span class="en">Economic Cost</span></strong> (التكلفة المالية خصوصاً في السحابة)، <strong><span class="en">Multiplicity of Resource</span></strong> (عدد وتنوع الموارد المتاحة).
+              <strong>مصطلحات مهمة من ملاحظات الدكتورة (سلايد 2):</strong>
+              <ul class="b-list">
+                <li><strong><span class="en">Makespan</span>:</strong> الزمن الكلي لإنهاء جميع المهام (هدفنا تقليله).</li>
+                <li><strong><span class="en">Scheduling Type</span>:</strong> نوع الجدولة (فورية / دورية / ذات أولوية).</li>
+                <li><strong><span class="en">Economic Cost</span>:</strong> التكلفة المالية خصوصاً في الحوسبة السحابية.</li>
+                <li><strong><span class="en">Multiplicity of Resource</span>:</strong> عدد وتنوع الموارد المتاحة.</li>
+              </ul>
             </div>
           `
         },
@@ -154,7 +164,12 @@ export const CH4 = {
             <div class="prop-grid">
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Centralized Load Balancing</span> (سلايد 18–20)</div>
-                <div class="prop-card-body">عقدة رئيسية واحدة (<span class="en">Master Node / Load Scheduler</span>) تجمع أحمال كل المعالجات وتنقل المهام من المزدحم للخامل. <strong>عيبه:</strong> عند اختلال الحمل الشديد يصبح العقدة المركزية <strong>اختناقاً (<span class="en">Bottleneck</span>)</strong> بعبء كبير يدهور الأداء.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>عقدة رئيسية واحدة (<span class="en">Master Node / Load Scheduler</span>) تجمع أحمال كل المعالجات وتنقل المهام من المزدحم للخامل.</li>
+                    <li><strong>عيبه:</strong> عند اختلال الحمل الشديد تصبح العقدة المركزية <strong>اختناقاً (<span class="en">Bottleneck</span>)</strong> بعبء كبير يدهور الأداء.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Distributed Load Balancing</span> (سلايد 20–22)</div>
@@ -168,7 +183,15 @@ export const CH4 = {
                 </div>
               </div>
             </div>
-            <div class="note-box"><strong>مجدول عقد المزايدة (<span class="en">Bidding Nodes Scheduler</span> — سلايد 23):</strong> يعلن المجدول عن المهمة المنتظرة ← تقدم العقد المستقلة المتنافسة <strong>عروضاً (<span class="en">Bids</span> — غالباً بالمال)</strong> ← يختار المجدول بحرية، ويحق لأي عقدة <strong>رفض العمل</strong> إذا خالف أهداف أدائها المحلية! <strong>المثال: <span class="en">Cloud Brokers</span></strong> في الحوسبة السحابية.</div>
+            <div class="note-box">
+              <strong>مجدول عقد المزايدة (<span class="en">Bidding Nodes Scheduler</span> — سلايد 23):</strong>
+              <ul class="b-list">
+                <li>يعلن المجدول عن المهمة المنتظرة للعقد المستقلة المتنافسة.</li>
+                <li>تقدم العقد <strong>عروضاً (<span class="en">Bids</span> — غالباً بالمال)</strong> لتنفيذ المهمة.</li>
+                <li>يختار المجدول بحرية، ويحق لأي عقدة <strong>رفض العمل</strong> إذا خالف أهداف أدائها المحلية!</li>
+                <li><strong>المثال:</strong> <strong><span class="en">Cloud Brokers</span></strong> في الحوسبة السحابية.</li>
+              </ul>
+            </div>
           `
         },
         {
@@ -183,10 +206,15 @@ export const CH4 = {
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">4</span> توازن الأداء والعبء (<span class="en">Balanced Perf &amp; Overhead</span>)</div><div class="prop-card-body">موازنة الوصول لأداء شبه مثالي بأقل عبء لجمع معلومات حالة النظام (<span class="en">CPU Load</span>).</div></div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">5</span> الاستقرار (<span class="en">Stability</span> — منع <span class="en">Processor Thrashing</span>)</div>
-                <div class="prop-card-body">منع الهجرة الفاشلة المتكررة (<strong><span class="en">Processor Thrashing</span></strong>): مثل أن تلاحظ $n_1$ و $n_2$ أن $n_3$ خاملة فتُرسلا لها مهاماً معاً دون علم بعضهما، فتتكدس $n_3$ وتبدأ بنقل مهامها لغيرها!</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>منع الهجرة الفاشلة المتكررة (<strong><span class="en">Processor Thrashing</span></strong>).</li>
+                    <li><strong>مثال:</strong> تلاحظ $n_1$ و $n_2$ أن $n_3$ خاملة فتُرسلا لها مهاماً معاً دون علم بعضهما ← فتتكدس $n_3$ وتبدأ بنقل مهامها لغيرها!</li>
+                  </ul>
+                </div>
               </div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">6</span> قابلية التوسع (<span class="en">Scalability</span>)</div><div class="prop-card-body">سؤال كل العقد معاً واختيار الأخف يفشل عند زيادة $N$ بسبب طوفان الردود المتزامنة وطول وقت معالجتها.</div></div>
-              <div class="prop-card" style="grid-column:1 / -1;"><div class="prop-card-head"><span class="prop-num">7</span> تحمل الأعطال (<span class="en">Fault Tolerance</span>)</div><div class="prop-card-body">لا يتوقف المجدول عند سقوط عقدة أو انقسام الشبكة لمجموعات (<span class="en">Link Failures</span>)؛ والقرارات اللامركزية أعلى تحملاً للأعطال.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">6</span> قابلية التوسع (<span class="en">Scalability</span>)</div><div class="prop-card-body"><ul class="b-list"><li>سؤال كل العقد معاً واختيار الأخف يفشل عند زيادة $N$.</li><li>السبب: طوفان الردود المتزامنة وطول وقت معالجتها.</li></ul></div></div>
+              <div class="prop-card" style="grid-column:1 / -1;"><div class="prop-card-head"><span class="prop-num">7</span> تحمل الأعطال (<span class="en">Fault Tolerance</span>)</div><div class="prop-card-body"><ul class="b-list"><li>لا يتوقف المجدول عند سقوط عقدة أو انقسام الشبكة لمجموعات (<span class="en">Link Failures</span>).</li><li>القرارات اللامركزية أعلى تحملاً للأعطال من المركزية.</li></ul></div></div>
             </div>
           `
         },
@@ -300,13 +328,18 @@ export const CH4 = {
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">3+4</span> قضايا الهجرة الـ 3 وخطواتها الـ 4 بالترتيب</div>
                 <div class="prop-card-body">
-                  <strong>القضايا الـ 3:</strong> <code>State Transfer</code> · <code>Location Transparency</code> · <code>Structure of Migration Mechanism</code>.<br/>
+                  <strong>القضايا الـ 3:</strong>
+                  <ul class="b-list" style="margin-bottom:0.45rem !important;">
+                    <li><code>State Transfer</code> (نقل الحالة)</li>
+                    <li><code>Location Transparency</code> (شفافية الموقع)</li>
+                    <li><code>Structure of Migration Mechanism</code> (بنية آلية الهجرة)</li>
+                  </ul>
                   <strong>الخطوات الـ 4 (سلايد 35):</strong>
-                  <ol style="margin:0.3rem 0;padding-right:1.1rem;">
-                    <li>تجميد/إيقاف المهمة على المصدر (<code>Suspending / Freezing</code>).</li>
-                    <li>استخراج ونقل حالة المهمة للوجهة (<code>Extracting &amp; Transmitting State</code>).</li>
-                    <li>إعادة بناء الحالة على الوجهة (<code>Reconstructing State</code>).</li>
-                    <li>حذف المهمة من المصدر واستئناف تنفيذها على الوجهة (<code>Deleting &amp; Resuming</code>).</li>
+                  <ol class="v-list">
+                    <li><span class="v-num">1</span><div>تجميد/إيقاف المهمة على المصدر (<code>Suspending / Freezing</code>).</div></li>
+                    <li><span class="v-num">2</span><div>استخراج ونقل حالة المهمة للوجهة (<code>Extracting &amp; Transmitting State</code>).</div></li>
+                    <li><span class="v-num">3</span><div>إعادة بناء الحالة على الوجهة (<code>Reconstructing State</code>).</div></li>
+                    <li><span class="v-num">4</span><div>حذف المهمة من المصدر واستئناف تنفيذها على الوجهة (<code>Deleting &amp; Resuming</code>).</div></li>
                   </ol>
                 </div>
               </div>

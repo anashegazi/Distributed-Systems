@@ -58,10 +58,10 @@ export const CH1 = {
           html: `
             <p>الطبيعة نفسها تتبع مبدأ <strong>تقسيم وتوزيع العمل (<span class="en">Division &amp; Distribution of Work</span>)</strong> بدل أن تقوم وحدة واحدة بكل شيء:</p>
             <div class="prop-grid">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">01</span> جسم الإنسان (<span class="en">Human Body</span>)</div><div class="prop-card-body">القلب يضخ الدم، الرئتان تتنفسان، المخ يتحكم، والمعدة تهضم.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">02</span> النباتات (<span class="en">Plants</span>)</div><div class="prop-card-body">الجذور تمتص الماء، الأوراق تصنع الغذاء، والساق تنقله.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">03</span> النمل والنحل (<span class="en">Ants / Bees</span>)</div><div class="prop-card-body">الملكة للتكاثر، الشغالات لجمع الطعام، والجنود للحماية.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">04</span> النظام البيئي (<span class="en">Ecosystem</span>)</div><div class="prop-card-body">المنتِجات تصنع الغذاء، المستهلِكات تأكل، والمحلِّلات تعيد التدوير.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">01</span> جسم الإنسان (<span class="en">Human Body</span>)</div><div class="prop-card-body"><ul class="b-list"><li>القلب يضخ الدم.</li><li>الرئتان تتنفسان.</li><li>المخ يتحكم.</li><li>المعدة تهضم.</li></ul></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">02</span> النباتات (<span class="en">Plants</span>)</div><div class="prop-card-body"><ul class="b-list"><li>الجذور تمتص الماء.</li><li>الأوراق تصنع الغذاء.</li><li>الساق تنقله.</li></ul></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">03</span> النمل والنحل (<span class="en">Ants / Bees</span>)</div><div class="prop-card-body"><ul class="b-list"><li>الملكة للتكاثر.</li><li>الشغالات لجمع الطعام.</li><li>الجنود للحماية.</li></ul></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">04</span> النظام البيئي (<span class="en">Ecosystem</span>)</div><div class="prop-card-body"><ul class="b-list"><li>المنتِجات تصنع الغذاء.</li><li>المستهلِكات تأكل.</li><li>المحلِّلات تعيد التدوير.</li></ul></div></div>
             </div>
             <div class="warn-box"><strong>القاعدة الذهبية:</strong> الطبيعة تدعم التوزيع وليس المركزية؛ <strong>المركزية المفرطة (<span class="en">Excessive Centralization</span>)</strong> تؤدي إلى الحمل الزائد (<span class="en">Overload</span>)، التأخير (<span class="en">Delay</span>)، وضعف الكفاءة (<span class="en">Inefficiency</span>). والمركزية هي عكس التوزيع.</div>
           `
@@ -75,31 +75,72 @@ export const CH1 = {
             <div class="prop-grid">
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">01</span> مشاركة الموارد (<span class="en">Resource Sharing</span>)</div>
-                <div class="prop-card-body">تحسّن استغلال الموارد وتمنع تكرارها (<span class="en">Avoids duplication</span>). تتيح مشاركة: <strong>العتاد (<span class="en">Hardware</span>)</strong> كالطابعات والتخزين والسيرفرات، <strong>البرمجيات (<span class="en">Software</span>)</strong> كالتطبيقات وقواعد البيانات، و<strong>البيانات والمعلومات (<span class="en">Data &amp; Info</span>)</strong>.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>تحسّن استغلال الموارد وتمنع تكرارها (<span class="en">Avoids duplication</span>).</li>
+                    <li><strong>العتاد (<span class="en">Hardware</span>):</strong> مثل الطابعات والتخزين والسيرفرات.</li>
+                    <li><strong>البرمجيات (<span class="en">Software</span>):</strong> مثل التطبيقات وقواعد البيانات.</li>
+                    <li><strong>البيانات والمعلومات (<span class="en">Data &amp; Info</span>):</strong> مشاركتها بسهولة بين المستخدمين.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">02</span> تحسين الأداء (<span class="en">Improved Performance</span>)</div>
-                <div class="prop-card-body">تنفيذ أسرع من النظام المركزي الواحد؛ لأن المهام تتقسم على عدة أجهزة والمعالجة المتوازية (<span class="en">Parallel Processing</span>) ترفع السرعة.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>تنفيذ أسرع من النظام المركزي الواحد.</li>
+                    <li>تقسيم المهام على عدة أجهزة في آنٍ واحد.</li>
+                    <li>المعالجة المتوازية (<span class="en">Parallel Processing</span>) ترفع سرعة الإنجاز.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">03</span> الاعتمادية وتحمل الأعطال (<span class="en">Reliability &amp; Fault Tolerance</span>)</div>
-                <div class="prop-card-body">إتاحة أعلى (<span class="en">Higher Availability</span>): لو تعطل جهاز يكمل الباقون العمل، ولا توجد نقطة فشل وحيدة (<span class="en">No Single Point of Failure</span>)، والنسخ الاحتياطي والتكرار (<span class="en">Backup &amp; Redundancy</span>) يعززان الاعتمادية.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li><strong>إتاحة أعلى (<span class="en">Higher Availability</span>):</strong> لو تعطل جهاز يكمل الباقون العمل.</li>
+                    <li><strong>لا توجد نقطة فشل وحيدة (<span class="en">No Single Point of Failure</span>).</strong></li>
+                    <li><strong>النسخ الاحتياطي والتكرار (<span class="en">Backup &amp; Redundancy</span>)</strong> يعززان الاعتمادية.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">04</span> قابلية التوسع (<span class="en">Scalability — Easy Growth</span>)</div>
-                <div class="prop-card-body">سهولة إضافة أجهزة جديدة عند زيادة الطلب دون الحاجة لإعادة تصميم النظام بالكامل (<span class="en">Without major redesign</span>).</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>سهولة إضافة أجهزة جديدة عند زيادة الطلب.</li>
+                    <li>لا حاجة لإعادة تصميم النظام بالكامل (<span class="en">Without major redesign</span>).</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">05</span> الفعالية من حيث التكلفة (<span class="en">Cost Effectiveness</span>)</div>
-                <div class="prop-card-body">استخدام عدة أجهزة رخيصة بدلاً من كمبيوتر واحد عملاق ومكلف يقلل التكلفة الكلية (<span class="en">Lower Cost</span>).</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>استخدام عدة أجهزة رخيصة بدلاً من كمبيوتر واحد عملاق ومكلف.</li>
+                    <li>يقلل التكلفة الكلية (<span class="en">Lower Cost</span>) مع أداء ممتاز.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">06</span> تواصل وتعاون أفضل (<span class="en">Communication &amp; Collaboration</span>)</div>
-                <div class="prop-card-body">يرفع الإنتاجية والعمل الجماعي، ويتيح للمستخدمين في أماكن مختلفة العمل معاً ومشاركة الملفات والرسائل ودعم العمل عن بُعد والفرق العالمية.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>يرفع الإنتاجية والعمل الجماعي بين المستخدمين في أماكن مختلفة.</li>
+                    <li>يتيح مشاركة الملفات والرسائل بسهولة.</li>
+                    <li>يدعم العمل عن بُعد والفرق العالمية.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card" style="grid-column:1 / -1;">
                 <div class="prop-card-head"><span class="prop-num">07</span> المرونة والانفتاح (<span class="en">Flexibility &amp; Openness</span>)</div>
-                <div class="prop-card-body">توفير التكيف والنمو المستقبلي؛ تتيح لأنواع مختلفة من الأجهزة وأنظمة التشغيل العمل معاً (<span class="en">Supports Heterogeneous Environments</span>) مع سهولة الترقية والتعديل.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>توفير التكيف والنمو المستقبلي للنظام.</li>
+                    <li>تتيح لأنواع مختلفة من الأجهزة وأنظمة التشغيل العمل معاً (<span class="en">Supports Heterogeneous Environments</span>).</li>
+                    <li>سهولة الترقية والتعديل على المكونات دون تعطيل.</li>
+                  </ul>
+                </div>
               </div>
             </div>
           `
@@ -288,7 +329,7 @@ export const CH1 = {
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> تعدد البرامج (<span class="en">Multiprogramming</span>)</div><div class="prop-card-body">أكثر من برنامج يتشارك الـ CPU بالتناوب؛ يأخذ كل برنامج شريحة زمنية ثم يتركه لغيره (مثل جدولة <span class="en">Round Robin</span>).</div></div>
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> تداخل الإدخال والإخراج (<span class="en">Simultaneous I/O</span>)</div><div class="prop-card-body">تنفيذ عمليات الإدخال والإخراج (<span class="en">I/O</span>) بالتوازي مع تنفيذ برنامج المستخدم.</div></div>
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> وحدة معالجة متعددة الوظائف (<span class="en">Multifunction PU</span>)</div><div class="prop-card-body">وضع وحدات وظيفية متوازية داخل المعالج؛ لكل وحدة وظيفتها وتيار بياناتها فتعمل أكثر من وحدة معاً.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">4</span> التمرير الأنبوبي (<span class="en">Pipelining</span>)</div><div class="prop-card-body">تقسيم التعليمة لـ <strong>5 مراحل</strong> تعمل كخط تجميع: <code>Fetch</code> (جلب التعليمة) ← <code>Decode</code> (فك التشفير) ← <code>Operand Fetch</code> (جلب المعطيات) ← <code>ALU Execute</code> (التنفيذ) ← <code>Write Back</code> (كتابة النتيجة).</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">4</span> التمرير الأنبوبي (<span class="en">Pipelining</span>)</div><div class="prop-card-body">تقسيم التعليمة لـ <strong>5 مراحل</strong> تعمل كخط تجميع:<ol class="v-list"><li><span class="v-num">1</span><div><code>Fetch</code> (جلب التعليمة)</div></li><li><span class="v-num">2</span><div><code>Decode</code> (فك التشفير)</div></li><li><span class="v-num">3</span><div><code>Operand Fetch</code> (جلب المعطيات)</div></li><li><span class="v-num">4</span><div><code>ALU Execute</code> (التنفيذ)</div></li><li><span class="v-num">5</span><div><code>Write Back</code> (كتابة النتيجة)</div></li></ol></div></div>
             </div>
             <div class="note-box"><strong>مثال الـ <span class="en">Pipeline</span> من ملاحظات الدكتورة (سلايد 11):</strong> بدون Pipeline، التعليمة 1 تنهي الـ 4 مراحل ثم تبدأ التعليمة 2. أما مع الـ Pipeline: في الدورة 1 (تعليمة 1: Fetch)، الدورة 2 (تعليمة 1: Decode + تعليمة 2: Fetch)، الدورة 3 (1: Execute + 2: Decode + 3: Fetch)، الدورة 4 (1: Write Back + 2: Execute + 3: Decode + 4: Fetch) — تماماً كخط التجميع!</div>
           `
@@ -368,7 +409,7 @@ export const CH1 = {
             <p><strong><span class="en">Multiple Instruction, Multiple Data (MIMD)</span>:</strong> الأعم والأقوى بين التصنيفات الأربعة! لدينا $N$ معالجاً، $N$ تيار تعليمات، و $N$ تيار بيانات؛ كل معالج قابل للبرمجة بالكامل وله وحدة تحكم خاصة به ويعمل <strong>غير متزامن (<span class="en">Asynchronously</span>)</strong> لينفذ برنامجه الخاص على بياناته الخاصة. وتنقسم إلى نوعين:</p>
             <div class="prop-grid">
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Multiprocessors (Tightly Coupled)</span></div><div class="prop-card-body">MIMD بذاكرة مشتركة (<span class="en">Shared Memory</span>). أمثلة: <span class="en">ENCORE, MULTIMAX, SEQUENT, BALANCE</span>.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Multi-computers (Loosely Coupled)</span></div><div class="prop-card-body">MIMD بشبكة ترابط (<span class="en">Interconnection Network</span>). أمثلة: <span class="en">Cloud, Grid, Cluster</span>. <em>(ملاحظة: أحياناً يُسمون أنظمة موزعة إذا عملوا معاً لإنجاز مهمة واحدة).</em></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Multi-computers (Loosely Coupled)</span></div><div class="prop-card-body"><ul class="b-list"><li>MIMD بشبكة ترابط (<span class="en">Interconnection Network</span>).</li><li><strong>أمثلة:</strong> <span class="en">Cloud, Grid, Cluster</span>.</li><li><em>ملاحظة:</em> أحياناً يُسمون أنظمة موزعة إذا عملوا معاً لإنجاز مهمة واحدة.</li></ul></div></div>
             </div>
 
             <p style="margin-top:0.8rem;"><strong>مصفوفة الذاكرة الفيزيائية والمنطقية (سلايد 18 + ملاحظات الدكتورة):</strong></p>
@@ -522,8 +563,8 @@ export const CH1 = {
           slides: 'Lec 3 · Slides 20–26 (+ Notes)',
           html: `
             <div class="prop-grid">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">01</span> مشاركة الموارد (<span class="en">Resource Sharing</span>)</div><div class="prop-card-body">استخدام أي عتاد/برمجيات/بيانات عبر <strong>مدير الموارد (<span class="en">Resource Manager</span>)</strong>: وحدة برمجية بسياسات إدارة توفر واجهات تفاعل بين المزود والمستخدم (<span class="en">Client/Server Model</span>).</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">02</span> الانفتاح (<span class="en">Openness</span>)</div><div class="prop-card-body">نشر واجهات مفصلة، دمج مكونات جديدة، حل اختلاف تمثيل البيانات بين الشركات، وإضافة خدمات بلا تعطيل أو تكرار.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">01</span> مشاركة الموارد (<span class="en">Resource Sharing</span>)</div><div class="prop-card-body"><ul class="b-list"><li>استخدام أي عتاد أو برمجيات أو بيانات عبر <strong>مدير الموارد (<span class="en">Resource Manager</span>)</strong>.</li><li><strong>مدير الموارد:</strong> وحدة برمجية بسياسات إدارة توفر واجهات تفاعل بين المزود والمستخدم (<span class="en">Client/Server Model</span>).</li></ul></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">02</span> الانفتاح (<span class="en">Openness</span>)</div><div class="prop-card-body"><ul class="b-list"><li>نشر واجهات مفصلة ودمج مكونات جديدة بسهولة.</li><li>حل اختلاف تمثيل البيانات بين الشركات المختلفة.</li><li>إضافة خدمات جديدة بلا تعطيل أو تكرار.</li></ul></div></div>
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">03</span> الشفافية (<span class="en">Transparency</span>)</div><div class="prop-card-body">إخفاء (<span class="en">Concealment</span>) جميع التفاصيل غير الضرورية عن المستخدم ليبدو كحاسوب واحد.</div></div>
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">04</span> القابلية للمشاركة (<span class="en">Shareability</span>)</div><div class="prop-card-body">تمكين الأنظمة المكونة للنظام الموزع من استخدام موارد بعضها البعض.</div></div>
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">05</span> الاستقلالية المحلية (<span class="en">Local Autonomy</span>)</div><div class="prop-card-body">قدرة كل معالج على إدارة موارده المحلية بنفسه.</div></div>
@@ -534,15 +575,36 @@ export const CH1 = {
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">08</span> قابلية التوسع (<span class="en">Scalability</span>)</div>
-                <div class="prop-card-body">استغلال العتاد/البرمجيات المضافة بكفاءة، وبقاء تكلفة الإضافة معقولة، والسيطرة على فقدان الأداء مع زيادة المستخدمين والموارد.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>استغلال العتاد والبرمجيات المضافة بكفاءة.</li>
+                    <li>بقاء تكلفة الإضافة والتوسع معقولة.</li>
+                    <li>السيطرة على فقدان الأداء مع زيادة المستخدمين والموارد.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">09</span> عدم التجانس (<span class="en">Heterogeneity</span>)</div>
-                <div class="prop-card-body">اختلاف العتاد (Mainframes, PCs)، البرمجيات (UNIX, Windows, OS/2, RTOS)، الأجهزة غير التقليدية (ATMs, Robots, Switches)، والشبكات/البروتوكولات (Ethernet, FDDI, ATM, TCP/IP, Novell Netware). <strong>الحل: طبقة <span class="en">Middleware</span> لإخفاء عدم التجانس!</strong></div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li><strong>العتاد:</strong> <code>Mainframes, PCs</code>.</li>
+                    <li><strong>البرمجيات وأنظمة التشغيل:</strong> <code>UNIX, Windows, OS/2, RTOS</code>.</li>
+                    <li><strong>أجهزة غير تقليدية:</strong> <code>ATMs, Robots, Switches</code>.</li>
+                    <li><strong>الشبكات والبروتوكولات:</strong> <code>Ethernet, FDDI, ATM, TCP/IP, Novell Netware</code>.</li>
+                    <li><strong>الحل:</strong> طبقة <strong><span class="en">Middleware</span></strong> لإخفاء عدم التجانس!</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">10</span> تحمل الأعطال (<span class="en">Fault Tolerance</span>)</div>
-                <div class="prop-card-body">عبر <span class="en">HW Redundancy</span> و <span class="en">SW Recovery</span> بأسلوبين: <strong>إخفاء العطل (<span class="en">Mask the fault</span>)</strong>: استمرار العمل بأداء أقل دون فقد بيانات؛ أو <strong>الفشل اللطيف (<span class="en">Fail gracefully</span>)</strong>: توقف متوقع مؤقت بلا فقد بيانات. <em>(كلما زادت النسخ زادت الإتاحة وصعُب الاتساق!)</em></div>
+                <div class="prop-card-body">
+                  عبر <code>HW Redundancy</code> و <code>SW Recovery</code> بأسلوبين:
+                  <ul class="b-list">
+                    <li><strong>إخفاء العطل (<span class="en">Mask the fault</span>):</strong> استمرار العمل بأداء أقل دون فقد بيانات.</li>
+                    <li><strong>الفشل اللطيف (<span class="en">Fail gracefully</span>):</strong> توقف متوقع مؤقت بلا فقد بيانات.</li>
+                    <li><em>ملاحظة:</em> كلما زادت النسخ زادت الإتاحة وصعُب الاتساق!</li>
+                  </ul>
+                </div>
               </div>
             </div>
             <div class="warn-box">
@@ -653,7 +715,7 @@ export const CH1 = {
 
             <p><strong>العوامل الثلاثة التي تُقيّد التسريع (<span class="en">Factors that Limit Speedup</span> — سلايد 37 + ملاحظات):</strong></p>
             <div class="prop-grid-3">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> عبء البرمجيات (<span class="en">Software Overhead</span>)</div><div class="prop-card-body">البرنامج المتوازي يحتوي سطوراً إضافية لتقسيم البيانات، حساب المؤشرات (<span class="en">Index calculations</span>)، إدارة الخيوط (<span class="en">Threads</span>)، والمزامنة.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> عبء البرمجيات (<span class="en">Software Overhead</span>)</div><div class="prop-card-body">يحتوي البرنامج المتوازي على سطور إضافية لـ:<ul class="b-list"><li>تقسيم البيانات.</li><li>حساب المؤشرات (<span class="en">Index calculations</span>).</li><li>إدارة الخيوط (<span class="en">Threads</span>) والمزامنة.</li></ul></div></div>
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> موازنة الحمل (<span class="en">Load Balancing</span>)</div><div class="prop-card-body">التسريع محدود دائماً بسرعة <strong>أبطأ عقدة (<span class="en">Slowest Node</span>)</strong>؛ لذا يجب توزيع العمل بالتساوي.</div></div>
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> عبء الاتصالات (<span class="en">Communication Overhead</span>)</div><div class="prop-card-body">أي وقت يُستهلك في تبادل البيانات بين المعالجات (دون تداخل مع الحساب) يقلل الـ Speedup مباشرة لأن المعالجات لا تحسب أثناءه.</div></div>
             </div>

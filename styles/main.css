@@ -374,6 +374,31 @@ pre {
   color: #7dd3fc;
 }
 
+/* Crisp Bulleted Lists inside Cards & Callouts for Easy Scanning */
+.b-list {
+  list-style: none !important;
+  margin: 0.35rem 0 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+}
+.b-list > li {
+  position: relative;
+  padding-right: 1.05rem;
+  margin: 0 !important;
+  line-height: 1.78;
+}
+.b-list > li::before {
+  content: '•';
+  position: absolute;
+  right: 0.15rem;
+  top: 0;
+  color: var(--sky);
+  font-weight: 700;
+  font-size: 1.05em;
+}
+
 /* Structured Property / Characteristics / Uses Grids */
 .prop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
 .prop-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0.75rem 0; }

@@ -111,7 +111,11 @@ export const CH2 = {
               </div>
             </div>
             <div class="note-box">
-              <strong>تمرير الرسائل والتصميم الهجين (سلايد 18–19):</strong> في الذاكرة الموزعة كل معالج له ذاكرته الخاصة، والتبادل يتم صراحةً بدوال <code>send(x, P1)</code> من $P_2$ و <code>receive(x, P2)</code> في $P_1$. كما يوجد <strong>التصميم الهجين (<span class="en">Hybrid Design</span>)</strong> مثل الـ <strong><span class="en">Clusters</span></strong>: ناقل سريع (<span class="en">High-speed Bus</span>) للتواصل داخل الكلاستر (<span class="en">Intracluster</span>)، وشبكة ترابط (<span class="en">Interconnection Network</span>) للتواصل بين الكلاسترز (<span class="en">Intercluster</span>)!
+              <strong>تمرير الرسائل والتصميم الهجين (سلايد 18–19):</strong>
+              <ul class="b-list">
+                <li><strong>في الذاكرة الموزعة:</strong> كل معالج له ذاكرته الخاصة، والتبادل يتم صراحةً بدوال <code>send(x, P1)</code> من $P_2$ و <code>receive(x, P2)</code> في $P_1$.</li>
+                <li><strong>التصميم الهجين (<span class="en">Hybrid Design</span>) مثل الـ <span class="en">Clusters</span>:</strong> ناقل سريع (<span class="en">High-speed Bus</span>) للتواصل داخل الكلاستر (<span class="en">Intracluster</span>)، وشبكة ترابط (<span class="en">Interconnection Network</span>) للتواصل بين الكلاسترز (<span class="en">Intercluster</span>)!</li>
+              </ul>
             </div>
           `
         }
@@ -323,7 +327,10 @@ export const CH2 = {
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">Cluster</span> العنقود (<span class="en">Cluster</span>) و <span class="en">Round-Robin</span> (سلايد 42–45)</div>
                 <div class="prop-card-body">
-                  مجموعة سيرفرات قياسية مستقلة مهيأة لتظهر على الشبكة كـ <strong>آلة واحدة (<span class="en">Single System Image</span>)</strong> لخدمات الويب عالية التوسع. وفي صورة سلايد 45a: يستقبل <strong><span class="en">Front-end</span></strong> الطلبات ويوزعها بنظام <strong><span class="en">Round-Robin</span></strong> على سيرفرات الويب المكررة!
+                  <ul class="b-list">
+                    <li>مجموعة سيرفرات قياسية مستقلة مهيأة لتظهر على الشبكة كـ <strong>آلة واحدة (<span class="en">Single System Image</span>)</strong> لخدمات الويب عالية التوسع.</li>
+                    <li><strong>في صورة سلايد 45a:</strong> يستقبل <strong><span class="en">Front-end</span></strong> الطلبات ويوزعها بنظام <strong><span class="en">Round-Robin</span></strong> على سيرفرات الويب المكررة!</li>
+                  </ul>
                 </div>
               </div>
             </div>

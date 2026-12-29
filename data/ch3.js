@@ -74,36 +74,80 @@ export const CH3 = {
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">1</span> الشفافيات الخمس (<span class="en">Transparencies</span>)</div>
                 <div class="prop-card-body">
-                  <strong><span class="en">Access</span></strong> (نفس العمليات)، <strong><span class="en">Location</span></strong> (نفس فضاء الأسماء بعد النقل)، <strong><span class="en">Mobility</span></strong> (نقل تلقائي بلا تعديل برامج أو جداول العملاء)، <strong><span class="en">Performance</span></strong> (أداء مرضٍ عبر أحمال مختلفة)، <strong><span class="en">Scaling</span></strong> (توسع لاستيعاب النمو).
+                  <ul class="b-list">
+                    <li><strong><span class="en">Access</span>:</strong> نفس العمليات للملفات المحلية والبعيدة.</li>
+                    <li><strong><span class="en">Location</span>:</strong> نفس فضاء الأسماء حتى بعد نقل الملف.</li>
+                    <li><strong><span class="en">Mobility</span>:</strong> نقل تلقائي بلا تعديل برامج أو جداول العملاء.</li>
+                    <li><strong><span class="en">Performance</span>:</strong> أداء مرضٍ عبر أحمال مختلفة.</li>
+                    <li><strong><span class="en">Scaling</span>:</strong> توسع سلس لاستيعاب النمو.</li>
+                  </ul>
                 </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">2</span> التزامن (<span class="en">Concurrency</span>)</div>
-                <div class="prop-card-body">تعديلات عميل لا تتعارض مع عملاء آخرين: عبر العزل (<strong><span class="en">Isolation</span></strong>) وأقفال على مستوى الملف أو السجل (<strong><span class="en">File-level / Record-level Locking</span></strong>) لتقليل التنافس.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>تعديلات عميل لا تتعارض مع عملاء آخرين.</li>
+                    <li>يُحقَّق عبر العزل (<strong><span class="en">Isolation</span></strong>).</li>
+                    <li>أقفال على مستوى الملف أو السجل (<strong><span class="en">File-level / Record-level Locking</span></strong>) لتقليل التنافس.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">3</span> التكرار (<span class="en">Replication</span>)</div>
-                <div class="prop-card-body">الاحتفاظ بعدة نسخ متطابقة لمشاركة الحمل (توسع)، استجابة محلية أسرع، وتحمل أعطال. وبما أن التكرار الكامل صعب، يعطي الـ <strong><span class="en">Caching</span></strong> معظم الفوائد (<strong>ما عدا تحمل الأعطال!</strong>).</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>الاحتفاظ بعدة نسخ متطابقة لمشاركة الحمل (توسع)، واستجابة محلية أسرع، وتحمل أعطال.</li>
+                    <li>بما أن التكرار الكامل صعب، يعطي الـ <strong><span class="en">Caching</span></strong> معظم الفوائد (<strong>ما عدا تحمل الأعطال!</strong>).</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">4</span> عدم التجانس (<span class="en">Heterogeneity</span>)</div>
-                <div class="prop-card-body">وصول العملاء من أي OS أو عتاد؛ التوافق مع أنظمة الملفات المختلفة، وواجهات <strong><span class="en">API</span> مفتوحة ومنشورة بدقة</strong>.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>وصول العملاء من أي نظام تشغيل (OS) أو عتاد.</li>
+                    <li>التوافق مع أنظمة الملفات المختلفة.</li>
+                    <li>واجهات <strong><span class="en">API</span> مفتوحة ومنشورة بدقة</strong>.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">5</span> تحمل الأعطال (<span class="en">Fault Tolerance</span>)</div>
-                <div class="prop-card-body">استمرار الخدمة رغم أخطاء/سقوط العملاء، استئناف العمل بعد تعطل السيرفر، واستمراره حتى أثناء العطل إذا كانت الخدمة مكررة.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>استمرار الخدمة رغم أخطاء أو سقوط العملاء.</li>
+                    <li>استئناف العمل بعد تعطل السيرفر.</li>
+                    <li>الاستمرار حتى أثناء العطل إذا كانت الخدمة مكررة.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">6</span> الاتساق (<span class="en">Consistency</span>)</div>
-                <div class="prop-card-body">يوفر Unix دلالات التحديث للنسخة الواحدة (<strong><span class="en">One-copy update semantics</span></strong>) محلياً، لكن تحقيقها في DFS مع أداء وتوسع عاليين صعب!</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>يوفر Unix دلالات التحديث للنسخة الواحدة (<strong><span class="en">One-copy update semantics</span></strong>) محلياً.</li>
+                    <li>تحقيقها في DFS مع أداء وتوسع عاليين يمثل تحدياً صعباً.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">7</span> الأمان (<span class="en">Security</span>)</div>
-                <div class="prop-card-body">تحكم بالوصول وخصوصية كما في الملفات المحلية: توثيق هوية المستخدم البعيد وتواصل آمن، لأن الواجهات المفتوحة معرضة لـ <strong>انتحال الهوية (<span class="en">Impersonation</span>)</strong> والهجمات.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>تحكم بالوصول وخصوصية كما في الملفات المحلية.</li>
+                    <li>توثيق هوية المستخدم البعيد وتواصل آمن.</li>
+                    <li>حماية الواجهات المفتوحة من <strong>انتحال الهوية (<span class="en">Impersonation</span>)</strong> والهجمات.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">8</span> الكفاءة (<span class="en">Efficiency</span>)</div>
-                <div class="prop-card-body">الهدف الوصول لأداء مقارب لأداء نظام الملفات المحلي (<span class="en">Local File System</span>).</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>الهدف الوصول لأداء مقارب لأداء نظام الملفات المحلي (<span class="en">Local File System</span>).</li>
+                  </ul>
+                </div>
               </div>
             </div>
           `
@@ -117,15 +161,31 @@ export const CH3 = {
             <div class="prop-grid-3">
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Flat File Service</span> (السيرفر)</div>
-                <div class="prop-card-body">ينفذ العمليات على <strong>محتوى الملفات</strong> باستخدام <strong>معرّف ملف فريد (<span class="en">UFID — Unique File Identifier</span>)</strong> (سلسلة بتات طويلة فريدة على مستوى النظام كله).<br/><strong>عملياته (6):</strong> <code>Read, Write, Create, Delete, GetAttributes, SetAttributes</code>.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>ينفذ العمليات على <strong>محتوى الملفات</strong> عبر <strong><span class="en">UFID (Unique File Identifier)</span></strong> (سلسلة بتات طويلة فريدة على مستوى النظام كله).</li>
+                    <li><strong>عملياته (6):</strong> <code>Read, Write, Create, Delete, GetAttributes, SetAttributes</code>.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Directory Service</span> (السيرفر)</div>
-                <div class="prop-card-body">يربط بين <strong>الأسماء النصية</strong> للملفات وبين <strong><span class="en">UFIDs</span></strong> ويدعم إنشاء المجلدات وإضافة الملفات لها.<br/><strong>عملياته (4):</strong> <code>Lookup, AddName, UnName, GetNames</code>.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>يربط بين <strong>الأسماء النصية</strong> للملفات وبين <strong><span class="en">UFIDs</span></strong> ويدعم إنشاء المجلدات وإضافة الملفات لها.</li>
+                    <li><strong>عملياته (4):</strong> <code>Lookup, AddName, UnName, GetNames</code>.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">3</span> <span class="en">Client Module</span> (جهاز العميل)</div>
-                <div class="prop-card-body">يدمج الخدمتين في <strong>API موحدة</strong> للتطبيقات (يحاكي عمليات ملفات UNIX)، ويحتفظ بمواقع السيرفرات على الشبكة، ويحسّن الأداء بـ <strong>كاش للكتل الحديثة (<span class="en">Client Cache</span>)</strong>.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>يدمج الخدمتين في <strong>API موحدة</strong> للتطبيقات (يحاكي عمليات ملفات UNIX).</li>
+                    <li>يحتفظ بمواقع السيرفرات على الشبكة.</li>
+                    <li>يحسّن الأداء بـ <strong>كاش للكتل الحديثة (<span class="en">Client Cache</span>)</strong>.</li>
+                  </ul>
+                </div>
               </div>
             </div>
             <div class="svg-wrap">
@@ -248,12 +308,20 @@ export const CH3 = {
             <div class="prop-grid">
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Write-Through</span></div>
-                <div class="prop-card-body">تُكتب البيانات فوراً لقرص السيرفر لحظة وضعها في أي كاش ← يرى أي عميل آخر أحدث نسخة فوراً. <strong>الميزة:</strong> موثوق (<span class="en">Reliable</span>) · <strong>العيب:</strong> أداء ضعيف (<span class="en">Poor Performance</span>).</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>تُكتب البيانات فوراً لقرص السيرفر لحظة وضعها في أي كاش، فيرى أي عميل آخر أحدث نسخة فوراً.</li>
+                    <li><strong>الميزة:</strong> موثوق جداً (<span class="en">Reliable</span>).</li>
+                    <li><strong>العيب:</strong> أداء ضعيف (<span class="en">Poor Performance</span>).</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Delayed-Write</span> (له صورتان)</div>
-                <div class="prop-card-body">تُكتب التعديلات في الكاش ثم تُرسل للسيرفر لاحقاً ← سريعة جداً وبعض التعديلات قد تُستبدل فلا تُكتب أصلاً، لكنها <strong>ضعيفة الاعتمادية</strong> (تضيع البيانات لو سقط جهاز العميل).
-                  <ul style="margin:0.3rem 0;padding-right:1.1rem;">
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>تُكتب التعديلات في الكاش ثم تُرسل للسيرفر لاحقاً (سريعة جداً وبعض التعديلات قد تُستبدل فلا تُكتب أصلاً).</li>
+                    <li><strong>العيب:</strong> ضعيفة الاعتمادية (تضيع البيانات لو سقط جهاز العميل).</li>
                     <li><strong><span class="en">Variation 1</span>:</strong> مسح دوري للكاش وتفريغ (<span class="en">Flush</span>) الكتل المعدلة منذ آخر مسح.</li>
                     <li><strong><span class="en">Variation 2 (Write-on-Close)</span>:</strong> إرسال البيانات للسيرفر عند <strong>إغلاق الملف</strong> (الأفضل للملفات المفتوحة لفترات طويلة والمعدلة كثيراً!).</li>
                   </ul>
@@ -267,7 +335,12 @@ export const CH3 = {
           tocTitle: 'Directory و Stateless/Stateful و Replication',
           slides: 'Lec 5 · Slides 28–34 (+ Notes)',
           html: `
-            <p><strong>واجهة خادم الدليل (<span class="en">Directory Server Interface</span> — سلايد 28):</strong> عمليات: إنشاء/حذف الأدلة، تسمية/إعادة تسمية الملفات، ونقل الملفات بين الأدلة (محلياً أو بعيداً). التسمية إما بجزأين يحدد الثاني النوع (مثل <code>prog.c</code> أو <code>amany.doc</code>) أو بـ <strong>صفة صريحة (<span class="en">Explicit Attribute</span>)</strong>. ويمكن للدليل أن يحتوي أدلة فرعية، وعند عرضه يُظهر الملفات داخله فقط.</p>
+            <p><strong>واجهة خادم الدليل (<span class="en">Directory Server Interface</span> — سلايد 28):</strong></p>
+            <ul class="b-list">
+              <li><strong>العمليات:</strong> إنشاء وحذف الأدلة، تسمية وإعادة تسمية الملفات، ونقل الملفات بين الأدلة (محلياً أو بعيداً).</li>
+              <li><strong>أسلوب التسمية:</strong> إما بجزأين يحدد الثاني النوع (مثل <code>prog.c</code> أو <code>amany.doc</code>)، أو بـ <strong>صفة صريحة (<span class="en">Explicit Attribute</span>)</strong>.</li>
+              <li><strong>التنظيم:</strong> يمكن للدليل أن يحتوي أدلة فرعية، وعند عرضه يُظهر الملفات داخله فقط.</li>
+            </ul>
 
             <p style="margin-top:0.75rem;"><strong>المقارنة الكاملة: <span class="en">Stateless</span> vs. <span class="en">Stateful File Server</span> (سلايدات 29–32):</strong></p>
             <div class="tbl-wrap">

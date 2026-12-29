@@ -39,7 +39,11 @@ export const CH5 = {
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">SW</span> الساعة البرمجية و <span class="en">Clock Skew</span> (سلايد 7)</div>
                 <div class="prop-card-body">
-                  عند إقلاع الجهاز يُدخل المستخدم الوقت الابتدائي ويُحفظ في الذاكرة؛ ومع كل <code>Clock Tick</code> يضيف إجراء المقاطعة 1 للوقت المحفوظ (هذه هي <strong><span class="en">Software Clock</span></strong>). وبسبب اختلاف ترددات الكوارتز والحرارة وجودة العتاد بين الأجهزة، تبتعد الساعات تدريجياً عن بعضها ويُسمى الفرق بينها <strong>انحراف الساعة (<span class="en">Clock Skew</span>)</strong>!
+                  <ul class="b-list">
+                    <li>عند إقلاع الجهاز يُدخل المستخدم الوقت الابتدائي ويُحفظ في الذاكرة.</li>
+                    <li>مع كل <code>Clock Tick</code> يضيف إجراء المقاطعة <code>1</code> للوقت المحفوظ (وهذه هي <strong><span class="en">Software Clock</span></strong>).</li>
+                    <li>بسبب اختلاف ترددات الكوارتز والحرارة وجودة العتاد بين الأجهزة، تبتعد الساعات تدريجياً ويُسمى الفرق بينها <strong>انحراف الساعة (<span class="en">Clock Skew</span>)</strong>!</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -134,11 +138,24 @@ export const CH5 = {
             <div class="prop-grid">
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">17th c</span> الزمن الشمسي (<span class="en">Solar Time</span>)</div>
-                <div class="prop-card-body">اليوم الشمسي (<span class="en">Solar Day</span>) = دورة الأرض بالنسبة للشمس؛ الثانية الشمسية $= \\text{Solar Day} / (3600 \\times 24)$. في <strong>1940</strong> اكتشفوا أن دوران الأرض يتباطأ ← فاستخدموا <strong>متوسط الثانية الشمسية (<span class="en">Mean Solar Second</span>)</strong> عبر أيام كثيرة.</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>اليوم الشمسي (<span class="en">Solar Day</span>) = دورة الأرض بالنسبة للشمس.</li>
+                    <li>الثانية الشمسية $= \\text{Solar Day} / (3600 \\times 24)$.</li>
+                    <li>في <strong>1940</strong> اكتشفوا أن دوران الأرض يتباطأ ← فاستخدموا <strong>متوسط الثانية الشمسية (<span class="en">Mean Solar Second</span>)</strong> عبر أيام كثيرة.</li>
+                  </ul>
+                </div>
               </div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">1948</span> الساعات الذرية و <span class="en">TAI</span> و <span class="en">UTC</span></div>
-                <div class="prop-card-body">تعتمد على انتقالات ذرة <strong><span class="en">Cesium-133</span></strong> (دقيقة جداً). يُحسب <strong><span class="en">TAI</span></strong> كمتوسط حوالي <strong>50 ساعة ذرية</strong> حول العالم. للبقاء متوافقين مع الشمس نتخطى ثانية كبيسة (<strong><span class="en">Leap Second</span></strong> — أكثر من <strong>30 مرة منذ 1958</strong>) لننتج <strong><span class="en">UTC</span></strong> الذي يُبث عبر موجات الراديو القصيرة والأقمار الصناعية (GPS) بدقة <strong>$\\pm 0.5\\text{ ms}$</strong>!</div>
+                <div class="prop-card-body">
+                  <ul class="b-list">
+                    <li>تعتمد على انتقالات ذرة <strong><span class="en">Cesium-133</span></strong> (دقيقة جداً).</li>
+                    <li>يُحسب <strong><span class="en">TAI</span></strong> كمتوسط حوالي <strong>50 ساعة ذرية</strong> حول العالم.</li>
+                    <li>للتوافق مع الشمس نتخطى ثانية كبيسة (<strong><span class="en">Leap Second</span></strong> — أكثر من <strong>30 مرة منذ 1958</strong>) لننتج <strong><span class="en">UTC</span></strong>.</li>
+                    <li>يُبث <code>UTC</code> عبر موجات الراديو القصيرة والأقمار الصناعية (GPS) بدقة <strong>$\\pm 0.5\\text{ ms}$</strong>!</li>
+                  </ul>
+                </div>
               </div>
             </div>
             <div class="warn-box">
@@ -188,11 +205,12 @@ export const CH5 = {
                   <li>يقوم الخادم النشط (<span class="en">Time Daemon</span>) دورياً بسؤال جميع الأجهزة عن وقتها ← ترد الأجهزة <strong>بالفرق</strong> عن وقته ← يحسب <strong>المتوسط</strong> ← يرسل لكل جهاز (ولنفسه) مقدار التقديم أو التأخير (وليكون دقيقاً يجب أن يضبط المدير ساعة السيرفر يدوياً على UTC).</li>
                 </ul>
                 <div class="example-box" style="margin:0.5rem 0 0;">
-                  <strong>المثال الرقمي من السلايد (صورة سلايد 23 — <span class="en">Fig. 3-7</span>):</strong><br/>
-                  ساعة الـ Daemon = <code>3:00</code>، جهاز 1 = <code>3:25</code>، جهاز 2 = <code>2:50</code>.<br/>
-                  (1) الفروق بالنسبة للـ Daemon: <code>0</code>، <code>+25</code>، <code>-10</code>.<br/>
-                  (2) المتوسط: $(0 + 25 - 10) / 3 = \\mathbf{+5\\text{ min}}$ ← إذن الوقت المستهدف للجميع هو <strong><code>3:05</code></strong>!<br/>
-                  (3) أوامر التعديل: الـ Daemon <code>+5</code>، جهاز 1 يبطّئ <code>-20</code>، جهاز 2 يسرّع <code>+15</code> ← يصبح الكل <strong><code>3:05</code></strong>!
+                  <strong>المثال الرقمي من السلايد (صورة سلايد 23 — <span class="en">Fig. 3-7</span>):</strong> ساعة الـ Daemon = <code>3:00</code>، جهاز 1 = <code>3:25</code>، جهاز 2 = <code>2:50</code>:
+                  <ol class="v-list">
+                    <li><span class="v-num">1</span><div><strong>الفروق بالنسبة للـ Daemon:</strong> <code>0</code>، <code>+25</code>، <code>-10</code>.</div></li>
+                    <li><span class="v-num">2</span><div><strong>المتوسط:</strong> $(0 + 25 - 10) / 3 = \\mathbf{+5\\text{ min}}$ ← إذن الوقت المستهدف للجميع هو <strong><code>3:05</code></strong>!</div></li>
+                    <li><span class="v-num">3</span><div><strong>أوامر التعديل:</strong> الـ Daemon <code>+5</code>، جهاز 1 يبطّئ <code>-20</code>، جهاز 2 يسرّع <code>+15</code> ← يصبح الكل <strong><code>3:05</code></strong>!</div></li>
+                  </ol>
                 </div>
                 <div class="svg-wrap" style="margin-top:0.7rem;">
                   <svg viewBox="0 0 660 155" width="660">

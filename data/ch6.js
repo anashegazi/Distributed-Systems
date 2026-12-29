@@ -28,7 +28,7 @@ export const CH6 = {
             <div class="prop-grid">
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> تعقيد الرسائل (<span class="en">Message Complexity</span>)</div><div class="prop-card-body">عدد الرسائل المطلوبة لكل تنفيذ واحد للـ <code>CS</code> بواسطة موقع (مثل رسائل التحقق والتأكيد والتحديث في تطبيق بنكي).</div></div>
               <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> تأخير التزامن (<span class="en">Synchronization Delay — SD</span>)</div><div class="prop-card-body">الفترة الزمنية الفاصلة بين <strong>خروج آخر موقع من الـ CS</strong> وحتى <strong>دخول الموقع التالي للـ CS</strong> (<code>Figure 1</code>).</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> زمن الاستجابة (<span class="en">Response Time</span>)</div><div class="prop-card-body">الفترة الزمنية التي ينتظرها الطلب من لحظة <strong>إرسال رسائل طلبه</strong> وحتى <strong>انتهاء تنفيذه وخروجه من الـ CS</strong> (تشمل زمن الانتظار + زمن تنفيذ الـ CS — <code>Figure 2</code>، مثل انتظار ماكينة ATM من الضغط حتى خروج النقود).</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> زمن الاستجابة (<span class="en">Response Time</span>)</div><div class="prop-card-body"><ul class="b-list"><li>الفترة من لحظة <strong>إرسال رسائل الطلب</strong> وحتى <strong>انتهاء التنفيذ والخروج من الـ CS</strong> (<code>Figure 2</code>).</li><li>تشمل: زمن الانتظار + زمن تنفيذ الـ <code>CS</code>.</li><li><strong>مثال:</strong> انتظار ماكينة <code>ATM</code> من الضغط حتى خروج النقود.</li></ul></div></div>
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">4</span> إنتاجية التزامن (<span class="en">Synchronization Throughput</span>)</div>
                 <div class="prop-card-body">
@@ -88,8 +88,16 @@ export const CH6 = {
               <div class="prop-card">
                 <div class="prop-card-head"><span class="prop-num">A</span> الإذن المركزي (<span class="en">Centralized Permission</span> — سلايد 14–16)</div>
                 <div class="prop-card-body">
-                  تحاكي النظام أحادي المعالج: تُنتخب عملية واحدة كـ <strong>منسّق (<span class="en">Coordinator</span>)</strong> للمورد المشترك. عند طلب الـ CS تكون الردود المحتملة <strong>3</strong>: <code>Okay</code>، أو <code>Denied (ask again later)</code>، أو <code>None (caller waits)</code>.<br/>
-                  <strong>مثال <span class="en">Fig. 3-8</span> (سلايد 15 — العملية 3 هي المنسق):</strong> (a) العملية 1 تطلب الإذن فتُمنح <code>OK</code>، (b) العملية 2 تطلب الإذن فلا يرد المنسق ويضعها في الطابور، (c) عندما تخرج العملية 1 تُبلغ المنسق فيرد فوراً على العملية 2 لتدخل!
+                  <ul class="b-list">
+                    <li>تحاكي النظام أحادي المعالج: تُنتخب عملية واحدة كـ <strong>منسّق (<span class="en">Coordinator</span>)</strong> للمورد المشترك.</li>
+                    <li><strong>الردود المحتملة الـ 3:</strong> <code>Okay</code> · <code>Denied (ask again later)</code> · <code>None (caller waits)</code>.</li>
+                  </ul>
+                  <div style="margin-top:0.45rem;font-weight:700;color:#fff;">مثال <span class="en">Fig. 3-8</span> (سلايد 15 — العملية 3 هي المنسق):</div>
+                  <ol class="v-list">
+                    <li><span class="v-num">a</span><div>العملية 1 تطلب الإذن فتُمنح <code>OK</code>.</div></li>
+                    <li><span class="v-num">b</span><div>العملية 2 تطلب الإذن فلا يرد المنسق ويضعها في الطابور.</div></li>
+                    <li><span class="v-num">c</span><div>عندما تخرج العملية 1 تُبلغ المنسق فيرد فوراً على العملية 2 لتدخل!</div></li>
+                  </ol>
                 </div>
               </div>
               <div class="prop-card">
@@ -193,8 +201,14 @@ export const CH6 = {
               <li>ترسل العملية المبادِرة رسالة <strong><code>COORDINATOR</code></strong> حول الحلقة لإبلاغ الجميع بالمنسق الجديد.</li>
             </ol>
             <div class="example-box">
-              <strong>تتبع المثال الرسمي (صورة سلايد 25 — حلقة من 5 عقد <code>1, 2, 3, 4, 5</code> وتعطّل <code>5</code>):</strong><br/>
-              تبدأ العقدة <code>2</code> الانتخاب ← ترسل <code>ELECTION: 2</code> إلى <code>3</code> ← ترسل <code>3</code> <code>ELECTION: 2,3</code> إلى <code>4</code> ← تتخطى <code>4</code> العقدة المتعطلة <code>5</code> وترسل <code>ELECTION: 2,3,4</code> إلى <code>1</code> ← ترسل <code>1</code> <code>ELECTION: 2,3,4,1</code> عائدة إلى <code>2</code>! تعود القائمة كاملة لـ <code>2</code> (أعلى رقم حي هو <strong>4</strong>)، فتدور رسالة <code>COORDINATOR</code> حول الحلقة لإعلام جميع العقد الحية!
+              <strong>تتبع المثال الرسمي (صورة سلايد 25 — حلقة من 5 عقد <code>1, 2, 3, 4, 5</code> وتعطّل <code>5</code>):</strong>
+              <ol class="v-list">
+                <li><span class="v-num">1</span><div>تبدأ العقدة <code>2</code> الانتخاب وترسل <code>ELECTION: 2</code> إلى <code>3</code>.</div></li>
+                <li><span class="v-num">2</span><div>ترسل <code>3</code> الرسالة <code>ELECTION: 2,3</code> إلى <code>4</code>.</div></li>
+                <li><span class="v-num">3</span><div>تتخطى <code>4</code> العقدة المتعطلة <code>5</code> وترسل <code>ELECTION: 2,3,4</code> إلى <code>1</code>.</div></li>
+                <li><span class="v-num">4</span><div>ترسل <code>1</code> الرسالة <code>ELECTION: 2,3,4,1</code> عائدة إلى <code>2</code>.</div></li>
+                <li><span class="v-num">5</span><div>تعود القائمة كاملة لـ <code>2</code> (أعلى رقم حي هو <strong>4</strong>)، فتدور رسالة <code>COORDINATOR</code> حول الحلقة لإعلام جميع العقد الحية!</div></li>
+              </ol>
             </div>
             <div class="svg-wrap">
               <svg viewBox="0 0 600 175" width="600">
