@@ -28,8 +28,8 @@ export const CH4 = {
             <div class="note-box">
               <strong>صياغة مسألة الجدولة والتعيين (<span class="en">Problem Statement</span> — سلايد 5):</strong>
               <ul>
-                <li><strong>المُعطى (<span class="en">Given</span>):</strong> مجموعة مهام بقيود أسبقية (<span class="en">Precedence Constraints</span>) ومتطلبات حساب واتصال + مجموعة معالجات متصلة بشبكة.</li>
-                <li><strong>المطلوب (<span class="en">Find</span>):</strong> تعيين المهام للمعالجات وترتيب تنفيذها بما <strong>يُقلل الزمن الكلي للتنفيذ (<span class="en">Minimizes Total Execution Time / Makespan</span>)</strong>.</li>
+                <li><strong><span class="en">Given</span>:</strong> مجموعة مهام بقيود أسبقية (<span class="en">Precedence Constraints</span>) ومتطلبات حساب واتصال + مجموعة معالجات متصلة بشبكة.</li>
+                <li><strong><span class="en">Find</span>:</strong> تعيين المهام للمعالجات وترتيب تنفيذها بما <strong>يُقلل الزمن الكلي للتنفيذ (<span class="en">Minimizes Total Execution Time / Makespan</span>)</strong>.</li>
               </ul>
               <strong>هيكل المجدول (صورتا سلايد 6):</strong> <code>Consumers (Tasks)</code> ↔ <code>Scheduler (Task Queue + Scheduling Algorithm/Policies)</code> ↔ <code>Processor Queues → Processors (P1..Pm) / Resources</code>.
             </div>
@@ -71,13 +71,13 @@ export const CH4 = {
           html: `
             <div class="prop-grid">
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">1</span> جدولة خاصة بالتطبيق (<span class="en">Application-Specific</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Application-Specific</span></div>
                 <div class="prop-card-body">
 هدفها تحسين زمن إتمام التطبيق وتقليل تكلفته الكلية، وتعتمد قراراتها على <strong>5 معاملات</strong> (سلايد 8):<ol class="v-list"><li><span class="v-num">1</span><div><code>Application Performance</code></div></li><li><span class="v-num">2</span><div><code>Computational Requirements</code></div></li><li><span class="v-num">3</span><div><code>Task Inter-dependency</code></div></li><li><span class="v-num">4</span><div><code>Processing Load</code></div></li><li><span class="v-num">5</span><div><code>Availability of Resources</code>.</div></li></ol>
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">2</span> جدولة خاصة بالنظام (<span class="en">System-Specific</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">2</span> <span class="en">System-Specific</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>هدفها الأول لمزود الموارد هو <strong>استغلال الموارد (<span class="en">Resource Utilization</span>)</strong> وخاصة المعالجات والذاكرة.</li>
@@ -200,12 +200,12 @@ export const CH4 = {
           slides: 'Lec 6 · Slides 24–26',
           html: `
             <div class="prop-grid">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> بلا معرفة مسبقة (<span class="en">No A Priori Knowledge</span>)</div><div class="prop-card-body">لا يُحمّل المستخدم عبء إدخال متطلبات وخصائص العمليات مسبقاً.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> ديناميكي (<span class="en">Dynamic in Nature</span>)</div><div class="prop-card-body">القرار حسب الحمل الحالي، مع مرونة <strong>هجرة العملية أكثر من مرة</strong> لتتكيف مع تغير الحمل.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> سرعة القرار (<span class="en">Quick Decision-Making</span>)</div><div class="prop-card-body">تفضيل الطرق الاستدلالية (<span class="en">Heuristic Methods</span>) السريعة شبه المثلى على البحث الشامل البطيء.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">4</span> توازن الأداء والعبء (<span class="en">Balanced Perf &amp; Overhead</span>)</div><div class="prop-card-body">موازنة الوصول لأداء شبه مثالي بأقل عبء لجمع معلومات حالة النظام (<span class="en">CPU Load</span>).</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> <span class="en">No A Priori Knowledge</span></div><div class="prop-card-body">لا يُحمّل المستخدم عبء إدخال متطلبات وخصائص العمليات مسبقاً.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Dynamic in Nature</span></div><div class="prop-card-body">القرار حسب الحمل الحالي، مع مرونة <strong>هجرة العملية أكثر من مرة</strong> لتتكيف مع تغير الحمل.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> <span class="en">Quick Decision-Making</span></div><div class="prop-card-body">تفضيل الطرق الاستدلالية (<span class="en">Heuristic Methods</span>) السريعة شبه المثلى على البحث الشامل البطيء.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">4</span> <span class="en">Balanced Perf &amp; Overhead</span></div><div class="prop-card-body">موازنة الوصول لأداء شبه مثالي بأقل عبء لجمع معلومات حالة النظام (<span class="en">CPU Load</span>).</div></div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">5</span> الاستقرار (<span class="en">Stability</span> — منع <span class="en">Processor Thrashing</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">5</span> <span class="en">Stability (Preventing Processor Thrashing)</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>منع الهجرة الفاشلة المتكررة (<strong><span class="en">Processor Thrashing</span></strong>).</li>
@@ -213,8 +213,8 @@ export const CH4 = {
                   </ul>
                 </div>
               </div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">6</span> قابلية التوسع (<span class="en">Scalability</span>)</div><div class="prop-card-body"><ul class="b-list"><li>سؤال كل العقد معاً واختيار الأخف يفشل عند زيادة $N$.</li><li>السبب: طوفان الردود المتزامنة وطول وقت معالجتها.</li></ul></div></div>
-              <div class="prop-card" style="grid-column:1 / -1;"><div class="prop-card-head"><span class="prop-num">7</span> تحمل الأعطال (<span class="en">Fault Tolerance</span>)</div><div class="prop-card-body"><ul class="b-list"><li>لا يتوقف المجدول عند سقوط عقدة أو انقسام الشبكة لمجموعات (<span class="en">Link Failures</span>).</li><li>القرارات اللامركزية أعلى تحملاً للأعطال من المركزية.</li></ul></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">6</span> <span class="en">Scalability</span></div><div class="prop-card-body"><ul class="b-list"><li>سؤال كل العقد معاً واختيار الأخف يفشل عند زيادة $N$.</li><li>السبب: طوفان الردود المتزامنة وطول وقت معالجتها.</li></ul></div></div>
+              <div class="prop-card" style="grid-column:1 / -1;"><div class="prop-card-head"><span class="prop-num">7</span> <span class="en">Fault Tolerance</span></div><div class="prop-card-body"><ul class="b-list"><li>لا يتوقف المجدول عند سقوط عقدة أو انقسام الشبكة لمجموعات (<span class="en">Link Failures</span>).</li><li>القرارات اللامركزية أعلى تحملاً للأعطال من المركزية.</li></ul></div></div>
             </div>
           `
         },
@@ -315,7 +315,7 @@ export const CH4 = {
             </ul>
             <div class="prop-grid">
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">4</span> لماذا هجرة المهام؟ (<span class="en">Why Task Migration?</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">4</span> <span class="en">Why Task Migration?</span></div>
                 <div class="prop-card-body">
                   <ol style="margin:0.2rem 0;padding-right:1.1rem;">
                     <li><strong><span class="en">Load Balancing</span>:</strong> توزيع الحمل بالتساوي لتحسين الأداء العام.</li>

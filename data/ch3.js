@@ -38,8 +38,8 @@ export const CH3 = {
           html: `
             <p><strong>نظام الملفات (<span class="en">File System</span>):</strong> يخزّن مجموعات بيانات دائمة (<span class="en">Persistent Stored Datasets</span>) بفضاء أسماء هرمي (<span class="en">Hierarchic Namespace</span>) ويوفر واجهة برمجية (<span class="en">API</span>) للوصول والتحديث (تسلسلي مع دعم عشوائي) ومشاركة محمية والوصول المتزامن.</p>
             <ul>
-              <li><strong>الملف (<span class="en">File</span>):</strong> مجموعة بيانات لها <strong>رؤية مستخدم (<span class="en">User View / File Structure</span>)</strong> و<strong>رؤية فيزيائية (<span class="en">Physical View / Blocks</span>)</strong>.</li>
-              <li><strong>الدليل (<span class="en">Directory</span>):</strong> ملف يربط الأسماء النصية بمعرّفات الملفات الداخلية (<span class="en">Internal File Identifiers</span>).</li>
+              <li><strong><span class="en">File</span>:</strong> مجموعة بيانات لها <strong>رؤية مستخدم (<span class="en">User View / File Structure</span>)</strong> و<strong>رؤية فيزيائية (<span class="en">Physical View / Blocks</span>)</strong>.</li>
+              <li><strong><span class="en">Directory</span>:</strong> ملف يربط الأسماء النصية بمعرّفات الملفات الداخلية (<span class="en">Internal File Identifiers</span>).</li>
 <li><strong>المهام الأربع لنظام الملفات (سلايد 10):</strong><ol class="v-list"><li><span class="v-num">1</span><div>التسمية وتحديد الموقع (<span class="en">Naming &amp; Locating</span>)</div></li><li><span class="v-num">2</span><div>الوصول للملف (<code>create, delete, open, close, read, write, append</code>)</div></li><li><span class="v-num">3</span><div>التخصيص الفيزيائي (<span class="en">Physical Allocation</span>)</div></li><li><span class="v-num">4</span><div>الأمان والحماية (<span class="en">Security &amp; Protection</span>).</div></li></ol></li>
               <li><strong>وحدات التنفيذ الست لنظام الملفات (<span class="en">6 File System Modules</span> — سلايد 12):</strong>
                 <ol class="v-list">
@@ -56,8 +56,8 @@ export const CH3 = {
               <table class="doc-tbl">
                 <thead><tr><th>المصطلح</th><th>التعريف الدقيق والفرق (سلايد 13)</th></tr></thead>
                 <tbody>
-                  <tr><td><strong><span class="en">File Service</span> (خدمة الملفات)</strong></td><td>هي <strong>المواصفة/الواجهة (<span class="en">Specification / Interface</span>)</strong> لما يقدمه نظام الملفات للعملاء (العمليات المتاحة، معاملاتها، وما تفعله) دون معرفة كيف تُنفذ داخلياً (مثل خدمات ملفات Windows).</td></tr>
-                  <tr><td><strong><span class="en">File Server</span> (خادم الملفات)</strong></td><td>هو <strong>العملية الفعلية (<span class="en">Process</span>)</strong> التي تعمل على جهاز لتنفيذ وتطبيق خدمة الملفات.</td></tr>
+                  <tr><td><strong><span class="en">File Service</span></strong></td><td>هي <strong>المواصفة/الواجهة (<span class="en">Specification / Interface</span>)</strong> لما يقدمه نظام الملفات للعملاء (العمليات المتاحة، معاملاتها، وما تفعله) دون معرفة كيف تُنفذ داخلياً (مثل خدمات ملفات Windows).</td></tr>
+                  <tr><td><strong><span class="en">File Server</span></strong></td><td>هو <strong>العملية الفعلية (<span class="en">Process</span>)</strong> التي تعمل على جهاز لتنفيذ وتطبيق خدمة الملفات.</td></tr>
                   <tr><td><strong><span class="en">DFS</span> (مثل <span class="en">SUN NFS &amp; AFS</span>)</strong></td><td>نظام ملفات بتخزين موزع ومستخدمين موزعين؛ قد يحتوي سيرفراً أو أكثر لكنه يظهر كنظام أحادي المعالج. <em>(مثال: سيرفر لـ Unix وآخر لـ DOS، ويمكن لنفس العميل فتح نافذتين لكل منهما معاً بلا تعارض!).</em></td></tr>
                 </tbody>
               </table>
@@ -72,7 +72,7 @@ export const CH3 = {
             <p>خدمة الملفات هي الأكثر تحميلاً في أي شبكة داخلية (<span class="en">Intranet</span>)، ويجب أن تحقق <strong>8 متطلبات رئيسية</strong>:</p>
             <div class="prop-grid">
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">1</span> الشفافيات الخمس (<span class="en">Transparencies</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Transparencies</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li><strong><span class="en">Access</span>:</strong> نفس العمليات للملفات المحلية والبعيدة.</li>
@@ -84,7 +84,7 @@ export const CH3 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">2</span> التزامن (<span class="en">Concurrency</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Concurrency</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>تعديلات عميل لا تتعارض مع عملاء آخرين.</li>
@@ -94,7 +94,7 @@ export const CH3 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">3</span> التكرار (<span class="en">Replication</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">3</span> <span class="en">Replication</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>الاحتفاظ بعدة نسخ متطابقة لمشاركة الحمل (توسع)، واستجابة محلية أسرع، وتحمل أعطال.</li>
@@ -103,7 +103,7 @@ export const CH3 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">4</span> عدم التجانس (<span class="en">Heterogeneity</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">4</span> <span class="en">Heterogeneity</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>وصول العملاء من أي نظام تشغيل (OS) أو عتاد.</li>
@@ -113,7 +113,7 @@ export const CH3 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">5</span> تحمل الأعطال (<span class="en">Fault Tolerance</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">5</span> <span class="en">Fault Tolerance</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>استمرار الخدمة رغم أخطاء أو سقوط العملاء.</li>
@@ -123,7 +123,7 @@ export const CH3 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">6</span> الاتساق (<span class="en">Consistency</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">6</span> <span class="en">Consistency</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>يوفر Unix دلالات التحديث للنسخة الواحدة (<strong><span class="en">One-copy update semantics</span></strong>) محلياً.</li>
@@ -132,7 +132,7 @@ export const CH3 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">7</span> الأمان (<span class="en">Security</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">7</span> <span class="en">Security</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>تحكم بالوصول وخصوصية كما في الملفات المحلية.</li>
@@ -142,7 +142,7 @@ export const CH3 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">8</span> الكفاءة (<span class="en">Efficiency</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">8</span> <span class="en">Efficiency</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>الهدف الوصول لأداء مقارب لأداء نظام الملفات المحلي (<span class="en">Local File System</span>).</li>
@@ -246,7 +246,7 @@ export const CH3 = {
                 <tbody>
                   <tr><td><strong>آلية العمل</strong></td><td>عمليتان فقط (<code>read file / write file</code>): يُنقل <strong>الملف كاملاً</strong> للعميل ← يعمل عليه محلياً ← يُعيده للسيرفر عند الانتهاء (مع الاحتفاظ بنسخة أصلية <span class="en">Master Copy</span> بالسيرفر وكاش محلي).</td><td><strong>الملف يبقى على السيرفر</strong>، ويوفر السيرفر عمليات متعددة (<code>open, close, read/write parts, seek, attributes</code>) عبر <strong><span class="en">RPC</span></strong>.</td></tr>
                   <tr><td><strong>المميزات</strong></td><td><ol class="v-list"><li><span class="v-num">1</span><div>وصول محلي فائق السرعة</div></li><li><span class="v-num">2</span><div>تواصل أقل مع السيرفر</div></li><li><span class="v-num">3</span><div>يقلل حمل السيرفر وترافيك الشبكة</div></li><li><span class="v-num">4</span><div>قابلية توسع أعلى</div></li><li><span class="v-num">5</span><div>عبء شبكي كلي أقل (نقل كتلة كبيرة أفضل من طلبات متفرقة كثيرة)</div></li><li><span class="v-num">6</span><div>واجهة بسيطة.</div></li></ol></td><td>مناسب للأجهزة <strong>بلا قرص صلب (<span class="en">Diskless</span>) وذات الذاكرة الصغيرة</strong>، وممتاز عند وجود <strong>نشاط كتابة كثيف (<span class="en">Frequent Writes</span>)</strong>، كما أن الواجهة بين الأجهزة تطابق تماماً واجهة المستخدم المحلية.</td></tr>
-                  <tr><td><strong>العيوب والقيود</strong></td><td><ol class="v-list"><li><span class="v-num">1</span><div>قد لا تكفي مساحة العميل للملف وإهدار الوقت/الـ BW لو احتاج جزءاً صغيراً فقط</div></li><li><span class="v-num">2</span><div><strong>مشكلة اتساق الكاش (<span class="en">Cache-Consistency Problem</span>)</strong> وخصوصاً مع الكتابة المتكررة، واختلاف الواجهة السفلية عن العلوية.</div></li></ol></td><td>كل عملية تمر عبر الشبكة ← ضريبة أعلى في ترافيك الشبكة وحمل السيرفر والأداء.</td></tr>
+                  <tr><td><strong>العيوب والقيود</strong></td><td><ol class="v-list"><li><span class="v-num">1</span><div>قد لا تكفي مساحة العميل للملف وإهدار الوقت/الـ BW لو احتاج جزءاً صغيراً فقط</div></li><li><span class="v-num">2</span><div><strong><span class="en">Cache-Consistency Problem</span></strong> وخصوصاً مع الكتابة المتكررة، واختلاف الواجهة السفلية عن العلوية.</div></li></ol></td><td>كل عملية تمر عبر الشبكة ← ضريبة أعلى في ترافيك الشبكة وحمل السيرفر والأداء.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -350,7 +350,7 @@ export const CH3 = {
                   <tr><td><strong>حفظ الحالة بين الطلبات</strong></td><td><strong>لا يحتفظ بأي معلومات</strong> عن العميل؛ يمسح جداوله الداخلية فوراً بعد الرد.</td><td><strong>يحتفظ بحالة العميل</strong> في الذاكرة بعد <code>open</code> ويمنحه معرّف اتصال فريد (<span class="en">Connection ID</span>) حتى نهاية الجلسة.</td></tr>
                   <tr><td><strong>شكل الطلب</strong></td><td>كل طلب <strong>مكتفٍ بذاته (<span class="en">Self-contained</span>)</strong>: يحمل اسم الملف الكامل والموضع (<code>Offset</code>)، ولا يحتاج <code>open/close</code>.</td><td>الطلبات اللاحقة تستخدم الـ <code>Connection ID</code> فقط (كما في Unix و Windows).</td></tr>
                   <tr><td><strong>الأداء والميزات</strong></td><td>دعم ضعيف للأقفال والتزامن (<span class="en">Poor support for locking/synchronization</span>).</td><td><strong>أداء أعلى</strong>، وصول أقل للقرص، وقدرة على <strong>القراءة المسبقة (<span class="en">Read-ahead</span>)</strong> للكتل التالية عند الوصول التسلسلي!</td></tr>
-                  <tr><td><strong>التعافي من الأعطال (<span class="en">Failure Recovery</span>)</strong></td><td><strong>الفشل والتعافي شبه غير محسوسين</strong>؛ بعد إعادة التشغيل يرد على الطلبات المكتفية بذاتها بلا مشكلة.</td><td>يفقد كل الحالة المتطايرة عند التعطل ← يحتاج <strong>بروتوكول استعادة بالحوار مع العملاء</strong>، ويحتاج <strong><span class="en">Orphan Detection &amp; Elimination</span></strong> (كشف العملاء المنهارين/غير النشطين واسترداد الذاكرة منهم!).</td></tr>
+                  <tr><td><strong><span class="en">Failure Recovery</span></strong></td><td><strong>الفشل والتعافي شبه غير محسوسين</strong>؛ بعد إعادة التشغيل يرد على الطلبات المكتفية بذاتها بلا مشكلة.</td><td>يفقد كل الحالة المتطايرة عند التعطل ← يحتاج <strong>بروتوكول استعادة بالحوار مع العملاء</strong>، ويحتاج <strong><span class="en">Orphan Detection &amp; Elimination</span></strong> (كشف العملاء المنهارين/غير النشطين واسترداد الذاكرة منهم!).</td></tr>
                 </tbody>
               </table>
             </div>
@@ -360,7 +360,7 @@ export const CH3 = {
               <ul>
 <li><strong>المميزات:</strong><ol class="v-list"><li><span class="v-num">1</span><div>تحسين الإتاحة (<span class="en">Availability</span> — نسخ احتياطية)</div></li><li><span class="v-num">2</span><div>تقصير زمن الخدمة (<span class="en">Shorten service time</span>) بتعدد السيرفرات.</div></li></ol></li>
                 <li><strong><span class="en">Replication Transparency</span>:</strong> نظام التسمية يربط اسم الملف المكرر بنسخة محددة؛ وجود النسخ مخفي عن الطبقات العليا بينما تُميَّز بأسماء مختلفة في الطبقات السفلى.</li>
-                <li><strong>التحديثات (<span class="en">Updates</span>):</strong> بما أن النسخ تمثل نفس الكيان المنطقي، يجب أن ينعكس أي تحديث على نسخة واحدة على <strong>جميع النسخ الأخرى</strong>.</li>
+                <li><strong><span class="en">Updates</span>:</strong> بما أن النسخ تمثل نفس الكيان المنطقي، يجب أن ينعكس أي تحديث على نسخة واحدة على <strong>جميع النسخ الأخرى</strong>.</li>
               </ul>
             </div>
           `

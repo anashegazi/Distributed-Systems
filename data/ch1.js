@@ -29,10 +29,10 @@ export const CH1 = {
                 <div class="prop-card-head"><span class="prop-num">125</span> توزيع الدرجات الكلي</div>
                 <div class="prop-card-body">
                   <ul>
-                    <li><strong>الامتحان النهائي (<span class="en">Final Written Exam</span>):</strong> 85 درجة</li>
-                    <li><strong>امتحان الميدتيرم (<span class="en">Midterm Written Exam</span>):</strong> 20 درجة (الأسبوع 8)</li>
-                    <li><strong>السكاشن (<span class="en">Section</span>):</strong> 10 درجات</li>
-                    <li><strong>الكويزات (<span class="en">Quizzes</span>):</strong> 10 درجات</li>
+                    <li><strong><span class="en">Final Written Exam</span>:</strong> 85 درجة</li>
+                    <li><strong><span class="en">Midterm Written Exam</span>:</strong> 20 درجة (الأسبوع 8)</li>
+                    <li><strong><span class="en">Section</span>:</strong> 10 درجات</li>
+                    <li><strong><span class="en">Quizzes</span>:</strong> 10 درجات</li>
                   </ul>
                 </div>
               </div>
@@ -58,10 +58,10 @@ export const CH1 = {
           html: `
             <p>الطبيعة نفسها تتبع مبدأ <strong>تقسيم وتوزيع العمل (<span class="en">Division &amp; Distribution of Work</span>)</strong> بدل أن تقوم وحدة واحدة بكل شيء:</p>
             <div class="prop-grid">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">01</span> جسم الإنسان (<span class="en">Human Body</span>)</div><div class="prop-card-body"><ul class="b-list"><li>القلب يضخ الدم.</li><li>الرئتان تتنفسان.</li><li>المخ يتحكم.</li><li>المعدة تهضم.</li></ul></div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">02</span> النباتات (<span class="en">Plants</span>)</div><div class="prop-card-body"><ul class="b-list"><li>الجذور تمتص الماء.</li><li>الأوراق تصنع الغذاء.</li><li>الساق تنقله.</li></ul></div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">03</span> النمل والنحل (<span class="en">Ants / Bees</span>)</div><div class="prop-card-body"><ul class="b-list"><li>الملكة للتكاثر.</li><li>الشغالات لجمع الطعام.</li><li>الجنود للحماية.</li></ul></div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">04</span> النظام البيئي (<span class="en">Ecosystem</span>)</div><div class="prop-card-body"><ul class="b-list"><li>المنتِجات تصنع الغذاء.</li><li>المستهلِكات تأكل.</li><li>المحلِّلات تعيد التدوير.</li></ul></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">01</span> <span class="en">Human Body</span></div><div class="prop-card-body"><ul class="b-list"><li>القلب يضخ الدم.</li><li>الرئتان تتنفسان.</li><li>المخ يتحكم.</li><li>المعدة تهضم.</li></ul></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">02</span> <span class="en">Plants</span></div><div class="prop-card-body"><ul class="b-list"><li>الجذور تمتص الماء.</li><li>الأوراق تصنع الغذاء.</li><li>الساق تنقله.</li></ul></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">03</span> <span class="en">Ants / Bees</span></div><div class="prop-card-body"><ul class="b-list"><li>الملكة للتكاثر.</li><li>الشغالات لجمع الطعام.</li><li>الجنود للحماية.</li></ul></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">04</span> <span class="en">Ecosystem</span></div><div class="prop-card-body"><ul class="b-list"><li>المنتِجات تصنع الغذاء.</li><li>المستهلِكات تأكل.</li><li>المحلِّلات تعيد التدوير.</li></ul></div></div>
             </div>
             <div class="warn-box"><strong>القاعدة الذهبية:</strong> الطبيعة تدعم التوزيع وليس المركزية؛ <strong>المركزية المفرطة (<span class="en">Excessive Centralization</span>)</strong> تؤدي إلى الحمل الزائد (<span class="en">Overload</span>)، التأخير (<span class="en">Delay</span>)، وضعف الكفاءة (<span class="en">Inefficiency</span>). والمركزية هي عكس التوزيع.</div>
           `
@@ -74,18 +74,18 @@ export const CH1 = {
             <p>لماذا نتجه لبناء أنظمة موزعة بدلاً من جهاز مركزي واحد؟ هناك <strong>7 دوافع رئيسية</strong>:</p>
             <div class="prop-grid">
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">01</span> مشاركة الموارد (<span class="en">Resource Sharing</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">01</span> <span class="en">Resource Sharing</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>تحسّن استغلال الموارد وتمنع تكرارها (<span class="en">Avoids duplication</span>).</li>
-                    <li><strong>العتاد (<span class="en">Hardware</span>):</strong> مثل الطابعات والتخزين والسيرفرات.</li>
-                    <li><strong>البرمجيات (<span class="en">Software</span>):</strong> مثل التطبيقات وقواعد البيانات.</li>
-                    <li><strong>البيانات والمعلومات (<span class="en">Data &amp; Info</span>):</strong> مشاركتها بسهولة بين المستخدمين.</li>
+                    <li><strong><span class="en">Hardware</span>:</strong> مثل الطابعات والتخزين والسيرفرات.</li>
+                    <li><strong><span class="en">Software</span>:</strong> مثل التطبيقات وقواعد البيانات.</li>
+                    <li><strong><span class="en">Data &amp; Info</span>:</strong> مشاركتها بسهولة بين المستخدمين.</li>
                   </ul>
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">02</span> تحسين الأداء (<span class="en">Improved Performance</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">02</span> <span class="en">Improved Performance</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>تنفيذ أسرع من النظام المركزي الواحد.</li>
@@ -95,17 +95,17 @@ export const CH1 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">03</span> الاعتمادية وتحمل الأعطال (<span class="en">Reliability &amp; Fault Tolerance</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">03</span> <span class="en">Reliability &amp; Fault Tolerance</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
-                    <li><strong>إتاحة أعلى (<span class="en">Higher Availability</span>):</strong> لو تعطل جهاز يكمل الباقون العمل.</li>
+                    <li><strong><span class="en">Higher Availability</span>:</strong> لو تعطل جهاز يكمل الباقون العمل.</li>
                     <li><strong>لا توجد نقطة فشل وحيدة (<span class="en">No Single Point of Failure</span>).</strong></li>
-                    <li><strong>النسخ الاحتياطي والتكرار (<span class="en">Backup &amp; Redundancy</span>)</strong> يعززان الاعتمادية.</li>
+                    <li><strong><span class="en">Backup &amp; Redundancy</span></strong> يعززان الاعتمادية.</li>
                   </ul>
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">04</span> قابلية التوسع (<span class="en">Scalability — Easy Growth</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">04</span> <span class="en">Scalability — Easy Growth</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>سهولة إضافة أجهزة جديدة عند زيادة الطلب.</li>
@@ -114,7 +114,7 @@ export const CH1 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">05</span> الفعالية من حيث التكلفة (<span class="en">Cost Effectiveness</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">05</span> <span class="en">Cost Effectiveness</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>استخدام عدة أجهزة رخيصة بدلاً من كمبيوتر واحد عملاق ومكلف.</li>
@@ -123,7 +123,7 @@ export const CH1 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">06</span> تواصل وتعاون أفضل (<span class="en">Communication &amp; Collaboration</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">06</span> <span class="en">Communication &amp; Collaboration</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>يرفع الإنتاجية والعمل الجماعي بين المستخدمين في أماكن مختلفة.</li>
@@ -133,7 +133,7 @@ export const CH1 = {
                 </div>
               </div>
               <div class="prop-card" style="grid-column:1 / -1;">
-                <div class="prop-card-head"><span class="prop-num">07</span> المرونة والانفتاح (<span class="en">Flexibility &amp; Openness</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">07</span> <span class="en">Flexibility &amp; Openness</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>توفير التكيف والنمو المستقبلي للنظام.</li>
@@ -169,9 +169,9 @@ export const CH1 = {
             </div>
             <p><strong>الخصائص الثلاث الأساسية الناتجة مباشرةً عن تعريف <span class="en">Enslow</span>:</strong></p>
             <div class="prop-grid-3">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> تزامن المكونات (<span class="en">Concurrency</span>)</div><div class="prop-card-body">النظام ينفّذ عدة عمليات بالتوازي في نفس الوقت.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> غياب الساعة العالمية (<span class="en">Lack of Global Clock</span>)</div><div class="prop-card-body">لا يوجد مرجع زمني واحد مشترك يعتمد عليه النظام لترتيب الأحداث.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> الأعطال المستقلة (<span class="en">Independent Failures</span>)</div><div class="prop-card-body">تعطل جزء من النظام لا يوقف الكل؛ يجب التعامل مع الأعطال الجزئية (<span class="en">Partial Failures</span>) والاستمرار.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Concurrency</span></div><div class="prop-card-body">النظام ينفّذ عدة عمليات بالتوازي في نفس الوقت.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Lack of Global Clock</span></div><div class="prop-card-body">لا يوجد مرجع زمني واحد مشترك يعتمد عليه النظام لترتيب الأحداث.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> <span class="en">Independent Failures</span></div><div class="prop-card-body">تعطل جزء من النظام لا يوقف الكل؛ يجب التعامل مع الأعطال الجزئية (<span class="en">Partial Failures</span>) والاستمرار.</div></div>
             </div>
             <div class="svg-wrap">
               <svg viewBox="0 0 680 185" width="680">
@@ -215,16 +215,16 @@ export const CH1 = {
             <p>الجدول الكامل لمجالات تطبيق الأنظمة الموزعة المرتبطة بالشبكات (من سلايد 14):</p>
             <div class="tbl-wrap">
               <table class="doc-tbl">
-                <thead><tr><th>المجال (<span class="en">Domain</span>)</th><th>الأمثلة والتطبيقات العملية</th></tr></thead>
+                <thead><tr><th><span class="en">Domain</span></th><th>الأمثلة والتطبيقات العملية</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>1. المال والتجارة (<span class="en">Finance &amp; Commerce</span>)</strong></td><td>التجارة الإلكترونية مثل <span class="en">Amazon, eBay, PayPal</span>، البنوك الإلكترونية والتداول (<span class="en">Online Banking &amp; Trading</span>).</td></tr>
-                  <tr><td><strong>2. مجتمع المعلومات (<span class="en">The Information Society</span>)</strong></td><td>معلومات الويب ومحركات البحث، الكتب الإلكترونية، <span class="en">Wikipedia</span>، الشبكات الاجتماعية مثل <span class="en">Facebook &amp; MySpace</span>.</td></tr>
-                  <tr><td><strong>3. الصناعات الإبداعية والترفيه (<span class="en">Creative &amp; Entertainment</span>)</strong></td><td>الألعاب الأونلاين، الموسيقى والأفلام المنزلية، المحتوى الذي ينشئه المستخدمون مثل <span class="en">YouTube &amp; Flickr</span>.</td></tr>
-                  <tr><td><strong>4. الرعاية الصحية (<span class="en">Healthcare</span>)</strong></td><td>المعلوماتية الصحية (<span class="en">Health Informatics</span>)، سجلات المرضى عبر الإنترنت، ومراقبة المرضى عن بُعد.</td></tr>
-                  <tr><td><strong>5. التعليم (<span class="en">Education</span>)</strong></td><td>التعليم الإلكتروني (<span class="en">e-learning</span>)، بيئات التعلم الافتراضية، والتعلم عن بُعد (<span class="en">Distance Learning</span>).</td></tr>
-                  <tr><td><strong>6. النقل واللوجستيات (<span class="en">Transport &amp; Logistics</span>)</strong></td><td>أنظمة تحديد المواقع <span class="en">GPS</span> لإيجاد المسارات، وخدمات الخرائط مثل <span class="en">Google Maps &amp; Google Earth</span>.</td></tr>
-                  <tr><td><strong>7. العلوم (<span class="en">Science</span>)</strong></td><td>الشبكة الحاسوبية (<span class="en">The Grid</span>) كتقنية تُمكّن التعاون البحثي بين العلماء.</td></tr>
-                  <tr><td><strong>8. الإدارة البيئية (<span class="en">Environmental Management</span>)</strong></td><td>تقنيات الاستشعار (<span class="en">Sensor Technology</span>) لرصد الزلازل والفيضانات وموجات التسونامي.</td></tr>
+                  <tr><td><strong>1. <span class="en">Finance &amp; Commerce</span></strong></td><td>التجارة الإلكترونية مثل <span class="en">Amazon, eBay, PayPal</span>، البنوك الإلكترونية والتداول (<span class="en">Online Banking &amp; Trading</span>).</td></tr>
+                  <tr><td><strong>2. <span class="en">The Information Society</span></strong></td><td>معلومات الويب ومحركات البحث، الكتب الإلكترونية، <span class="en">Wikipedia</span>، الشبكات الاجتماعية مثل <span class="en">Facebook &amp; MySpace</span>.</td></tr>
+                  <tr><td><strong>3. <span class="en">Creative &amp; Entertainment</span></strong></td><td>الألعاب الأونلاين، الموسيقى والأفلام المنزلية، المحتوى الذي ينشئه المستخدمون مثل <span class="en">YouTube &amp; Flickr</span>.</td></tr>
+                  <tr><td><strong>4. <span class="en">Healthcare</span></strong></td><td>المعلوماتية الصحية (<span class="en">Health Informatics</span>)، سجلات المرضى عبر الإنترنت، ومراقبة المرضى عن بُعد.</td></tr>
+                  <tr><td><strong>5. <span class="en">Education</span></strong></td><td>التعليم الإلكتروني (<span class="en">e-learning</span>)، بيئات التعلم الافتراضية، والتعلم عن بُعد (<span class="en">Distance Learning</span>).</td></tr>
+                  <tr><td><strong>6. <span class="en">Transport &amp; Logistics</span></strong></td><td>أنظمة تحديد المواقع <span class="en">GPS</span> لإيجاد المسارات، وخدمات الخرائط مثل <span class="en">Google Maps &amp; Google Earth</span>.</td></tr>
+                  <tr><td><strong>7. <span class="en">Science</span></strong></td><td>الشبكة الحاسوبية (<span class="en">The Grid</span>) كتقنية تُمكّن التعاون البحثي بين العلماء.</td></tr>
+                  <tr><td><strong>8. <span class="en">Environmental Management</span></strong></td><td>تقنيات الاستشعار (<span class="en">Sensor Technology</span>) لرصد الزلازل والفيضانات وموجات التسونامي.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -237,10 +237,10 @@ export const CH1 = {
           html: `
             <p><strong>الهدف الأول: دعم مشاركة الموارد (<span class="en">Support Sharing Resources</span>)</strong> — مع الأمثلة الـ 4 وشرحها من ملاحظات الدكتورة:</p>
             <div class="prop-grid">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> التخزين السحابي المشترك (<span class="en">Cloud-Based Shared Storage</span>)</div><div class="prop-card-body">تخزين الملفات والوصول إليها والتعاون عليها عبر الإنترنت (مثل <span class="en">Google Drive</span> و <span class="en">Microsoft OneDrive</span>).</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> البث بمساعدة <span class="en">P2P</span> (<span class="en">P2P Assisted Multimedia Streaming</span>)</div><div class="prop-card-body">المستخدمون يساعدون في تمرير الفيديو والصوت لبعضهم مباشرةً لتقليل الضغط على الخوادم المركزية.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> خدمات البريد المشتركة (<span class="en">Shared Mail Services</span>)</div><div class="prop-card-body">استضافة ملايين صناديق البريد على نفس البنية التحتية المشتركة (مثل <span class="en">Gmail</span> و <span class="en">Yahoo Mail</span>).</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">4</span> الاستضافة المشتركة للويب (<span class="en">Shared Web Hosting</span>)</div><div class="prop-card-body">استضافة عدة مواقع على نفس السيرفر الفيزيائي فتتشارك المعالج والذاكرة وسعة الإنترنت.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Cloud-Based Shared Storage</span></div><div class="prop-card-body">تخزين الملفات والوصول إليها والتعاون عليها عبر الإنترنت (مثل <span class="en">Google Drive</span> و <span class="en">Microsoft OneDrive</span>).</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> <span class="en">P2P Assisted Multimedia Streaming</span></div><div class="prop-card-body">المستخدمون يساعدون في تمرير الفيديو والصوت لبعضهم مباشرةً لتقليل الضغط على الخوادم المركزية.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> <span class="en">Shared Mail Services</span></div><div class="prop-card-body">استضافة ملايين صناديق البريد على نفس البنية التحتية المشتركة (مثل <span class="en">Gmail</span> و <span class="en">Yahoo Mail</span>).</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">4</span> <span class="en">Shared Web Hosting</span></div><div class="prop-card-body">استضافة عدة مواقع على نفس السيرفر الفيزيائي فتتشارك المعالج والذاكرة وسعة الإنترنت.</div></div>
             </div>
 
             <p style="margin-top:0.85rem;"><strong>الهدف الثاني: الشفافية الموزعة (<span class="en">Distributed Transparency</span>)</strong> — «الشفافية تعني أن المستخدم لا يرى تعقيد التوزيع الداخلي» (سلايد 15 يذكر 6 أنواع، وسلايد 29 من المحاضرة 3 يضيف نوعين آخرين ليصبح المجموع 8):</p>
@@ -255,17 +255,17 @@ export const CH1 = {
 
             <p style="margin-top:0.85rem;"><strong>الهدف الثالث: الانفتاح (<span class="en">Openness</span> — سلايد 16):</strong> قدرة النظام على التوسع والتعديل والتكامل بسهولة باستخدام واجهات وبروتوكولات وصيغ قياسية. له <strong>4 خصائص أساسية</strong>:</p>
             <div class="prop-grid">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> واجهات قياسية (<span class="en">Standard Interfaces</span>)</div><div class="prop-card-body">توفير واجهات محددة ومنشورة بوضوح ليستطيع المطورون استخدامها.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> التوافقية (<span class="en">Interoperability</span>)</div><div class="prop-card-body">قدرة الأنظمة والمكونات المختلفة على التواصل وتبادل البيانات بلا مشاكل.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> قابلية النقل (<span class="en">Portability</span>)</div><div class="prop-card-body">تشغيل التطبيقات على منصات مختلفة بأقل تعديل ممكن.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">4</span> قابلية التوسع البرمجي (<span class="en">Extensibility</span>)</div><div class="prop-card-body">إضافة مكونات أو خدمات جديدة دون تعطيل الخدمات القائمة.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Standard Interfaces</span></div><div class="prop-card-body">توفير واجهات محددة ومنشورة بوضوح ليستطيع المطورون استخدامها.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Interoperability</span></div><div class="prop-card-body">قدرة الأنظمة والمكونات المختلفة على التواصل وتبادل البيانات بلا مشاكل.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> <span class="en">Portability</span></div><div class="prop-card-body">تشغيل التطبيقات على منصات مختلفة بأقل تعديل ممكن.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">4</span> <span class="en">Extensibility</span></div><div class="prop-card-body">إضافة مكونات أو خدمات جديدة دون تعطيل الخدمات القائمة.</div></div>
             </div>
 
             <p style="margin-top:0.85rem;"><strong>الهدف الرابع: قابلية التوسع (<span class="en">Scalability</span> — سلايد 17):</strong> قدرة النظام على التعامل مع نمو الحمل والمستخدمين والبيانات دون هبوط كبير في الأداء. ولها <strong>3 أنواع</strong>:</p>
             <div class="prop-grid-3">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> التوسع الرأسي (<span class="en">Vertical / Scaling Up</span>)</div><div class="prop-card-body">زيادة قوة الأجهزة الحالية (إضافة معالج، ذاكرة RAM، أو مساحة تخزين أكبر).</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> التوسع الأفقي (<span class="en">Horizontal / Scaling Out</span>)</div><div class="prop-card-body">إضافة أجهزة أو عقد (<span class="en">Nodes</span>) جديدة للنظام.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> التوسع الجغرافي (<span class="en">Geographical Scalability</span>)</div><div class="prop-card-body">توسيع النظام عبر مواقع جغرافية مختلفة مع الحفاظ على أداء جيد.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Vertical / Scaling Up</span></div><div class="prop-card-body">زيادة قوة الأجهزة الحالية (إضافة معالج، ذاكرة RAM، أو مساحة تخزين أكبر).</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Horizontal / Scaling Out</span></div><div class="prop-card-body">إضافة أجهزة أو عقد (<span class="en">Nodes</span>) جديدة للنظام.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> <span class="en">Geographical Scalability</span></div><div class="prop-card-body">توسيع النظام عبر مواقع جغرافية مختلفة مع الحفاظ على أداء جيد.</div></div>
             </div>
           `
         },
@@ -276,13 +276,13 @@ export const CH1 = {
           html: `
             <p>للـوصول لـ <strong>النظام الموزع المثالي (<span class="en">Ideal Distributed System</span>)</strong> (رسمة سلايد 18: <code>Heterogeneity, Transparency, Openness, Concurrency, Security, Scalability, Resilience to Failure</code>)، لا بد من التغلب على <strong>7 تحديات رئيسية</strong> (سلايد 19):</p>
             <div class="prop-grid">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">01</span> عدم التجانس (<span class="en">Heterogeneity</span>)</div><div class="prop-card-body">وجوب عمل عتاد وأنظمة تشغيل ولغات برمجة وشبكات مختلفة معاً بسلاسة.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">02</span> التأخير ومشاكل الشبكة (<span class="en">Latency &amp; Network Issues</span>)</div><div class="prop-card-body">تأخير الاتصالات والشبكات غير الموثوقة تؤثر مباشرة على الأداء.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">03</span> الاتساق (<span class="en">Consistency</span>)</div><div class="prop-card-body">ضمان أن يرى جميع المستخدمين نفس البيانات في الوقت الصحيح حتى مع وجود نسخ مكررة (<span class="en">Replication</span>).</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">04</span> التزامن (<span class="en">Concurrency</span>)</div><div class="prop-card-body">وصول عدة مستخدمين لنفس الموارد في وقت واحد دون حدوث تعارضات.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">05</span> الأمان (<span class="en">Security</span>)</div><div class="prop-card-body">حماية البيانات والخدمات من الوصول غير المصرح به والهجمات واختراقات البيانات (<span class="en">Data Breaches</span>).</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">06</span> قابلية التوسع (<span class="en">Scalability</span>)</div><div class="prop-card-body">استيعاب النمو في المستخدمين والبيانات والحمل بدون تدهور الأداء.</div></div>
-              <div class="prop-card" style="grid-column:1 / -1;"><div class="prop-card-head"><span class="prop-num">07</span> تحمل الأعطال (<span class="en">Fault Tolerance / Resilience to Failure</span>)</div><div class="prop-card-body">الأعطال قد تحدث في أي لحظة، ويجب أن يواصل النظام عمله حتى لو سقطت بعض مكوناته.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">01</span> <span class="en">Heterogeneity</span></div><div class="prop-card-body">وجوب عمل عتاد وأنظمة تشغيل ولغات برمجة وشبكات مختلفة معاً بسلاسة.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">02</span> <span class="en">Latency &amp; Network Issues</span></div><div class="prop-card-body">تأخير الاتصالات والشبكات غير الموثوقة تؤثر مباشرة على الأداء.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">03</span> <span class="en">Consistency</span></div><div class="prop-card-body">ضمان أن يرى جميع المستخدمين نفس البيانات في الوقت الصحيح حتى مع وجود نسخ مكررة (<span class="en">Replication</span>).</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">04</span> <span class="en">Concurrency</span></div><div class="prop-card-body">وصول عدة مستخدمين لنفس الموارد في وقت واحد دون حدوث تعارضات.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">05</span> <span class="en">Security</span></div><div class="prop-card-body">حماية البيانات والخدمات من الوصول غير المصرح به والهجمات واختراقات البيانات (<span class="en">Data Breaches</span>).</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">06</span> <span class="en">Scalability</span></div><div class="prop-card-body">استيعاب النمو في المستخدمين والبيانات والحمل بدون تدهور الأداء.</div></div>
+              <div class="prop-card" style="grid-column:1 / -1;"><div class="prop-card-head"><span class="prop-num">07</span> <span class="en">Fault Tolerance / Resilience to Failure</span></div><div class="prop-card-body">الأعطال قد تحدث في أي لحظة، ويجب أن يواصل النظام عمله حتى لو سقطت بعض مكوناته.</div></div>
             </div>
           `
         }
@@ -327,10 +327,10 @@ export const CH1 = {
             <div class="example-box"><strong>مثال جمع $N$ أرقام ($a_1, a_2, \dots, a_N$):</strong> يحتاج المعالج للوصول للذاكرة $N$ مرات متتالية، وتُنَفَّذ $N - 1$ عملية جمع بالتتابع ← إذن التعقيد الزمني هو <strong>$O(N)$</strong> عملية!</div>
             <p><strong>كيف نُسرّع معمارية SISD بإضافة التزامن (<span class="en">Concurrency</span>)؟ (4 طرق — سلايد 7):</strong></p>
             <div class="prop-grid">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> تعدد البرامج (<span class="en">Multiprogramming</span>)</div><div class="prop-card-body">أكثر من برنامج يتشارك الـ CPU بالتناوب؛ يأخذ كل برنامج شريحة زمنية ثم يتركه لغيره (مثل جدولة <span class="en">Round Robin</span>).</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> تداخل الإدخال والإخراج (<span class="en">Simultaneous I/O</span>)</div><div class="prop-card-body">تنفيذ عمليات الإدخال والإخراج (<span class="en">I/O</span>) بالتوازي مع تنفيذ برنامج المستخدم.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> وحدة معالجة متعددة الوظائف (<span class="en">Multifunction PU</span>)</div><div class="prop-card-body">وضع وحدات وظيفية متوازية داخل المعالج؛ لكل وحدة وظيفتها وتيار بياناتها فتعمل أكثر من وحدة معاً.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">4</span> التمرير الأنبوبي (<span class="en">Pipelining</span>)</div><div class="prop-card-body">تقسيم التعليمة لـ <strong>5 مراحل</strong> تعمل كخط تجميع:<ol class="v-list"><li><span class="v-num">1</span><div><code>Fetch</code> (جلب التعليمة)</div></li><li><span class="v-num">2</span><div><code>Decode</code> (فك التشفير)</div></li><li><span class="v-num">3</span><div><code>Operand Fetch</code> (جلب المعطيات)</div></li><li><span class="v-num">4</span><div><code>ALU Execute</code> (التنفيذ)</div></li><li><span class="v-num">5</span><div><code>Write Back</code> (كتابة النتيجة)</div></li></ol></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Multiprogramming</span></div><div class="prop-card-body">أكثر من برنامج يتشارك الـ CPU بالتناوب؛ يأخذ كل برنامج شريحة زمنية ثم يتركه لغيره (مثل جدولة <span class="en">Round Robin</span>).</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Simultaneous I/O</span></div><div class="prop-card-body">تنفيذ عمليات الإدخال والإخراج (<span class="en">I/O</span>) بالتوازي مع تنفيذ برنامج المستخدم.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> <span class="en">Multifunction PU</span></div><div class="prop-card-body">وضع وحدات وظيفية متوازية داخل المعالج؛ لكل وحدة وظيفتها وتيار بياناتها فتعمل أكثر من وحدة معاً.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">4</span> <span class="en">Pipelining</span></div><div class="prop-card-body">تقسيم التعليمة لـ <strong>5 مراحل</strong> تعمل كخط تجميع:<ol class="v-list"><li><span class="v-num">1</span><div><code>Fetch</code> (جلب التعليمة)</div></li><li><span class="v-num">2</span><div><code>Decode</code> (فك التشفير)</div></li><li><span class="v-num">3</span><div><code>Operand Fetch</code> (جلب المعطيات)</div></li><li><span class="v-num">4</span><div><code>ALU Execute</code> (التنفيذ)</div></li><li><span class="v-num">5</span><div><code>Write Back</code> (كتابة النتيجة)</div></li></ol></div></div>
             </div>
             <div class="note-box"><strong>مثال الـ <span class="en">Pipeline</span> من ملاحظات الدكتورة (سلايد 11):</strong> بدون Pipeline، التعليمة 1 تنهي الـ 4 مراحل ثم تبدأ التعليمة 2. أما مع الـ Pipeline: في الدورة 1 (تعليمة 1: Fetch)، الدورة 2 (تعليمة 1: Decode + تعليمة 2: Fetch)، الدورة 3 (1: Execute + 2: Decode + 3: Fetch)، الدورة 4 (1: Write Back + 2: Execute + 3: Decode + 4: Fetch) — تماماً كخط التجميع!</div>
           `
@@ -490,7 +490,7 @@ export const CH1 = {
             <p>أربعة مصطلحات قريبة من الأنظمة الموزعة: <code>Parallel Systems</code>، <code>Concurrent Systems</code>، <code>Networked Systems</code>، و <code>Decentralized Systems</code>.</p>
             <div class="prop-grid">
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">1</span> الحوسبة المتوازية (<span class="en">Parallel Computing</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Parallel Computing</span></div>
                 <div class="prop-card-body">
                   تنفيذ عدة عمليات <strong>في نفس اللحظة فعلياً (<span class="en">Simultaneously</span>)</strong> عبر تقسيم المشكلة الكبيرة لمهام فرعية متشابهة تُحل بالتوازي ثم تُدمج نتائجها.
                   <ul>
@@ -500,7 +500,7 @@ export const CH1 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">2</span> الحوسبة المتزامنة (<span class="en">Concurrent Systems</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Concurrent Systems</span></div>
                 <div class="prop-card-body">
                   إدارة وتشغيل مهمتين أو أكثر في <strong>فترات زمنية متداخلة (<span class="en">Overlapping Time Periods</span>)</strong> منطقياً (قد تتناوب على معالج واحد).
                   <ul>
@@ -520,11 +520,11 @@ export const CH1 = {
           html: `
             <div class="tbl-wrap">
               <table class="doc-tbl">
-                <thead><tr><th>المعيار</th><th>النظام المركزي (<span class="en">Centralized System</span>)</th><th>النظام اللامركزي (<span class="en">Decentralized System</span>)</th></tr></thead>
+                <thead><tr><th>المعيار</th><th><span class="en">Centralized System</span></th><th><span class="en">Decentralized System</span></th></tr></thead>
                 <tbody>
                   <tr><td><strong>الهيكل واتخاذ القرار</strong></td><td>معمارية <span class="en">Client/Server</span>: العملاء يتصلون مباشرة بسيرفر مركزي واحد. مكوناته: <code>Node</code> + <code>Server</code> + <code>Communication Link</code>.</td><td>كل عقدة (<span class="en">Node</span>) تتخذ قرارها بنفسها؛ السلوك النهائي هو محصلة قرارات العقد دون كيان واحد مركزي.</td></tr>
-                  <tr><td><strong>قابلية التوسع (<span class="en">Scaling</span>)</strong></td><td><strong>توسع رأسي فقط (<span class="en">Vertical Scaling Only</span>)</strong>؛ التوسع الأفقي يناقض فكرة الكيان المركزي الواحد!</td><td><strong>وحدات مركزية متعددة (<span class="en">Multiple Central Units</span>)</strong> تستقبل الاتصالات وتدعم التوسع بمرونة.</td></tr>
-                  <tr><td><strong>القيود / الخصائص</strong></td><td><ol class="v-list"><li><span class="v-num">1</span><div>لا يمكن التوسع الرأسي بعد حد معين</div></li><li><span class="v-num">2</span><div><strong>اختناقات (<span class="en">Bottlenecks</span>)</strong> عند ذروة الزوار (كالتخفيضات Sale) لأن للسيرفر عدداً محدوداً من الـ <span class="en">Ports</span>، مما يعرضه لهجمات <strong><span class="en">DoS</span></strong> (من جهاز واحد) و <strong><span class="en">DDoS</span></strong> (من أجهزة موزعة حول العالم).</div></li></ol></td><td><ol class="v-list"><li><span class="v-num">1</span><div><strong><span class="en">Lack of Global Clock</span></strong> (كل عقدة بساعتها الخاصة)</div></li><li><span class="v-num">2</span><div><strong><span class="en">Multiple Central Units</span></strong></div></li><li><span class="v-num">3</span><div><strong><span class="en">Dependent Failure of Components</span></strong>: سقوط عقدة مركزية يعطل <em>جزءاً</em> من النظام وليس النظام كله.</div></li></ol></td></tr>
+                  <tr><td><strong><span class="en">Scaling</span></strong></td><td><strong>توسع رأسي فقط (<span class="en">Vertical Scaling Only</span>)</strong>؛ التوسع الأفقي يناقض فكرة الكيان المركزي الواحد!</td><td><strong>وحدات مركزية متعددة (<span class="en">Multiple Central Units</span>)</strong> تستقبل الاتصالات وتدعم التوسع بمرونة.</td></tr>
+                  <tr><td><strong>القيود / الخصائص</strong></td><td><ol class="v-list"><li><span class="v-num">1</span><div>لا يمكن التوسع الرأسي بعد حد معين</div></li><li><span class="v-num">2</span><div><strong><span class="en">Bottlenecks</span></strong> عند ذروة الزوار (كالتخفيضات Sale) لأن للسيرفر عدداً محدوداً من الـ <span class="en">Ports</span>، مما يعرضه لهجمات <strong><span class="en">DoS</span></strong> (من جهاز واحد) و <strong><span class="en">DDoS</span></strong> (من أجهزة موزعة حول العالم).</div></li></ol></td><td><ol class="v-list"><li><span class="v-num">1</span><div><strong><span class="en">Lack of Global Clock</span></strong> (كل عقدة بساعتها الخاصة)</div></li><li><span class="v-num">2</span><div><strong><span class="en">Multiple Central Units</span></strong></div></li><li><span class="v-num">3</span><div><strong><span class="en">Dependent Failure of Components</span></strong>: سقوط عقدة مركزية يعطل <em>جزءاً</em> من النظام وليس النظام كله.</div></li></ol></td></tr>
                 </tbody>
               </table>
             </div>
@@ -539,20 +539,20 @@ export const CH1 = {
               <div class="pros-box">
                 <div class="box-title">✓ المميزات الست (<span class="en">6 Advantages</span> — سلايد 18)</div>
                 <ul>
-                  <li><strong>1. الأداء (<span class="en">Performance</span>):</strong> مجموعة معالجات تعطي أداءً أعلى ونسبة سعر/أداء أفضل وقد تفوق الـ Mainframe والسوبركمبيوتر.</li>
-                  <li><strong>2. التوزيع المكاني (<span class="en">Distribution</span>):</strong> تطبيقات موزعة بطبيعتها مكانياً (البنوك، التجارة، أنظمة السيارات).</li>
-                  <li><strong>3. الاعتمادية وتحمل الأعطال (<span class="en">Reliability / Fault Tolerance</span>):</strong> ينجو النظام عند تعطل بعض الأجهزة.</li>
-                  <li><strong>4. النمو التدريجي (<span class="en">Incremental Growth</span>):</strong> إضافة أجهزة جديدة تدريجياً مع زيادة المتطلبات.</li>
-                  <li><strong>5. مشاركة البيانات والموارد (<span class="en">Sharing</span>):</strong> جوهرية للبنوك والعمل التعاوني وأنظمة الحجز والطابعات الغالية.</li>
-                  <li><strong>6. التواصل (<span class="en">Communication</span>):</strong> يسهّل التواصل المباشر بين البشر.</li>
+                  <li><strong>1. <span class="en">Performance</span>:</strong> مجموعة معالجات تعطي أداءً أعلى ونسبة سعر/أداء أفضل وقد تفوق الـ Mainframe والسوبركمبيوتر.</li>
+                  <li><strong>2. <span class="en">Distribution</span>:</strong> تطبيقات موزعة بطبيعتها مكانياً (البنوك، التجارة، أنظمة السيارات).</li>
+                  <li><strong>3. <span class="en">Reliability / Fault Tolerance</span>:</strong> ينجو النظام عند تعطل بعض الأجهزة.</li>
+                  <li><strong>4. <span class="en">Incremental Growth</span>:</strong> إضافة أجهزة جديدة تدريجياً مع زيادة المتطلبات.</li>
+                  <li><strong>5. <span class="en">Sharing</span>:</strong> جوهرية للبنوك والعمل التعاوني وأنظمة الحجز والطابعات الغالية.</li>
+                  <li><strong>6. <span class="en">Communication</span>:</strong> يسهّل التواصل المباشر بين البشر.</li>
                 </ul>
               </div>
               <div class="cons-box">
                 <div class="box-title">✕ العيوب الثلاثة (<span class="en">3 Disadvantages</span> — سلايد 19)</div>
                 <ul>
                   <li><strong>1. صعوبة تطوير البرمجيات الموزعة:</strong> تعقيد تصميم أنظمة التشغيل ولغات البرمجة والتطبيقات الموزعة.</li>
-                  <li><strong>2. مشاكل الشبكة (<span class="en">Networking Problems</span>):</strong> ضياع الرسائل (<span class="en">Loss of messages</span>) وزيادة الحمل (<span class="en">Overloading</span>).</li>
-                  <li><strong>3. مشاكل الأمان (<span class="en">Security Problems</span>):</strong> المشاركة الواسعة تخلق تحديات كبيرة لحماية سرية البيانات.</li>
+                  <li><strong>2. <span class="en">Networking Problems</span>:</strong> ضياع الرسائل (<span class="en">Loss of messages</span>) وزيادة الحمل (<span class="en">Overloading</span>).</li>
+                  <li><strong>3. <span class="en">Security Problems</span>:</strong> المشاركة الواسعة تخلق تحديات كبيرة لحماية سرية البيانات.</li>
                 </ul>
               </div>
             </div>
@@ -564,18 +564,18 @@ export const CH1 = {
           slides: 'Lec 3 · Slides 20–26 (+ Notes)',
           html: `
             <div class="prop-grid">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">01</span> مشاركة الموارد (<span class="en">Resource Sharing</span>)</div><div class="prop-card-body"><ul class="b-list"><li>استخدام أي عتاد أو برمجيات أو بيانات عبر <strong>مدير الموارد (<span class="en">Resource Manager</span>)</strong>.</li><li><strong>مدير الموارد:</strong> وحدة برمجية بسياسات إدارة توفر واجهات تفاعل بين المزود والمستخدم (<span class="en">Client/Server Model</span>).</li></ul></div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">02</span> الانفتاح (<span class="en">Openness</span>)</div><div class="prop-card-body"><ul class="b-list"><li>نشر واجهات مفصلة ودمج مكونات جديدة بسهولة.</li><li>حل اختلاف تمثيل البيانات بين الشركات المختلفة.</li><li>إضافة خدمات جديدة بلا تعطيل أو تكرار.</li></ul></div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">03</span> الشفافية (<span class="en">Transparency</span>)</div><div class="prop-card-body">إخفاء (<span class="en">Concealment</span>) جميع التفاصيل غير الضرورية عن المستخدم ليبدو كحاسوب واحد.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">04</span> القابلية للمشاركة (<span class="en">Shareability</span>)</div><div class="prop-card-body">تمكين الأنظمة المكونة للنظام الموزع من استخدام موارد بعضها البعض.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">05</span> الاستقلالية المحلية (<span class="en">Local Autonomy</span>)</div><div class="prop-card-body">قدرة كل معالج على إدارة موارده المحلية بنفسه.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">06</span> الاعتمادية والإتاحة (<span class="en">Reliability &amp; Availability</span>)</div><div class="prop-card-body">حدوث خلل (<span class="en">Disruption</span>) لا يوقف النظام كله لأن الموارد موزعة على عدة حواسيب.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">01</span> <span class="en">Resource Sharing</span></div><div class="prop-card-body"><ul class="b-list"><li>استخدام أي عتاد أو برمجيات أو بيانات عبر <strong>مدير الموارد (<span class="en">Resource Manager</span>)</strong>.</li><li><strong>مدير الموارد:</strong> وحدة برمجية بسياسات إدارة توفر واجهات تفاعل بين المزود والمستخدم (<span class="en">Client/Server Model</span>).</li></ul></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">02</span> <span class="en">Openness</span></div><div class="prop-card-body"><ul class="b-list"><li>نشر واجهات مفصلة ودمج مكونات جديدة بسهولة.</li><li>حل اختلاف تمثيل البيانات بين الشركات المختلفة.</li><li>إضافة خدمات جديدة بلا تعطيل أو تكرار.</li></ul></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">03</span> <span class="en">Transparency</span></div><div class="prop-card-body">إخفاء (<span class="en">Concealment</span>) جميع التفاصيل غير الضرورية عن المستخدم ليبدو كحاسوب واحد.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">04</span> <span class="en">Shareability</span></div><div class="prop-card-body">تمكين الأنظمة المكونة للنظام الموزع من استخدام موارد بعضها البعض.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">05</span> <span class="en">Local Autonomy</span></div><div class="prop-card-body">قدرة كل معالج على إدارة موارده المحلية بنفسه.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">06</span> <span class="en">Reliability &amp; Availability</span></div><div class="prop-card-body">حدوث خلل (<span class="en">Disruption</span>) لا يوقف النظام كله لأن الموارد موزعة على عدة حواسيب.</div></div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">07</span> تحسين الأداء (<span class="en">Improved Performance</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">07</span> <span class="en">Improved Performance</span></div>
 <div class="prop-card-body">عبر <span class="en">Load Balancing</span> و <span class="en">Resource Replication</span>. يتأثر بـ <strong>4 عوامل</strong> (سلايد 23):<ol class="v-list"><li><span class="v-num">1</span><div>أداء كل محطة عمل</div></li><li><span class="v-num">2</span><div>سرعة البنية التحتية للاتصالات</div></li><li><span class="v-num">3</span><div>مدى الاعتمادية (التكرار والاتساق لهما Overhead كبير)</div></li><li><span class="v-num">4</span><div>مرونة توزيع الحمل (تخصيص المعالجات الخاملة تلقائياً).</div></li></ol></div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">08</span> قابلية التوسع (<span class="en">Scalability</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">08</span> <span class="en">Scalability</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>استغلال العتاد والبرمجيات المضافة بكفاءة.</li>
@@ -585,7 +585,7 @@ export const CH1 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">09</span> عدم التجانس (<span class="en">Heterogeneity</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">09</span> <span class="en">Heterogeneity</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li><strong>العتاد:</strong> <code>Mainframes, PCs</code>.</li>
@@ -597,12 +597,12 @@ export const CH1 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">10</span> تحمل الأعطال (<span class="en">Fault Tolerance</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">10</span> <span class="en">Fault Tolerance</span></div>
                 <div class="prop-card-body">
                   عبر <code>HW Redundancy</code> و <code>SW Recovery</code> بأسلوبين:
                   <ul class="b-list">
-                    <li><strong>إخفاء العطل (<span class="en">Mask the fault</span>):</strong> استمرار العمل بأداء أقل دون فقد بيانات.</li>
-                    <li><strong>الفشل اللطيف (<span class="en">Fail gracefully</span>):</strong> توقف متوقع مؤقت بلا فقد بيانات.</li>
+                    <li><strong><span class="en">Mask the fault</span>:</strong> استمرار العمل بأداء أقل دون فقد بيانات.</li>
+                    <li><strong><span class="en">Fail gracefully</span>:</strong> توقف متوقع مؤقت بلا فقد بيانات.</li>
                     <li><em>ملاحظة:</em> كلما زادت النسخ زادت الإتاحة وصعُب الاتساق!</li>
                   </ul>
                 </div>
@@ -611,10 +611,10 @@ export const CH1 = {
             <div class="warn-box">
               <strong>مشاكل التزامن الأربع (<span class="en">Concurrency Problems</span> — سلايد 24 + ملاحظات الدكتورة الكاملة):</strong>
               <ul>
-                <li><strong>1. <span class="en">Lost Update</span> (التحديث المفقود):</strong> تعديل أجرته معاملة يضيع لأن معاملة أخرى تكتب فوقه وتلغيه.</li>
-                <li><strong>2. <span class="en">Dirty Read / Temporary Update</span> (القراءة المتسخة):</strong> معاملة تعدّل قيمة ثم تفشل، لكن معاملة أخرى قرأت القيمة المعدّلة قبل التراجع عنها!</li>
-                <li><strong>3. <span class="en">Incorrect Summary</span> (الملخص الخاطئ):</strong> معاملة تحسب دالة تجميعية (كالمجموع) بينما معاملة أخرى تعدّل السجلات، فتجمع قيماً قبل التحديث وأخرى بعده.</li>
-                <li><strong>4. <span class="en">Unrepeatable Read</span> (القراءة غير القابلة للتكرار):</strong> نفس المعاملة تقرأ نفس المتغير مرتين فتحصل على قيمتين مختلفتين!</li>
+                <li><strong>1. <span class="en">Lost Update</span>:</strong> تعديل أجرته معاملة يضيع لأن معاملة أخرى تكتب فوقه وتلغيه.</li>
+                <li><strong>2. <span class="en">Dirty Read / Temporary Update</span>:</strong> معاملة تعدّل قيمة ثم تفشل، لكن معاملة أخرى قرأت القيمة المعدّلة قبل التراجع عنها!</li>
+                <li><strong>3. <span class="en">Incorrect Summary</span>:</strong> معاملة تحسب دالة تجميعية (كالمجموع) بينما معاملة أخرى تعدّل السجلات، فتجمع قيماً قبل التحديث وأخرى بعده.</li>
+                <li><strong>4. <span class="en">Unrepeatable Read</span>:</strong> نفس المعاملة تقرأ نفس المتغير مرتين فتحصل على قيمتين مختلفتين!</li>
               </ul>
             </div>
           `
@@ -716,9 +716,9 @@ export const CH1 = {
 
             <p><strong>العوامل الثلاثة التي تُقيّد التسريع (<span class="en">Factors that Limit Speedup</span> — سلايد 37 + ملاحظات):</strong></p>
             <div class="prop-grid-3">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> عبء البرمجيات (<span class="en">Software Overhead</span>)</div><div class="prop-card-body">يحتوي البرنامج المتوازي على سطور إضافية لـ:<ul class="b-list"><li>تقسيم البيانات.</li><li>حساب المؤشرات (<span class="en">Index calculations</span>).</li><li>إدارة الخيوط (<span class="en">Threads</span>) والمزامنة.</li></ul></div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> موازنة الحمل (<span class="en">Load Balancing</span>)</div><div class="prop-card-body">التسريع محدود دائماً بسرعة <strong>أبطأ عقدة (<span class="en">Slowest Node</span>)</strong>؛ لذا يجب توزيع العمل بالتساوي.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> عبء الاتصالات (<span class="en">Communication Overhead</span>)</div><div class="prop-card-body">أي وقت يُستهلك في تبادل البيانات بين المعالجات (دون تداخل مع الحساب) يقلل الـ Speedup مباشرة لأن المعالجات لا تحسب أثناءه.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Software Overhead</span></div><div class="prop-card-body">يحتوي البرنامج المتوازي على سطور إضافية لـ:<ul class="b-list"><li>تقسيم البيانات.</li><li>حساب المؤشرات (<span class="en">Index calculations</span>).</li><li>إدارة الخيوط (<span class="en">Threads</span>) والمزامنة.</li></ul></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Load Balancing</span></div><div class="prop-card-body">التسريع محدود دائماً بسرعة <strong>أبطأ عقدة (<span class="en">Slowest Node</span>)</strong>؛ لذا يجب توزيع العمل بالتساوي.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> <span class="en">Communication Overhead</span></div><div class="prop-card-body">أي وقت يُستهلك في تبادل البيانات بين المعالجات (دون تداخل مع الحساب) يقلل الـ Speedup مباشرة لأن المعالجات لا تحسب أثناءه.</div></div>
             </div>
           `
         }

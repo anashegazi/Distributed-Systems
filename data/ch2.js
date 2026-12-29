@@ -46,10 +46,10 @@ export const CH2 = {
           html: `
             <p>عندما يصل معالجان لنفس الموقع في الذاكرة في نفس اللحظة، تنقسم حواسيب الذاكرة المشتركة إلى <strong>4 فئات فرعية</strong>:</p>
             <div class="prop-grid">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> <span class="en">EREW</span> (قراءة حصرية، كتابة حصرية)</div><div class="prop-card-body"><span class="en">Exclusive Read, Exclusive Write</span>: لا يُسمح لمعالجين بالقراءة أو الكتابة في نفس الموقع معاً.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> <span class="en">CREW</span> (قراءة متزامنة، كتابة حصرية)</div><div class="prop-card-body"><span class="en">Concurrent Read, Exclusive Write</span>: عدة معالجات تقرأ معاً، لكن الكتابة حصرية لواحد فقط.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> <span class="en">ERCW</span> (قراءة حصرية، كتابة متزامنة)</div><div class="prop-card-body"><span class="en">Exclusive Read, Concurrent Write</span>: عدة معالجات تكتب معاً، لكن القراءة حصرية.</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">4</span> <span class="en">CRCW</span> (قراءة متزامنة، كتابة متزامنة)</div><div class="prop-card-body"><span class="en">Concurrent Read, Concurrent Write</span>: يُسمح بتعدد القراءة وتعدد الكتابة معاً في نفس الموقع.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> <span class="en">EREW</span></div><div class="prop-card-body"><span class="en">Exclusive Read, Exclusive Write</span>: لا يُسمح لمعالجين بالقراءة أو الكتابة في نفس الموقع معاً.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> <span class="en">CREW</span></div><div class="prop-card-body"><span class="en">Concurrent Read, Exclusive Write</span>: عدة معالجات تقرأ معاً، لكن الكتابة حصرية لواحد فقط.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> <span class="en">ERCW</span></div><div class="prop-card-body"><span class="en">Exclusive Read, Concurrent Write</span>: عدة معالجات تكتب معاً، لكن القراءة حصرية.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">4</span> <span class="en">CRCW</span></div><div class="prop-card-body"><span class="en">Concurrent Read, Concurrent Write</span>: يُسمح بتعدد القراءة وتعدد الكتابة معاً في نفس الموقع.</div></div>
             </div>
             <div class="note-box">
               <strong>طرق حل تعارض الكتابة المتزامنة الـ 3 (<span class="en">Resolving Write Conflicts</span> — سلايد 9):</strong>
@@ -96,14 +96,14 @@ export const CH2 = {
             <p>الجمع التسلسلي لـ $m$ أرقام يستغرق $O(m)$. باستخدام $N$ معالجاً يحسب كل معالج مجموع $m/N$ أرقام ثم نجمع المجاميع الجزئية:</p>
             <div class="prop-grid">
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">A</span> بالذاكرة المشتركة (<span class="en">Shared Memory</span> — سلايد 15)</div>
+                <div class="prop-card-head"><span class="prop-num">A</span> <span class="en">Shared Memory</span> <span style="opacity:0.7;font-size:0.78rem;">(سلايد 15)</span></div>
                 <div class="prop-card-body">
                   كل معالج يحسب <code>Local_sum</code>، ثم يدخل منطقة محمية بـ <strong><code>LOCK</code> / <code>UNLOCK</code></strong> ليضيفه لـ <code>Global_sum</code> (حماية Mutual Exclusion).
                   <div class="formula-box" style="margin:0.5rem 0 0;">$$T = O\\left(\\frac{m}{N} + N\\right) + S$$ حيث $S$ زمن المزامنة (<span class="en">Synchronization</span>).</div>
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">B</span> بالذاكرة الموزعة (<span class="en">Square Mesh</span> — سلايد 16–17)</div>
+                <div class="prop-card-head"><span class="prop-num">B</span> <span class="en">Square Mesh</span> <span style="opacity:0.7;font-size:0.78rem;">(سلايد 16–17)</span></div>
                 <div class="prop-card-body">
 شبكة مربعة $\\sqrt{N} \\times \\sqrt{N}$:<ol class="v-list"><li><span class="v-num">1</span><div>كل معالج $P_{ij}$ يحسب <code>local_sum</code></div></li><li><span class="v-num">2</span><div>نجمع الأعمدة نحو العمود 1 ($j = \\sqrt{N} \\to 2$): $(\\sqrt{N}-1)$ خطوة</div></li><li><span class="v-num">3</span><div>نجمع الصفوف نحو $P_{11}$ ($i = \\sqrt{N} \\to 2$): $(\\sqrt{N}-1)$ خطوة.</div></li></ol>
                   <div class="formula-box" style="margin:0.5rem 0 0;">$$T = O\\left(\\frac{m}{N} + 2\\sqrt{N} - 2 + C\\right)$$ حيث $C$ زمن الاتصالات (<span class="en">Communication</span>).</div>
@@ -151,9 +151,9 @@ export const CH2 = {
               <div class="cons-box">
                 <div class="box-title">✕ العيوب الثلاثة لـ Client/Server (سلايد 24)</div>
                 <ul>
-                  <li><strong>1. الاعتماد على السيرفر المركزي (<span class="en">Dependency</span>):</strong> سقوطه أو زيادة الحمل عليه يعطل الشبكة (مشكلة الـ <span class="en">Scale-up</span>).</li>
-                  <li><strong>2. تكلفة تأسيس أعلى (<span class="en">Higher Installation Cost</span>):</strong> يتطلب شراء سيرفر مخصص غالي الثمن.</li>
-                  <li><strong>3. تكلفة صيانة أعلى (<span class="en">Higher Maintenance Cost</span>):</strong> يحتاج صيانة مستمرة وإدارة متخصصة للسيرفر.</li>
+                  <li><strong>1. <span class="en">Dependency</span>:</strong> سقوطه أو زيادة الحمل عليه يعطل الشبكة (مشكلة الـ <span class="en">Scale-up</span>).</li>
+                  <li><strong>2. <span class="en">Higher Installation Cost</span>:</strong> يتطلب شراء سيرفر مخصص غالي الثمن.</li>
+                  <li><strong>3. <span class="en">Higher Maintenance Cost</span>:</strong> يحتاج صيانة مستمرة وإدارة متخصصة للسيرفر.</li>
                 </ul>
               </div>
             </div>
@@ -180,9 +180,9 @@ export const CH2 = {
               <div class="cons-box">
                 <div class="box-title">✕ العيوب الثلاثة لـ P2P (سلايد 28)</div>
                 <ul>
-                  <li><strong>1. توزيع غير متساوٍ للموارد (<span class="en">Unequal Resource Distribution</span>):</strong> بعض الأنداد يملكون موارد أكثر من غيرهم.</li>
-                  <li><strong>2. مخاوف أمنية (<span class="en">Security Concerns</span>):</strong> أقل أماناً لأن الأمان يُدار فردياً على كل جهاز.</li>
-                  <li><strong>3. قيود الأداء (<span class="en">Performance Limitations</span>):</strong> توزيع حركة المرور عبر عدة أجهزة قد يضعف الأداء.</li>
+                  <li><strong>1. <span class="en">Unequal Resource Distribution</span>:</strong> بعض الأنداد يملكون موارد أكثر من غيرهم.</li>
+                  <li><strong>2. <span class="en">Security Concerns</span>:</strong> أقل أماناً لأن الأمان يُدار فردياً على كل جهاز.</li>
+                  <li><strong>3. <span class="en">Performance Limitations</span>:</strong> توزيع حركة المرور عبر عدة أجهزة قد يضعف الأداء.</li>
                 </ul>
               </div>
             </div>
@@ -196,7 +196,7 @@ export const CH2 = {
                   <tr><td><strong>تخزين البيانات</strong></td><td>سيرفر مركزي يخزن البيانات.</td><td>كل ندّ (<span class="en">Peer</span>) يملك بياناته الخاصة.</td></tr>
                   <tr><td><strong>الطلب والرد</strong></td><td>السيرفر يرد على الخدمات التي يطلبها العميل.</td><td>كل عقدة تستطيع <strong>الطلب والرد معاً</strong>.</td></tr>
                   <tr><td><strong>التكلفة</strong></td><td>أغلى (<span class="en">Costlier</span>).</td><td>أرخص (<span class="en">Less costlier</span>).</td></tr>
-                  <tr><td><strong>الاستقرار (<span class="en">Stability</span>)</strong></td><td>أكثر استقراراً.</td><td>يقل استقرارها مع زيادة عدد الأنداد.</td></tr>
+                  <tr><td><strong><span class="en">Stability</span></strong></td><td>أكثر استقراراً.</td><td>يقل استقرارها مع زيادة عدد الأنداد.</td></tr>
                   <tr><td><strong>حجم الشبكة المناسب</strong></td><td>تناسب الشبكات الصغيرة والكبيرة معاً.</td><td>تناسب عموماً الشبكات الصغيرة (أقل من 10 أجهزة).</td></tr>
                 </tbody>
               </table>
@@ -210,7 +210,7 @@ export const CH2 = {
           html: `
             <div class="prop-grid-3">
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Napster</span> (دليل مركزي)</div>
+                <div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Napster</span></div>
                 <div class="prop-card-body">
                   تطبيق لمشاركة الموسيقى والفيديو:
                   <ol style="padding-right:1.1rem;margin:0.3rem 0;">
@@ -237,7 +237,7 @@ export const CH2 = {
                 <div class="prop-card-body">
                   أُنشئ في <strong>2001</strong> بواسطة فريق مبرمجين إستونيين (نفس الفريق الذي صنع <span class="en">Skype</span> لاحقاً! استُخدم بروتوكول <span class="en">FastTrack</span> الخاص أيضاً في <span class="en">Grokster, iMesh, Morpheus</span>).
                   <ul style="padding-right:1.1rem;margin:0.3rem 0;">
-                    <li><strong>الفكرة الكبرى (<span class="en">Selective Flooding</span>):</strong> بعض الأجهزة أسرع اتصالاً وتخزيناً ومعالجة ← تُستخدم كـ <strong><span class="en">Supernodes</span></strong> (شبيهة بـ <span class="en">Ultrapeers</span> في Gnutella) تعمل كسيرفرات فهرسة للأجهزة الأبطأ وتعرف الـ Supernodes الأخرى.</li>
+                    <li><strong><span class="en">Selective Flooding</span>:</strong> بعض الأجهزة أسرع اتصالاً وتخزيناً ومعالجة ← تُستخدم كـ <strong><span class="en">Supernodes</span></strong> (شبيهة بـ <span class="en">Ultrapeers</span> في Gnutella) تعمل كسيرفرات فهرسة للأجهزة الأبطأ وتعرف الـ Supernodes الأخرى.</li>
                     <li><strong>الخطوات:</strong> <span class="en">Join</span> (يتصل بـ Supernode) ← <span class="en">Publish</span> (يرسل قائمة ملفاته للـ Supernode) ← <span class="en">Search</span> (الـ Supernodes تغرق السؤال بينها فقط!).</li>
                   </ul>
                 </div>
@@ -306,7 +306,7 @@ export const CH2 = {
             <p>يمكن تنفيذ الخدمة عبر عدة سيرفرات منفصلة بإحدى طريقتين: <strong>التقسيم (<span class="en">Partitioning</span>)</strong> (مثل <strong>الويب</strong> حيث يدير كل سيرفر ملفاته)، أو <strong>النسخ/التكرار (<span class="en">Replication</span>)</strong> (مثل <strong><span class="en">NIS — Network Information Service</span></strong> في الشبكات المحلية حيث تُخزَّن نسخة من أسماء المستخدمين وكلمات المرور على كل سيرفر للتحقق من الدخول).</p>
             <div class="tbl-wrap">
               <table class="doc-tbl">
-                <thead><tr><th>المقارنة (سلايد 39)</th><th>التقسيم (<span class="en">PARTITION</span>)</th><th>التكرار (<span class="en">REPLICATE</span>)</th></tr></thead>
+                <thead><tr><th>المقارنة (سلايد 39)</th><th><span class="en">PARTITION</span></th><th><span class="en">REPLICATE</span></th></tr></thead>
                 <tbody>
                   <tr><td><strong>الفكرة</strong></td><td>تقسيم المهام/البيانات وتوزيعها على سيرفرات مختلفة.</td><td>نسخ نفس المهام/الخدمات وتوزيع النسخ على عدة سيرفرات.</td></tr>
                   <tr><td><strong>المميزات</strong></td><td>تسريع التنفيذ بالتوازي (<span class="en">Speed up</span>) + موازنة الحمل (<span class="en">Load Balance</span>) + تحمل أعطال جزئي (<span class="en">Partial Fault</span>).</td><td>إتاحة عالية وتحمل أعطال + تجنب الاختناق والتأخير (<span class="en">Avoids Contention</span>) ← زيادة الـ <span class="en">Throughput</span>.</td></tr>
@@ -325,7 +325,7 @@ export const CH2 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">Cluster</span> العنقود (<span class="en">Cluster</span>) و <span class="en">Round-Robin</span> (سلايد 42–45)</div>
+                <div class="prop-card-head"><span class="prop-num">Cluster</span> <span class="en">Cluster &amp; Round-Robin</span> <span style="opacity:0.7;font-size:0.78rem;">(سلايد 42–45)</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>مجموعة سيرفرات قياسية مستقلة مهيأة لتظهر على الشبكة كـ <strong>آلة واحدة (<span class="en">Single System Image</span>)</strong> لخدمات الويب عالية التوسع.</li>
@@ -394,7 +394,7 @@ export const CH2 = {
           html: `
             <div class="prop-grid">
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">D</span> الوكيل المتنقل (<span class="en">Mobile Agent</span> — سلايد 50–51)</div>
+                <div class="prop-card-head"><span class="prop-num">D</span> <span class="en">Mobile Agent</span> <span style="opacity:0.7;font-size:0.78rem;">(سلايد 50–51)</span></div>
                 <div class="prop-card-body">
                   <ul>
                     <li><strong>التعريف:</strong> يدمج بين <span class="en">DS</span> و <span class="en">AI</span> — هو برنامج قيد التشغيل يحمل <strong>الكود والبيانات معاً (<span class="en">Code + Data</span>)</strong> وينتقل من جهاز لآخر عبر الشبكة لإنجاز مهمة بالنيابة عن العميل ثم يعود بالنتيجة!</li>
@@ -405,7 +405,7 @@ export const CH2 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">E</span> العميل النحيف (<span class="en">Thin Client / Compute Server</span> — سلايد 52)</div>
+                <div class="prop-card-head"><span class="prop-num">E</span> <span class="en">Thin Client / Compute Server</span> <span style="opacity:0.7;font-size:0.78rem;">(سلايد 52)</span></div>
                 <div class="prop-card-body">
                   <ul>
                     <li><strong><span class="en">Thin Client</span>:</strong> طبقة برمجية تعرض واجهة مستخدم رسومية (<span class="en">Windows-based UI</span>) على جهاز المستخدم المحلي، بينما تعمل البرامج الفعلية على <strong>سيرفر حوسبة بعيد (<span class="en">Compute Server</span>)</strong>.</li>

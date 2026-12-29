@@ -26,7 +26,7 @@ export const CH5 = {
             <p>الوصول للملفات، جدولة العمليات، وتشغيل خوارزميات على أجهزة مختلفة كلها تتطلب ضبط وتزامن الوقت! <strong>مثال المشكلة (سلايد 5):</strong> ملف <code>output.o</code> أُنشئ عند العميل A في اللحظة <code>2144</code> وأُرسل للعميل B فوصله عند اللحظة <code>2143</code> (قبل أن يُنشأ!) بسبب اختلاف ساعتي الجهازين.</p>
             <div class="prop-grid">
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">HW</span> كيف يعمل مؤقت الحاسوب (<span class="en">Timer</span> — سلايد 6)</div>
+                <div class="prop-card-head"><span class="prop-num">HW</span> <span class="en">Computer Timer</span> <span style="opacity:0.7;font-size:0.78rem;">(سلايد 6)</span></div>
                 <div class="prop-card-body">
                   مبني من <strong>بلورة كوارتز (<span class="en">Quartz Crystal</span>)</strong> تتذبذب بتردد محدد، متصلة بـ <strong>عدّاد (<span class="en">Counter</span>)</strong> و<strong>سجل حفظ (<span class="en">Holding Register</span>)</strong>:
                   <ol style="margin:0.25rem 0;padding-right:1.1rem;">
@@ -37,7 +37,7 @@ export const CH5 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">SW</span> الساعة البرمجية و <span class="en">Clock Skew</span> (سلايد 7)</div>
+                <div class="prop-card-head"><span class="prop-num">SW</span> <span class="en">Software Clock &amp; Clock Skew</span> <span style="opacity:0.7;font-size:0.78rem;">(سلايد 7)</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>عند إقلاع الجهاز يُدخل المستخدم الوقت الابتدائي ويُحفظ في الذاكرة.</li>
@@ -137,7 +137,7 @@ export const CH5 = {
           html: `
             <div class="prop-grid">
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">17th c</span> الزمن الشمسي (<span class="en">Solar Time</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">17th c</span> <span class="en">Solar Time</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>اليوم الشمسي (<span class="en">Solar Day</span>) = دورة الأرض بالنسبة للشمس.</li>
@@ -147,7 +147,7 @@ export const CH5 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">1948</span> الساعات الذرية و <span class="en">TAI</span> و <span class="en">UTC</span></div>
+                <div class="prop-card-head"><span class="prop-num">1948</span> <span class="en">Atomic Clocks, TAI &amp; UTC</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>تعتمد على انتقالات ذرة <strong><span class="en">Cesium-133</span></strong> (دقيقة جداً).</li>
@@ -169,7 +169,7 @@ export const CH5 = {
           slides: 'Lec 7 · Slides 19–24 (+ Images S20, S21, S23)',
           html: `
             <div class="prop-card" style="margin-bottom:0.85rem;">
-              <div class="prop-card-head"><span class="prop-num">Sol 1</span> خوارزمية <span class="en">Cristian (1989)</span> — سيرفر وقت سلبي (<span class="en">Passive Time Server</span>) لديه <span class="en">UTC</span></div>
+              <div class="prop-card-head"><span class="prop-num">Sol 1</span> <span class="en">Cristian's Algorithm (1989) — Passive Time Server (UTC)</span></div>
               <div class="prop-card-body">
                 <ul>
                   <li>يطلب العميل الوقت عند $T_0$ ← يعالجه السيرفر في زمن <code>I</code> (<span class="en">Interrupt Handling Time</span>) ويرد بالوقت $C_{\\text{UTC}}$ ← يستلمه العميل عند $T_1$ (يُقاس $T_0$ و $T_1$ بنفس ساعة العميل، حيث $\\text{RTT} = T_1 - T_0$).</li>
@@ -199,7 +199,7 @@ export const CH5 = {
             </div>
 
             <div class="prop-card" style="margin-bottom:0.85rem;">
-              <div class="prop-card-head"><span class="prop-num">Sol 2</span> خوارزمية <span class="en">Berkeley UNIX</span> — خادم نشط (<span class="en">Active Daemon</span>) بدون <span class="en">UTC</span></div>
+              <div class="prop-card-head"><span class="prop-num">Sol 2</span> <span class="en">Berkeley UNIX Algorithm — Active Time Daemon (No UTC)</span></div>
               <div class="prop-card-body">
                 <ul>
                   <li>يقوم الخادم النشط (<span class="en">Time Daemon</span>) دورياً بسؤال جميع الأجهزة عن وقتها ← ترد الأجهزة <strong>بالفرق</strong> عن وقته ← يحسب <strong>المتوسط</strong> ← يرسل لكل جهاز (ولنفسه) مقدار التقديم أو التأخير (وليكون دقيقاً يجب أن يضبط المدير ساعة السيرفر يدوياً على UTC).</li>
@@ -246,7 +246,7 @@ export const CH5 = {
             </div>
 
             <div class="prop-card">
-              <div class="prop-card-head"><span class="prop-num">Sol 2+</span> الخوارزمية اللامركزية (<span class="en">Decentralized Averaging</span> — سلايد 24)</div>
+              <div class="prop-card-head"><span class="prop-num">Sol 2+</span> <span class="en">Decentralized Averaging</span> <span style="opacity:0.7;font-size:0.78rem;">(سلايد 24)</span></div>
               <div class="prop-card-body">
 كل جهاز مسؤول عن حساب وقته: يُقسَّم الزمن لفترات، وفي بداية كل فترة يبث كل جهاز وقته المحلي للجميع، ويجمع كل جهاز الأوقات الواردة خلال فترة <code>S</code> ويحسب المتوسط. <strong>التحسينات:</strong><ol class="v-list"><li><span class="v-num">1</span><div>حذف أعلى $m$ قيم وأقل $m$ قيم قبل أخذ المتوسط (لتجاهل الساعات المعطوبة!)</div></li><li><span class="v-num">2</span><div>أخذ الـ <code>RTT</code> في الحسبان قبل المتوسط.</div></li></ol>
               </div>
@@ -272,12 +272,12 @@ export const CH5 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">Tree</span> التصميم الهرمي (<span class="en">Strata</span>) وتحمل الأعطال (سلايد 26–27)</div>
+                <div class="prop-card-head"><span class="prop-num">Tree</span> <span class="en">NTP Hierarchical Strata &amp; Failure Robustness</span> <span style="opacity:0.7;font-size:0.78rem;">(سلايد 26–27)</span></div>
                 <div class="prop-card-body">
                   <ul>
                     <li>شجرة هرمية (<span class="en">Layered Client-Server</span>): في الجذر <strong><span class="en">Primary Server (Stratum 1)</span></strong> متزامن مباشرةً مع <span class="en">UTC</span> ← تحته سيرفرات ثانوية (<strong><span class="en">Strata 2, 3...</span></strong>) تعمل كاحتياطي ← وفي الأسفل <strong><span class="en">Synchronization Subnet</span></strong> (العملاء).</li>
                     <li>كلما زاد رقم الـ <code>Stratum</code> قلّت الدقة بسبب زيادة التأخير (<span class="en">Latency</span>) نحو <code>Stratum 1</code>.</li>
-                    <li><strong>متانة الأعطال (<span class="en">Failure Robustness</span>):</strong> إذا تعطل سيرفر <code>Stratum 1</code> (فقد اتصاله بالـ UTC)، يمكن أن يتحول تلقائياً إلى <code>Stratum 2</code> يتزامن عبر سيرفر <code>Stratum 1</code> آخر!</li>
+                    <li><strong><span class="en">Failure Robustness</span>:</strong> إذا تعطل سيرفر <code>Stratum 1</code> (فقد اتصاله بالـ UTC)، يمكن أن يتحول تلقائياً إلى <code>Stratum 2</code> يتزامن عبر سيرفر <code>Stratum 1</code> آخر!</li>
                   </ul>
                 </div>
               </div>

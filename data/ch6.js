@@ -26,11 +26,11 @@ export const CH6 = {
             <p>عندما تتشارك عدة عمليات بيانات مشتركة (تُسمى <strong>المنطقة الحرجة — <span class="en">Critical Section / CS</span></strong>)، يجب ضمان ألا تقرأها أو تعدّلها أكثر من عملية واحدة في نفس اللحظة منعاً لعدم الاتساق؛ هذه الآلية تُسمى <strong>الاستبعاد المتبادل (<span class="en">Mutual Exclusion</span>)</strong>، ولها 3 منهجيات: <code>Token-based</code>، <code>Non-token-based</code>، و <code>Permission-based</code>.</p>
 <p><strong>نموذج النظام (<span class="en">System Model</span> — سلايد 5):</strong> يتكون من $N$ مواقع $S_1, S_2, \\dots, S_N$ يعمل على كل موقع $S_i$ عملية واحدة $p_i$. لكل موقع <strong>3 حالات</strong>:</p><ol class="v-list"><li><span class="v-num">1</span><div><strong><span class="en">Requesting the CS</span></strong> (محجوب <span class="en">Blocked</span> ولا يمكنه طلب مزيد من الطلبات)</div></li><li><span class="v-num">2</span><div><strong><span class="en">Executing the CS</span></strong></div></li><li><span class="v-num">3</span><div><strong><span class="en">Idle</span></strong> (ينفذ خارج الـ CS).</div></li></ol>
             <div class="prop-grid">
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> تعقيد الرسائل (<span class="en">Message Complexity</span>)</div><div class="prop-card-body">عدد الرسائل المطلوبة لكل تنفيذ واحد للـ <code>CS</code> بواسطة موقع (مثل رسائل التحقق والتأكيد والتحديث في تطبيق بنكي).</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> تأخير التزامن (<span class="en">Synchronization Delay — SD</span>)</div><div class="prop-card-body">الفترة الزمنية الفاصلة بين <strong>خروج آخر موقع من الـ CS</strong> وحتى <strong>دخول الموقع التالي للـ CS</strong> (<code>Figure 1</code>).</div></div>
-              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> زمن الاستجابة (<span class="en">Response Time</span>)</div><div class="prop-card-body"><ul class="b-list"><li>الفترة من لحظة <strong>إرسال رسائل الطلب</strong> وحتى <strong>انتهاء التنفيذ والخروج من الـ CS</strong> (<code>Figure 2</code>).</li><li>تشمل: زمن الانتظار + زمن تنفيذ الـ <code>CS</code>.</li><li><strong>مثال:</strong> انتظار ماكينة <code>ATM</code> من الضغط حتى خروج النقود.</li></ul></div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Message Complexity</span></div><div class="prop-card-body">عدد الرسائل المطلوبة لكل تنفيذ واحد للـ <code>CS</code> بواسطة موقع (مثل رسائل التحقق والتأكيد والتحديث في تطبيق بنكي).</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Synchronization Delay — SD</span></div><div class="prop-card-body">الفترة الزمنية الفاصلة بين <strong>خروج آخر موقع من الـ CS</strong> وحتى <strong>دخول الموقع التالي للـ CS</strong> (<code>Figure 1</code>).</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> <span class="en">Response Time</span></div><div class="prop-card-body"><ul class="b-list"><li>الفترة من لحظة <strong>إرسال رسائل الطلب</strong> وحتى <strong>انتهاء التنفيذ والخروج من الـ CS</strong> (<code>Figure 2</code>).</li><li>تشمل: زمن الانتظار + زمن تنفيذ الـ <code>CS</code>.</li><li><strong>مثال:</strong> انتظار ماكينة <code>ATM</code> من الضغط حتى خروج النقود.</li></ul></div></div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">4</span> إنتاجية التزامن (<span class="en">Synchronization Throughput</span>)</div>
+                <div class="prop-card-head"><span class="prop-num">4</span> <span class="en">Synchronization Throughput</span></div>
                 <div class="prop-card-body">
                   معدل تنفيذ النظام لطلبات الـ CS (صورة سلايد 7):
                   <div class="formula-box" style="margin:0.45rem 0 0;">$$\\text{System Throughput} = \\frac{1}{SD + E}$$ حيث $SD$ هو <span class="en">Synchronization Delay</span> و $E$ هو متوسط زمن تنفيذ المنطقة الحرجة (<span class="en">Average CS Execution Time</span>).</div>
@@ -86,7 +86,7 @@ export const CH6 = {
           html: `
             <div class="prop-grid">
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">A</span> الإذن المركزي (<span class="en">Centralized Permission</span> — سلايد 14–16)</div>
+                <div class="prop-card-head"><span class="prop-num">A</span> <span class="en">Centralized Permission</span> <span style="opacity:0.7;font-size:0.78rem;">(سلايد 14–16)</span></div>
                 <div class="prop-card-body">
                   <ul class="b-list">
                     <li>تحاكي النظام أحادي المعالج: تُنتخب عملية واحدة كـ <strong>منسّق (<span class="en">Coordinator</span>)</strong> للمورد المشترك.</li>
@@ -101,7 +101,7 @@ export const CH6 = {
                 </div>
               </div>
               <div class="prop-card">
-                <div class="prop-card-head"><span class="prop-num">B</span> الإذن الموزع (<span class="en">Distributed Permission</span> — سلايد 17–20)</div>
+                <div class="prop-card-head"><span class="prop-num">B</span> <span class="en">Distributed Permission</span> <span style="opacity:0.7;font-size:0.78rem;">(سلايد 17–20)</span></div>
                 <div class="prop-card-body">
                   تستخدم <strong>ساعات <span class="en">Lamport</span> المنطقية</strong>: يرسل الطالب رسالة موثوقة لكل العمليات (بما فيها نفسه) تحمل <code>(Resource Name, Process #, Logical Time)</code> وينتظر رد <code>OK</code> من <strong>الجميع</strong>!
                   <strong>حالات الرد الثلاث عند المستقبل:</strong>
@@ -118,7 +118,7 @@ export const CH6 = {
             </div>
             <div class="tbl-wrap">
               <table class="doc-tbl">
-                <thead><tr><th>المقارنة</th><th>المركزي (<span class="en">Centralized</span>)</th><th>الموزع (<span class="en">Distributed</span>)</th></tr></thead>
+                <thead><tr><th>المقارنة</th><th><span class="en">Centralized</span></th><th><span class="en">Distributed</span></th></tr></thead>
                 <tbody>
                   <tr><td><strong>المميزات</strong></td><td>يضمن الاستبعاد المتبادل، عادل بلا تجويع، وسهل التنفيذ.</td><td><strong>لا يوجد اختناق مركزي (<span class="en">No Central Bottleneck</span>)</strong>.</td></tr>
                   <tr><td><strong>العيوب</strong></td><td><strong>نقطة فشل وحيدة (<span class="en">Single Point of Failure</span>)</strong> لو تعطل المنسق + <strong>اختناق أداء (<span class="en">Performance Bottleneck</span>)</strong> مع كثرة الطلبات (مثل 100 عملية معاً).</td><td><strong>$n$ نقاط فشل (<span class="en">n Points of Failure</span>)</strong>: فشل عقدة واحدة في الرد يُجمّد النظام كله (<span class="en">Locks up system</span>)!</td></tr>

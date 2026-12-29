@@ -21,9 +21,9 @@ export const ESSAY_BANK_50 = [
       <p><strong>تعريف <span class="en">Enslow</span> للنظام الموزع:</strong> نظام يتكون من عدة حواسيب مستقلة (<span class="en">Autonomous Computers</span>) مرتبطة بشبكة، تظهر للمستخدم وكأنها <strong>نظام واحد متماسك (<span class="en">Single Coherent System</span>)</strong>.</p>
       <p><strong>الخصائص الثلاث الأساسية حسب <span class="en">Enslow</span>:</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>موارد متعددة (<span class="en">Multiple Resources</span>):</strong> وجود عدة معالجات أو عقد مستقلة.</div></li>
-        <li><span class="v-num">2</span><div><strong>التحكم التعاوني (<span class="en">Cooperative Autonomy</span>):</strong> كل عقدة مستقلة لكنها تتعاون لتحقيق هدف مشترك بلا تحكم رئيسي صارم.</div></li>
-        <li><span class="v-num">3</span><div><strong>شفافية النظام (<span class="en">System Transparency</span>):</strong> يطلب المستخدم الخدمة بالاسم دون معرفة موقعها الفيزيائي.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Multiple Resources</span>:</strong> وجود عدة معالجات أو عقد مستقلة.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Cooperative Autonomy</span>:</strong> كل عقدة مستقلة لكنها تتعاون لتحقيق هدف مشترك بلا تحكم رئيسي صارم.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">System Transparency</span>:</strong> يطلب المستخدم الخدمة بالاسم دون معرفة موقعها الفيزيائي.</div></li>
       </ol>
       <p><strong>الدوافع السبعة (<span class="en">7 Motivations</span>):</strong></p>
       <ol class="v-list">
@@ -207,14 +207,14 @@ export const ESSAY_BANK_50 = [
       <div class="tbl-wrap"><table class="doc-tbl">
         <thead><tr><th>العتاد ↓ \ البرمجيات →</th><th><span class="en">Shared Memory SW</span></th><th><span class="en">Message Passing SW</span></th></tr></thead>
         <tbody>
-          <tr><td><strong><span class="en">Shared Memory HW</span> (ذاكرة مشتركة)</strong></td><td><strong><span class="en">Common / Shared Memory</span></strong><br/>تواصل مباشر سريع عبر الـ RAM المشتركة (مثل <span class="en">OpenMP / Threads</span>).</td><td><strong><span class="en">Simulated Message Passing</span></strong><br/>البرنامج يرسل رسائل لكنها تُنسخ فعلياً عبر الذاكرة المشتركة.</td></tr>
-          <tr><td><strong><span class="en">Distributed Memory HW</span> (ذاكرة موزعة)</strong></td><td><strong><span class="en">DSM (Distributed Shared Memory)</span></strong><br/>طبقة برمجية توهم المبرمج بوجود ذاكرة مشتركة فوق شبكة موزعة.</td><td><strong><span class="en">Message Passing (MPI / PVM)</span></strong><br/>النموذج الطبيعي للأنظمة الموزعة (<code>send/receive</code> عبر الشبكة).</td></tr>
+          <tr><td><strong><span class="en">Shared Memory HW</span></strong></td><td><strong><span class="en">Common / Shared Memory</span></strong><br/>تواصل مباشر سريع عبر الـ RAM المشتركة (مثل <span class="en">OpenMP / Threads</span>).</td><td><strong><span class="en">Simulated Message Passing</span></strong><br/>البرنامج يرسل رسائل لكنها تُنسخ فعلياً عبر الذاكرة المشتركة.</td></tr>
+          <tr><td><strong><span class="en">Distributed Memory HW</span></strong></td><td><strong><span class="en">DSM (Distributed Shared Memory)</span></strong><br/>طبقة برمجية توهم المبرمج بوجود ذاكرة مشتركة فوق شبكة موزعة.</td><td><strong><span class="en">Message Passing (MPI / PVM)</span></strong><br/>النموذج الطبيعي للأنظمة الموزعة (<code>send/receive</code> عبر الشبكة).</td></tr>
         </tbody>
       </table></div>
       <p><strong>2) الفارق الجوهري (<span class="en">Physically Loosely vs. Logically Tightly Coupled</span>):</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>مترابطة فيزيائياً بضعف (<span class="en">Physically Loosely Coupled</span>):</strong> كل جهاز له معالجه وذاكرته المستقلة ويتواصل عبر شبكة (بلا ساعة أو ذاكرة فيزيائية مشتركة).</div></li>
-        <li><span class="v-num">2</span><div><strong>مترابطة منطقياً بقوة (<span class="en">Logically Tightly Coupled</span>):</strong> بفضل البرمجيات الوسيطة (<span class="en">Middleware</span>) تبدو للمستخدم كنظام واحد متكامل يتعاون بسلاسة.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Physically Loosely Coupled</span>:</strong> كل جهاز له معالجه وذاكرته المستقلة ويتواصل عبر شبكة (بلا ساعة أو ذاكرة فيزيائية مشتركة).</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Logically Tightly Coupled</span>:</strong> بفضل البرمجيات الوسيطة (<span class="en">Middleware</span>) تبدو للمستخدم كنظام واحد متكامل يتعاون بسلاسة.</div></li>
       </ol>
     `,
     tip: 'النظام الموزع المثالي = Physically Loosely Coupled (عتاد مستقل) + Logically Tightly Coupled (مظهر نظام واحد).'
@@ -262,7 +262,7 @@ export const ESSAY_BANK_50 = [
         <thead><tr><th>المعيار</th><th><span class="en">Centralized System</span></th><th><span class="en">Decentralized System</span></th></tr></thead>
         <tbody>
           <tr><td><strong>الهيكل</strong></td><td>خادم مركزي واحد يخدم كل العملاء.</td><td>العمل والقرارات موزعة على عدة عقد مستقلة.</td></tr>
-          <tr><td><strong>نقطة الفشل (<span class="en">SPOF</span>)</strong></td><td>يوجد <strong><span class="en">Single Point of Failure</span></strong> — سقوط الخادم يوقف الكل.</td><td>لا توجد نقطة فشل وحيدة — التسامح مع الأعطال أعلى.</td></tr>
+          <tr><td><strong><span class="en">SPOF</span></strong></td><td>يوجد <strong><span class="en">Single Point of Failure</span></strong> — سقوط الخادم يوقف الكل.</td><td>لا توجد نقطة فشل وحيدة — التسامح مع الأعطال أعلى.</td></tr>
           <tr><td><strong>القابلية للتوسع</strong></td><td>محدودة بقدرة الخادم المركزي (عنق زجاجة).</td><td>عالية جداً (<span class="en">High Scalability</span>).</td></tr>
           <tr><td><strong>الإدارة والأمان</strong></td><td>إدارة وتأمين مركزي أسهل، لكنه هدف واحد سهل لـ <span class="en">DoS</span>.</td><td>إدارة أعقد وتأمين كل عقدة أصعب.</td></tr>
         </tbody>
@@ -286,10 +286,10 @@ export const ESSAY_BANK_50 = [
     question: 'Explain the four classic Concurrency Problems in shared-data/distributed systems (Lost Update, Dirty Read, Incorrect Summary, and Unrepeatable Read) with a brief illustration of each.',
     answer: `
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>التحديث المفقود (<span class="en">Lost Update</span>):</strong> تقرأ معاملتان <code>T1, T2</code> نفس القيمة (مثلاً <code>X = 100</code>) وتعدّل كل منهما القيمة وتكتبها؛ فتقوم الثانية بالكتابة فوق تعديل الأولى ويضيع تحديث <code>T1</code>!</div></li>
-        <li><span class="v-num">2</span><div><strong>القراءة القذرة (<span class="en">Dirty Read</span>):</strong> تعدّل <code>T1</code> القيمة <code>X</code> وتقرأها <code>T2</code> قبل أن تعمل <code>T1</code> تأكيداً (<code>Commit</code>)، ثم تتراجع <code>T1</code> (<code>Rollback</code>)؛ فتصبح <code>T2</code> قد اعتمدت على قيمة وهمية غير موجودة!</div></li>
-        <li><span class="v-num">3</span><div><strong>الملخص غير الصحيح (<span class="en">Incorrect Summary</span>):</strong> تحسب <code>T1</code> مجموع أرصدة (<code>SUM</code>) بينما تقوم <code>T2</code> بتحويل مبلغ من حساب تم جمعه إلى حساب لم يُجمع بعد ← يظهر المجموع النهائي خطأ.</div></li>
-        <li><span class="v-num">4</span><div><strong>القراءة غير القابلة للتكرار (<span class="en">Unrepeatable Read</span>):</strong> تقرأ <code>T1</code> قيمة <code>X</code> مرتين داخل نفس المعاملة، وفي المنتصف تعدّل <code>T2</code> القيمة وتعمل <code>Commit</code> ← تحصل <code>T1</code> على قيمتين مختلفتين لنفس العنصر!</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Lost Update</span>:</strong> تقرأ معاملتان <code>T1, T2</code> نفس القيمة (مثلاً <code>X = 100</code>) وتعدّل كل منهما القيمة وتكتبها؛ فتقوم الثانية بالكتابة فوق تعديل الأولى ويضيع تحديث <code>T1</code>!</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Dirty Read</span>:</strong> تعدّل <code>T1</code> القيمة <code>X</code> وتقرأها <code>T2</code> قبل أن تعمل <code>T1</code> تأكيداً (<code>Commit</code>)، ثم تتراجع <code>T1</code> (<code>Rollback</code>)؛ فتصبح <code>T2</code> قد اعتمدت على قيمة وهمية غير موجودة!</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Incorrect Summary</span>:</strong> تحسب <code>T1</code> مجموع أرصدة (<code>SUM</code>) بينما تقوم <code>T2</code> بتحويل مبلغ من حساب تم جمعه إلى حساب لم يُجمع بعد ← يظهر المجموع النهائي خطأ.</div></li>
+        <li><span class="v-num">4</span><div><strong><span class="en">Unrepeatable Read</span>:</strong> تقرأ <code>T1</code> قيمة <code>X</code> مرتين داخل نفس المعاملة، وفي المنتصف تعدّل <code>T2</code> القيمة وتعمل <code>Commit</code> ← تحصل <code>T1</code> على قيمتين مختلفتين لنفس العنصر!</div></li>
       </ol>
     `,
     tip: 'الـ 4 مشاكل: Lost Update (تعديل يمسح تعديل) · Dirty Read (قراءة قبل Rollback) · Incorrect Summary (جمع أثناء تحويل) · Unrepeatable Read (قراءتان مختلفتان).'
@@ -309,13 +309,13 @@ export const ESSAY_BANK_50 = [
       </div>
       <p><strong>(a) مثال المحاضرة ($T_s = 8\\text{ s},\\; T_p = 2\\text{ s},\\; N = 5$):</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>التسريع (<span class="en">Speedup</span>):</strong> $S = \\frac{8}{2} = \\mathbf{4}$ (أسرع 4 مرات).</div></li>
-        <li><span class="v-num">2</span><div><strong>الكفاءة (<span class="en">Efficiency</span>):</strong> $E = \\frac{4}{5} = \\mathbf{0.80 = 80\\%}$.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Speedup</span>:</strong> $S = \\frac{8}{2} = \\mathbf{4}$ (أسرع 4 مرات).</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Efficiency</span>:</strong> $E = \\frac{4}{5} = \\mathbf{0.80 = 80\\%}$.</div></li>
       </ol>
       <p><strong>(b) مسألة تدريبية ($T_s = 20\\text{ s},\\; T_p = 4\\text{ s},\\; N = 8$):</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>التسريع (<span class="en">Speedup</span>):</strong> $S = \\frac{20}{4} = \\mathbf{5}$.</div></li>
-        <li><span class="v-num">2</span><div><strong>الكفاءة (<span class="en">Efficiency</span>):</strong> $E = \\frac{5}{8} = \\mathbf{0.625 = 62.5\\%}$.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Speedup</span>:</strong> $S = \\frac{20}{4} = \\mathbf{5}$.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Efficiency</span>:</strong> $E = \\frac{5}{8} = \\mathbf{0.625 = 62.5\\%}$.</div></li>
       </ol>
       <p><strong>لماذا الكفاءة عادةً أقل من $100\\%$؟</strong> بسبب عبء التواصل والتزامن بين المعالجات (<span class="en">Communication &amp; Synchronization Overhead</span>)، والجزء التسلسلي الذي لا يقبل التوازي (<span class="en">Serial Fraction</span>)، وعدم توازن الحمل (<span class="en">Load Imbalance</span>).</p>
     `,
@@ -399,7 +399,7 @@ export const ESSAY_BANK_50 = [
       </table></div>
       <p><strong>(b) مقارنة تعقيد جمع $m$ أرقام على المعماريات الثلاث:</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>معالج واحد (<span class="en">Uniprocessor</span>):</strong> <strong>$O(m)$</strong> — جمع تسلسلي بسيط بلا تواصل.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Uniprocessor</span>:</strong> <strong>$O(m)$</strong> — جمع تسلسلي بسيط بلا تواصل.</div></li>
         <li><span class="v-num">2</span><div><strong>ذاكرة مشتركة (<span class="en">Shared Memory</span> بـ $N$ معالج):</strong> <strong>$O(m/N + N) + S$</strong> — كل معالج يجمع $m/N$ عنصراً ثم تُجمع النتائج الـ $N$، و $S$ عبء التزامن (<span class="en">Synchronization</span>).</div></li>
         <li><span class="v-num">3</span><div><strong>شبكة مربعة (<span class="en">Square Mesh</span> بـ $N$ معالج بتمرير الرسائل):</strong> <strong>$O(m/N + 2\\sqrt{N} - 2 + C)$</strong> — لأن أطول مسار في شبكة $\\sqrt{N}\\times\\sqrt{N}$ هو $2\\sqrt{N}-2$ قفزة، و $C$ عبء التواصل (<span class="en">Communication</span>).</div></li>
       </ol>
@@ -559,9 +559,9 @@ export const ESSAY_BANK_50 = [
       <p><strong>العنقود الحاسوبي (<span class="en">Cluster</span>):</strong> مجموعة من الحواسيب المترابطة عبر شبكة محلية سريعة تعمل معاً كنظام واحد عالي الأداء والتوافر (<span class="en">HPC / High Availability</span>).</p>
       <p><strong>أنواع العقد الثلاث في <span class="en">Microsoft HPC Pack</span>:</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong><span class="en">Head Node</span> (العقدة الرئيسية):</strong> العقل المدبر للعنقود؛ يدير جدولة المهام (<span class="en">Job Scheduling</span>)، ومراقبة العقد، وتوزيع الصلاحيات.</div></li>
-        <li><span class="v-num">2</span><div><strong><span class="en">Compute Nodes</span> (عقد الحوسبة):</strong> الأجهزة التي تنفذ الحسابات والمهام الفعلية بالتوازي.</div></li>
-        <li><span class="v-num">3</span><div><strong><span class="en">Broker Nodes</span> (عقد الوساطة):</strong> تتولى استلام طلبات تطبيقات الـ <span class="en">SOA</span> وتوجيهها وتوزيعها بين عقد الحوسبة (موازنة الحمل).</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Head Node</span>:</strong> العقل المدبر للعنقود؛ يدير جدولة المهام (<span class="en">Job Scheduling</span>)، ومراقبة العقد، وتوزيع الصلاحيات.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Compute Nodes</span>:</strong> الأجهزة التي تنفذ الحسابات والمهام الفعلية بالتوازي.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Broker Nodes</span>:</strong> تتولى استلام طلبات تطبيقات الـ <span class="en">SOA</span> وتوجيهها وتوزيعها بين عقد الحوسبة (موازنة الحمل).</div></li>
       </ol>
     `,
     tip: 'Microsoft HPC Pack = Head (الإدارة والجدولة) + Compute (التنفيذ) + Broker (توجيه SOA).'
@@ -587,10 +587,10 @@ export const ESSAY_BANK_50 = [
       </table></div>
       <p><strong>3) الأسباب الأربعة لهجرة الكود (<span class="en">4 Reasons for Code Migration</span>):</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>موازنة الحمل (<span class="en">Load Balancing</span>):</strong> نقل العمليات من أجهزة مزدحمة لأخرى خاملة.</div></li>
-        <li><span class="v-num">2</span><div><strong>تقليل ترافيك الشبكة (<span class="en">Reducing Network Traffic</span>):</strong> نقل الكود الصغير للبيانات الضخمة بدلاً من نقل البيانات.</div></li>
-        <li><span class="v-num">3</span><div><strong>التكوين الديناميكي (<span class="en">Dynamic Configuration</span>):</strong> تحميل البروتوكولات أو التعريفات عند الحاجة فقط.</div></li>
-        <li><span class="v-num">4</span><div><strong>استغلال التوازي (<span class="en">Exploiting Parallelism</span>):</strong> تشغيل أجزاء من الكود على عدة عقد معاً.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Load Balancing</span>:</strong> نقل العمليات من أجهزة مزدحمة لأخرى خاملة.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Reducing Network Traffic</span>:</strong> نقل الكود الصغير للبيانات الضخمة بدلاً من نقل البيانات.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Dynamic Configuration</span>:</strong> تحميل البروتوكولات أو التعريفات عند الحاجة فقط.</div></li>
+        <li><span class="v-num">4</span><div><strong><span class="en">Exploiting Parallelism</span>:</strong> تشغيل أجزاء من الكود على عدة عقد معاً.</div></li>
       </ol>
       <p><strong>4) <span class="en">Thin Client / Compute Server</span>:</strong> طبقة واجهة خفيفة (<span class="en">GUI</span>) على جهاز العميل فقط، بينما ينفّذ <code>Compute Server</code> القوي التطبيقات الثقيلة بالكامل ويرسل تحديثات الشاشة للعميل.</p>
     `,
@@ -619,9 +619,9 @@ export const ESSAY_BANK_50 = [
       </table></div>
       <p><strong>المراحل الثلاث لتطور تخزين الملفات:</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>أنظمة الملفات المحلية (<span class="en">Local FS</span>):</strong> تخزين على القرص المحلي لكل جهاز بلا مشاركة.</div></li>
-        <li><span class="v-num">2</span><div><strong>التخزين الشبكي (<span class="en">Networked / Centralized Server</span>):</strong> نقل الملفات يدوياً أو تخزينها على خادم مشترك واحد.</div></li>
-        <li><span class="v-num">3</span><div><strong>أنظمة الملفات الموزعة (<span class="en">DFS</span>):</strong> خوادم ملفات موزعة توفر شفافية الوصول والموقع والتكرار (<span class="en">NFS, AFS, GFS</span>).</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Local FS</span>:</strong> تخزين على القرص المحلي لكل جهاز بلا مشاركة.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Networked / Centralized Server</span>:</strong> نقل الملفات يدوياً أو تخزينها على خادم مشترك واحد.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">DFS</span>:</strong> خوادم ملفات موزعة توفر شفافية الوصول والموقع والتكرار (<span class="en">NFS, AFS, GFS</span>).</div></li>
       </ol>
     `,
     tip: 'File Service = What (المواصفة والعمليات) | File Server = Who (العملية التي تنفّذ الخدمة).'
@@ -709,7 +709,7 @@ export const ESSAY_BANK_50 = [
         <tbody>
           <tr><td><strong>آلية العمل</strong></td><td>يبقى الملف على الخادم وتُرسل كل عملية (<code>read/write</code>) كرسالة شبكة للخادم لتنفيذها.</td><td>يُنقل الملف (أو كتله) إلى ذاكرة/قرص العميل؛ تُجرى التعديلات محلياً ثم يُرفع للخادم عند الإغلاق/التفريغ.</td></tr>
           <tr><td><strong>ترافيك الشبكة</strong></td><td>مرتفع جداً عند القراءات والكتابات المتكررة.</td><td>منخفض جداً أثناء التعديل (الأداء محلي وسريع).</td></tr>
-          <tr><td><strong>الاتساق (<span class="en">Consistency</span>)</strong></td><td>سهل وقوي (نسخة واحدة فقط على الخادم).</td><td>يحتاج بروتوكولات اتساق للكاش لمنع تضارب النسخ.</td></tr>
+          <tr><td><strong><span class="en">Consistency</span></strong></td><td>سهل وقوي (نسخة واحدة فقط على الخادم).</td><td>يحتاج بروتوكولات اتساق للكاش لمنع تضارب النسخ.</td></tr>
           <tr><td><strong>مثال</strong></td><td><span class="en">NFS</span> (الوصول بالكتل عن بُعد).</td><td><span class="en">AFS / Andrew File System</span> (كاش الملف الكامل).</td></tr>
         </tbody>
       </table></div>
@@ -728,10 +728,10 @@ export const ESSAY_BANK_50 = [
     answer: `
       <p><strong>1) مواقع الكاش الأربعة في <span class="en">DFS</span> (<span class="en">Fig. 5-9</span>):</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>قرص الخادم (<span class="en">Server's Disk</span>):</strong> الموقع الأصلي الدائم للملف (أبطأ، بدون شبكة إذا كان محلياً).</div></li>
-        <li><span class="v-num">2</span><div><strong>ذاكرة الخادم (<span class="en">Server's Main Memory</span>):</strong> يُلغي بطء القرص لكنه لا يُلغي زمن الشبكة.</div></li>
-        <li><span class="v-num">3</span><div><strong>قرص العميل (<span class="en">Client's Disk</span>):</strong> يُلغي زمن الشبكة ويحفظ البيانات عند انقطاع الكهرباء.</div></li>
-        <li><span class="v-num">4</span><div><strong>ذاكرة العميل (<span class="en">Client's Main Memory</span>):</strong> الأسرع على الإطلاق (يلغي الشبكة والقرص معاً) لكنه متطاير.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Server's Disk</span>:</strong> الموقع الأصلي الدائم للملف (أبطأ، بدون شبكة إذا كان محلياً).</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Server's Main Memory</span>:</strong> يُلغي بطء القرص لكنه لا يُلغي زمن الشبكة.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Client's Disk</span>:</strong> يُلغي زمن الشبكة ويحفظ البيانات عند انقطاع الكهرباء.</div></li>
+        <li><span class="v-num">4</span><div><strong><span class="en">Client's Main Memory</span>:</strong> الأسرع على الإطلاق (يلغي الشبكة والقرص معاً) لكنه متطاير.</div></li>
       </ol>
       <p><strong>2) مقارنة كاش قرص العميل مقابل كاش الذاكرة الرئيسية للعميل:</strong></p>
       <div class="tbl-wrap"><table class="doc-tbl">
@@ -929,8 +929,8 @@ export const ESSAY_BANK_50 = [
       </ol>
       <p><strong>3) مقياسا تقييم المجدول العام:</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>أقل تكلفة إجمالية (<span class="en">Minimum IPC + Execution Cost</span>)</strong>.</div></li>
-        <li><span class="v-num">2</span><div><strong>توازن الحمل وزمن الإنجاز (<span class="en">Good Load Balance &amp; Turnaround Time</span>)</strong>.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Minimum IPC + Execution Cost</span></strong>.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Good Load Balance &amp; Turnaround Time</span></strong>.</div></li>
       </ol>
     `,
     tip: 'التعارض الجوهري: تقليل IPC يجمع المهام في عقدة واحدة، بينما زيادة Parallelism يفرّقها على عدة عقد!'
@@ -987,9 +987,9 @@ export const ESSAY_BANK_50 = [
     answer: `
       <p><strong>1) مكونات مؤقت الحاسوب (<span class="en">Computer Timer</span>):</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>بلورة الكوارتز (<span class="en">Quartz Crystal</span>):</strong> تهتز بتردد ثابت معروف عند تطبيق جهد كهربائي.</div></li>
-        <li><span class="v-num">2</span><div><strong>العدّاد (<span class="en">Counter</span>):</strong> ينقص بمقدار <code>1</code> مع كل اهتزازة للبلورة؛ وعندما يصل إلى <code>0</code> يُطلق مقاطعة (<span class="en">Interrupt</span>) تسمى <strong>نبضة ساعة (<span class="en">Clock Tick</span>)</strong>.</div></li>
-        <li><span class="v-num">3</span><div><strong>سجل الإمساك (<span class="en">Holding Register</span>):</strong> يعيد تحميل العدّاد فوراً بقيمته الابتدائية بعد وصوله للصفر لتتكرر النبضات بانتظام (مثلاً 60 مرة/ثانية).</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Quartz Crystal</span>:</strong> تهتز بتردد ثابت معروف عند تطبيق جهد كهربائي.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Counter</span>:</strong> ينقص بمقدار <code>1</code> مع كل اهتزازة للبلورة؛ وعندما يصل إلى <code>0</code> يُطلق مقاطعة (<span class="en">Interrupt</span>) تسمى <strong>نبضة ساعة (<span class="en">Clock Tick</span>)</strong>.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Holding Register</span>:</strong> يعيد تحميل العدّاد فوراً بقيمته الابتدائية بعد وصوله للصفر لتتكرر النبضات بانتظام (مثلاً 60 مرة/ثانية).</div></li>
       </ol>
       <p><strong>2) مثال برنامج <code>make</code> على مشكلة <span class="en">Clock Skew</span>:</strong></p>
       <ol class="v-list">
@@ -1013,7 +1013,7 @@ export const ESSAY_BANK_50 = [
       <ol class="v-list">
         <li><span class="v-num">1</span><div><strong>داخل نفس العملية:</strong> إذا كان الحدثان $a$ و $b$ في نفس العملية ووقع $a$ قبل $b$ ← فإن $a \\to b$.</div></li>
         <li><span class="v-num">2</span><div><strong>إرسال واستلام رسالة:</strong> إذا كان $a$ هو إرسال رسالة و $b$ هو استلام نفس الرسالة ← فإن $a \\to b$.</div></li>
-        <li><span class="v-num">3</span><div><strong>التعدي (<span class="en">Transitivity</span>):</strong> إذا كان $a \\to b$ و $b \\to c$ ← فإن $a \\to c$.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Transitivity</span>:</strong> إذا كان $a \\to b$ و $b \\to c$ ← فإن $a \\to c$.</div></li>
       </ol>
       <p><strong>2) الأحداث المتزامنة (<span class="en">Concurrent Events: $a \\parallel b$</span>):</strong> إذا لم يكن $a \\to b$ ولا $b \\to a$ (لا علاقة سببية بينهما)، يُقال إنهما حدثان متزامنان ($a \\parallel b$).</p>
       <p><strong>3) قواعد تحديث ساعة <span class="en">Lamport</span> في الطبقة الوسيطة (<span class="en">Middleware</span>):</strong></p>
@@ -1085,7 +1085,7 @@ export const ESSAY_BANK_50 = [
     question: 'Compare Solar Time (UT1) vs. Atomic Time (TAI / Cesium-133), and explain what UTC is and why Leap Seconds are introduced.',
     answer: `
       <div class="tbl-wrap"><table class="doc-tbl">
-        <thead><tr><th>المعيار</th><th>الوقت الشمسي (<span class="en">Solar Time / UT1</span>)</th><th>الوقت الذري (<span class="en">Atomic Time / TAI</span>)</th></tr></thead>
+        <thead><tr><th>المعيار</th><th><span class="en">Solar Time / UT1</span></th><th><span class="en">Atomic Time / TAI</span></th></tr></thead>
         <tbody>
           <tr><td><strong>الأساس</strong></td><td>دوران الأرض حول نفسها (العبور الشمسي <span class="en">Transit</span>).</td><td>اهتزازات ذرة <strong>السيزيوم-133 (<code>Cesium-133</code>)</strong>: $9{,}192{,}631{,}770$ اهتزازة = ثانية واحدة.</td></tr>
           <tr><td><strong>الدقة والثبات</strong></td><td>غير ثابت تماماً لأن دوران الأرض يتباطأ تدريجياً بسبب المد والجزر والاحتكاك.</td><td>فائق الدقة والثبات (<span class="en">TAI</span> هو متوسط عدة ساعات ذرية منذ 1958).</td></tr>
@@ -1143,7 +1143,7 @@ export const ESSAY_BANK_50 = [
       <ol class="v-list">
         <li><span class="v-num">1</span><div>يُقسَّم الزمن إلى فترات متساوية طولها $R$؛ وعند بداية كل فترة تبث كل عقدة وقتها الحالي لكل العقد الأخرى.</div></li>
         <li><span class="v-num">2</span><div>تنتظر كل عقدة فترة $S$ لتجميع رسائل الوقت من بقية العقد وتقيس فرق كل ساعة عن ساعتها.</div></li>
-        <li><span class="v-num">3</span><div><strong>التسامح مع الساعات المعطلة (<span class="en">Fault-Tolerant Average</span>):</strong> قبل حساب المتوسط، <strong>تستبعد كل عقدة أعلى $m$ قيم وأدنى $m$ قيم (<span class="en">Outliers</span>)</strong> لتجاهل الساعات المعيبة، ثم تضبط ساعتها على متوسط الباقي.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Fault-Tolerant Average</span>:</strong> قبل حساب المتوسط، <strong>تستبعد كل عقدة أعلى $m$ قيم وأدنى $m$ قيم (<span class="en">Outliers</span>)</strong> لتجاهل الساعات المعيبة، ثم تضبط ساعتها على متوسط الباقي.</div></li>
       </ol>
       <p><strong>2) مستويات دقة بروتوكول <span class="en">NTP</span>:</strong></p>
       <ol class="v-list">
@@ -1169,9 +1169,9 @@ export const ESSAY_BANK_50 = [
     answer: `
       <p><strong>1) المنهجيات الثلاث للاستبعاد المتبادل الموزع (<span class="en">Distributed Mutual Exclusion</span>):</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>المنهج المركزي (<span class="en">Centralized Permission Approach</span>):</strong> منسّق واحد (<code>Coordinator</code>) يمنح الإذن بالدخول للـ <code>CS</code>.</div></li>
-        <li><span class="v-num">2</span><div><strong>المنهج الموزع القائم على الإذن (<span class="en">Distributed Permission Approach</span>):</strong> العملية تطلب إذن <strong>جميع</strong> العمليات الأخرى باستخدام طوابع <span class="en">Lamport</span> (مثل <span class="en">Ricart-Agrawala</span>).</div></li>
-        <li><span class="v-num">3</span><div><strong>المنهج القائم على التوكن (<span class="en">Token-Based / Token Ring Approach</span>):</strong> تمرير علامة فريدة (<code>Unique Token</code>)؛ من يحملها فقط يدخل الـ <code>CS</code>.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Centralized Permission Approach</span>:</strong> منسّق واحد (<code>Coordinator</code>) يمنح الإذن بالدخول للـ <code>CS</code>.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Distributed Permission Approach</span>:</strong> العملية تطلب إذن <strong>جميع</strong> العمليات الأخرى باستخدام طوابع <span class="en">Lamport</span> (مثل <span class="en">Ricart-Agrawala</span>).</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Token-Based / Token Ring Approach</span>:</strong> تمرير علامة فريدة (<code>Unique Token</code>)؛ من يحملها فقط يدخل الـ <code>CS</code>.</div></li>
       </ol>
       <p><strong>2) حالات الموقع تجاه المنطقة الحرجة (<span class="en">Site States</span>):</strong></p>
       <ol class="v-list">
@@ -1194,10 +1194,10 @@ export const ESSAY_BANK_50 = [
     answer: `
       <p><strong>المقاييس الأربعة لأداء خوارزميات الاستبعاد المتبادل:</strong></p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>تعقيد الرسائل (<span class="en">Message Complexity</span>):</strong> عدد الرسائل المطلوبة لكل عملية دخول وخروج من المنطقة الحرجة (<code>CS</code>).</div></li>
-        <li><span class="v-num">2</span><div><strong>تأخير التزامن (<span class="en">Synchronization Delay — SD</span>):</strong> الزمن الفاصل بين خروج آخر موقع من <code>CS</code> ودخول الموقع التالي لها.</div></li>
-        <li><span class="v-num">3</span><div><strong>زمن الاستجابة (<span class="en">Response Time</span>):</strong> الزمن من لحظة تقديم الطلب وحتى انتهاء تنفيذ <code>CS</code> (يشمل وقت الانتظار + وقت التنفيذ $E$).</div></li>
-        <li><span class="v-num">4</span><div><strong>إنتاجية النظام (<span class="en">System Throughput</span>):</strong> معدل تنفيذ طلبات <code>CS</code> في الثانية الواحدة.</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Message Complexity</span>:</strong> عدد الرسائل المطلوبة لكل عملية دخول وخروج من المنطقة الحرجة (<code>CS</code>).</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Synchronization Delay — SD</span>:</strong> الزمن الفاصل بين خروج آخر موقع من <code>CS</code> ودخول الموقع التالي لها.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Response Time</span>:</strong> الزمن من لحظة تقديم الطلب وحتى انتهاء تنفيذ <code>CS</code> (يشمل وقت الانتظار + وقت التنفيذ $E$).</div></li>
+        <li><span class="v-num">4</span><div><strong><span class="en">System Throughput</span>:</strong> معدل تنفيذ طلبات <code>CS</code> في الثانية الواحدة.</div></li>
       </ol>
       <div class="formula-box">
         $$\\text{System Throughput} = \\frac{1}{SD + E}$$
@@ -1259,7 +1259,7 @@ export const ESSAY_BANK_50 = [
           <li><span class="v-num">1</span><div>يضمن <strong><span class="en">Mutual Exclusion</span></strong> بلا منسّق مركزي، ولا يحدث <span class="en">Deadlock</span> ولا <span class="en">Starvation</span>.</div></li>
         </ol></div>
         <div class="cons-box"><div class="box-title">✕ Disadvantages</div><ol class="v-list">
-          <li><span class="v-num">1</span><div><strong>$n$ نقاط فشل (<span class="en">n Points of Failure</span>):</strong> سقوط أي عملية واحدة يمنع وصول <code>OK</code> ويعطّل الجميع!</div></li>
+          <li><span class="v-num">1</span><div><strong><span class="en">n Points of Failure</span>:</strong> سقوط أي عملية واحدة يمنع وصول <code>OK</code> ويعطّل الجميع!</div></li>
           <li><span class="v-num">2</span><div><strong>عدد رسائل مرتفع:</strong> يتطلب <strong>$2(n - 1)$</strong> رسالة لكل دخول للـ <code>CS</code>.</div></li>
         </ol></div>
       </div>

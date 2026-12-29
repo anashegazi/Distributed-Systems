@@ -81,7 +81,7 @@ export const OFFICIAL_EXAMS = [
       <div class="tbl-wrap"><table class="doc-tbl">
         <thead><tr><th>وجه المقارنة</th><th><span class="en">Bully Algorithm</span></th><th><span class="en">Ring Algorithm</span></th></tr></thead>
         <tbody>
-          <tr><td><strong>الهيكل (<span class="en">Structure</span>)</strong></td><td>لكل عملية رقم فريد ويمكنها التواصل مع أي عملية أعلى منها.</td><td>العمليات مرتبة في <strong>حلقة منطقية (<span class="en">Logical Ring</span>)</strong>؛ كل عقدة تعرف خليفتها (<span class="en">Successor</span>).</td></tr>
+          <tr><td><strong><span class="en">Structure</span></strong></td><td>لكل عملية رقم فريد ويمكنها التواصل مع أي عملية أعلى منها.</td><td>العمليات مرتبة في <strong>حلقة منطقية (<span class="en">Logical Ring</span>)</strong>؛ كل عقدة تعرف خليفتها (<span class="en">Successor</span>).</td></tr>
           <tr><td><strong>بداية الانتخاب</strong></td><td>ترسل العملية <code>ELECTION</code> إلى <strong>جميع العمليات ذات الأرقام الأعلى</strong>.</td><td>ترسل <code>ELECTION</code> برقمها إلى <strong>خليفتها</strong> في الحلقة.</td></tr>
           <tr><td><strong>آلية الاستمرار</strong></td><td>إن ردت عملية أعلى بـ <code>OK</code> تتولى هي الانتخاب وتتوقف المبادِرة.</td><td>تضيف كل عقدة حية رقمها للقائمة (وتُتخطى العقد الميتة) حتى تعود للمبادِرة.</td></tr>
           <tr><td><strong>الفائز والإعلان</strong></td><td>أعلى عملية حية تفوز وترسل <code>COORDINATOR</code> للجميع.</td><td>أعلى رقم في القائمة يفوز، وترسل المبادِرة <code>COORDINATOR</code> حول الحلقة.</td></tr>
@@ -246,8 +246,8 @@ export const OFFICIAL_EXAMS = [
         <tbody>
           <tr><td><strong>وقت اتخاذ القرار</strong></td><td>قبل التنفيذ (<span class="en">Compile Time</span>).</td><td>أثناء التشغيل (<span class="en">Runtime</span>) لحظة وصول المهام.</td></tr>
           <tr><td><strong>المعلومات المطلوبة</strong></td><td>كل معلومات المهام والموارد معروفة مسبقاً.</td><td>لا يشترط معرفتها مسبقاً (يدعم العشوائية و <span class="en">Nondeterminism</span>).</td></tr>
-          <tr><td><strong>الانتقال (<span class="en">Preemption</span>)</strong></td><td><span class="en">Nonpreemptive</span> (تبقى المهمة على نفس المعالج).</td><td>مرن ويمكنه نقل/هجرة المهام لموازنة الحمل.</td></tr>
-          <tr><td><strong>العبء (<span class="en">Overhead</span>)</strong></td><td>يحدث في وقت الترجمة ← بيئة تنفيذ أكفأ.</td><td>يحدث أثناء التشغيل.</td></tr>
+          <tr><td><strong><span class="en">Preemption</span></strong></td><td><span class="en">Nonpreemptive</span> (تبقى المهمة على نفس المعالج).</td><td>مرن ويمكنه نقل/هجرة المهام لموازنة الحمل.</td></tr>
+          <tr><td><strong><span class="en">Overhead</span></strong></td><td>يحدث في وقت الترجمة ← بيئة تنفيذ أكفأ.</td><td>يحدث أثناء التشغيل.</td></tr>
         </tbody>
       </table></div>
     `,
@@ -307,8 +307,8 @@ export const OFFICIAL_EXAMS = [
         <thead><tr><th>المعيار</th><th><span class="en">Write-Through</span></th><th><span class="en">Delayed-Write</span></th></tr></thead>
         <tbody>
           <tr><td><strong>وقت الكتابة للسيرفر</strong></td><td>فوراً لحظة وضع البيانات في أي كاش.</td><td>تُكتب في الكاش أولاً ثم تُرسل للسيرفر لاحقاً (مسح دوري أو <code>Write-on-Close</code>).</td></tr>
-          <tr><td><strong>الاعتمادية (<span class="en">Reliability</span>)</strong></td><td>موثوق (<span class="en">Reliable</span>) — الكل يرى أحدث نسخة فوراً.</td><td>ضعيف الاعتمادية — تضيع البيانات غير المكتوبة لو سقط جهاز العميل.</td></tr>
-          <tr><td><strong>الأداء (<span class="en">Performance</span>)</strong></td><td>أداء ضعيف (كتابة بطيئة).</td><td>كتابة سريعة جداً (وقد تُستبدل تعديلات قبل إرسالها أصلاً).</td></tr>
+          <tr><td><strong><span class="en">Reliability</span></strong></td><td>موثوق (<span class="en">Reliable</span>) — الكل يرى أحدث نسخة فوراً.</td><td>ضعيف الاعتمادية — تضيع البيانات غير المكتوبة لو سقط جهاز العميل.</td></tr>
+          <tr><td><strong><span class="en">Performance</span></strong></td><td>أداء ضعيف (كتابة بطيئة).</td><td>كتابة سريعة جداً (وقد تُستبدل تعديلات قبل إرسالها أصلاً).</td></tr>
         </tbody>
       </table></div>
     `,
@@ -351,7 +351,7 @@ export const OFFICIAL_EXAMS = [
         </ol></div>
         <div class="cons-box"><div class="box-title">✕ Disadvantages</div><ol class="v-list">
           <li><span class="v-num">1</span><div>قد لا تكفي مساحة العميل للملف الكامل، ونقله كاملاً يهدر الوقت والـ BW لو احتاج جزءاً صغيراً فقط.</div></li>
-          <li><span class="v-num">2</span><div><strong>مشكلة اتساق الكاش (<span class="en">Cache-Consistency Problem</span>)</strong> مع النسخة الأصلية.</div></li>
+          <li><span class="v-num">2</span><div><strong><span class="en">Cache-Consistency Problem</span></strong> مع النسخة الأصلية.</div></li>
         </ol></div>
       </div>
     `,
@@ -446,7 +446,7 @@ export const OFFICIAL_EXAMS = [
     question: 'Explain the subclasses of shared memory computers.',
     answer: `
       <div class="tbl-wrap"><table class="doc-tbl">
-        <thead><tr><th>الفئة (<span class="en">Subclass</span>)</th><th>القراءة (<span class="en">Read</span>)</th><th>الكتابة (<span class="en">Write</span>)</th><th>المعنى</th></tr></thead>
+        <thead><tr><th><span class="en">Subclass</span></th><th><span class="en">Read</span></th><th><span class="en">Write</span></th><th>المعنى</th></tr></thead>
         <tbody>
           <tr><td><strong><span class="en">EREW</span></strong></td><td>حصرية (واحد)</td><td>حصرية (واحد)</td><td>لا يُسمح بقراءة أو كتابة متزامنة في نفس الموقع.</td></tr>
           <tr><td><strong><span class="en">CREW</span></strong></td><td>متزامنة (عدة)</td><td>حصرية (واحد)</td><td>عدة معالجات تقرأ معاً، والكتابة حصرية لواحد.</td></tr>
@@ -586,8 +586,8 @@ export const OFFICIAL_EXAMS = [
           <li><span class="v-num">3</span><div>تخطي العقد الميتة والتعافي من الأعطال طالما لم يضِع التوكن.</div></li>
         </ol></div>
         <div class="cons-box"><div class="box-title">✕ Disadvantages</div><ol class="v-list">
-          <li><span class="v-num">1</span><div><strong>ضياع التوكن (<span class="en">Token Loss</span>):</strong> يجب إعادة توليده، ويصعب اكتشاف ضياعه.</div></li>
-          <li><span class="v-num">2</span><div><strong>تعطل العملية الحاملة للتوكن (<span class="en">Crash of Token Holder</span>)</strong>.</div></li>
+          <li><span class="v-num">1</span><div><strong><span class="en">Token Loss</span>:</strong> يجب إعادة توليده، ويصعب اكتشاف ضياعه.</div></li>
+          <li><span class="v-num">2</span><div><strong><span class="en">Crash of Token Holder</span></strong>.</div></li>
         </ol></div>
       </div>
     `,
@@ -605,9 +605,9 @@ export const OFFICIAL_EXAMS = [
     answer: `
       <p>في خوارزمية <strong>الإذن الموزع (<span class="en">Distributed Permission Approach</span>)</strong> باستخدام ساعات <span class="en">Lamport</span>:</p>
       <ol class="v-list">
-        <li><span class="v-num">1</span><div><strong>غير مهتمة بالمورد (<span class="en">Not interested</span>):</strong> ترد فوراً برسالة <code>OK</code>.</div></li>
-        <li><span class="v-num">2</span><div><strong>تستخدم المورد حالياً (<span class="en">Already using</span>):</strong> <strong>لا ترد</strong>، وتضع الطلب في طابورها (<code>Queues the request</code>) وترد لاحقاً عند الخروج.</div></li>
-        <li><span class="v-num">3</span><div><strong>مهتمة بالمورد ولم تدخله بعد (<span class="en">Also interested</span>):</strong> تقارن الطابع الزمني (<code>Timestamp</code>) — <strong>الأصغر يفوز</strong>: إن كان القادم أقدم (أصغر) ترد <code>OK</code>، وإلا تضعه في الطابور!</div></li>
+        <li><span class="v-num">1</span><div><strong><span class="en">Not interested</span>:</strong> ترد فوراً برسالة <code>OK</code>.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Already using</span>:</strong> <strong>لا ترد</strong>، وتضع الطلب في طابورها (<code>Queues the request</code>) وترد لاحقاً عند الخروج.</div></li>
+        <li><span class="v-num">3</span><div><strong><span class="en">Also interested</span>:</strong> تقارن الطابع الزمني (<code>Timestamp</code>) — <strong>الأصغر يفوز</strong>: إن كان القادم أقدم (أصغر) ترد <code>OK</code>، وإلا تضعه في الطابور!</div></li>
       </ol>
     `,
     tip: '1) Not interested → OK · 2) Using → Queue · 3) Wants it → Compare timestamps (lowest wins!).'
@@ -647,7 +647,7 @@ export const OFFICIAL_EXAMS = [
       <p><em>(تكرر في الامتحانين!)</em> يعمل كمزاد على عقد مستقلة لها أهداف أداء محلية (مثال: <strong><span class="en">Cloud Brokers</span></strong>):</p>
       <ol class="v-list">
         <li><span class="v-num">1</span><div><strong>الإعلان عن المهمة:</strong> يعلن المجدول عن المهمة المطلوب تنفيذها.</div></li>
-        <li><span class="v-num">2</span><div><strong>تقديم العروض (<span class="en">Bidding</span>):</strong> تقدم العقد المتنافسة عروضاً (<code>Bids</code> غالباً على أساس المال/التكلفة).</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Bidding</span>:</strong> تقدم العقد المتنافسة عروضاً (<code>Bids</code> غالباً على أساس المال/التكلفة).</div></li>
         <li><span class="v-num">3</span><div><strong>التقييم والاختيار:</strong> يقيّم المجدول العروض ويختار العقدة المناسبة.</div></li>
         <li><span class="v-num">4</span><div><strong>استقلالية العقدة:</strong> يحق للعقدة رفض العمل إذا تعارض مع أهداف أدائها المحلية.</div></li>
       </ol>
