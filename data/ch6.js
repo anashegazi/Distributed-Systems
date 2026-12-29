@@ -1,0 +1,182 @@
+/**
+ * Chapter 6: Mutual Exclusion of Processes & Election Algorithms
+ * Covers 100% of Lecture 8 (26 Slides total + Throughput formula + Figs 1, 2, 3-8, 3-12, Ring + Notes)
+ */
+
+export const CH6 = {
+  id: 'ch6',
+  code: 'Ch.6',
+  shortTitle: 'الاستبعاد المتبادل والانتخاب',
+  title: 'الاستبعاد المتبادل وخوارزميات الانتخاب (Mutual Exclusion & Elections)',
+  lectures: 'Lecture 8',
+  totalSlides: 26,
+  lessons: [
+    // ==================== LESSON 6-1 (Lecture 8: Slides 1–20) ====================
+    {
+      id: 'ch6-1',
+      title: 'الاستبعاد المتبادل (Mutual Exclusion): المقاييس الـ 4 والمنهجيات الثلاث',
+      slides: 'Lecture 8 · Slides 1–20',
+      overview: 'تعريف Critical Section و Mutual Exclusion، نموذج النظام (3 حالات)، مقاييس الأداء الأربعة ومعادلة Synchronization Throughput، والمنهجيات الثلاث: Token-Based (Logical Ring)، Non-Token-Based، و Permission-Based (Centralized vs Distributed).',
+      sections: [
+        {
+          title: 'مفهوم Mutual Exclusion، نموذج النظام (System Model)، ومقاييس الأداء الأربعة',
+          tocTitle: 'نموذج النظام ومقاييس الأداء الـ 4',
+          slides: 'Lec 8 · Slides 4–7 (+ Images S6, S7)',
+          html: `
+            <p>عندما تتشارك عدة عمليات بيانات مشتركة (تُسمى <strong>المنطقة الحرجة — <span class="en">Critical Section / CS</span></strong>)، يجب ضمان ألا تقرأها أو تعدّلها أكثر من عملية واحدة في نفس اللحظة منعاً لعدم الاتساق؛ هذه الآلية تُسمى <strong>الاستبعاد المتبادل (<span class="en">Mutual Exclusion</span>)</strong>، ولها 3 منهجيات: <code>Token-based</code>، <code>Non-token-based</code>، و <code>Permission-based</code>.</p>
+            <p><strong>نموذج النظام (<span class="en">System Model</span> — سلايد 5):</strong> يتكون من $N$ مواقع $S_1, S_2, \\dots, S_N$ يعمل على كل موقع $S_i$ عملية واحدة $p_i$. لكل موقع <strong>3 حالات</strong>: (1) <strong><span class="en">Requesting the CS</span></strong> (محجوب <span class="en">Blocked</span> ولا يمكنه طلب مزيد من الطلبات)، (2) <strong><span class="en">Executing the CS</span></strong>، (3) <strong><span class="en">Idle</span></strong> (ينفذ خارج الـ CS).</p>
+            <div class="prop-grid">
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> تعقيد الرسائل (<span class="en">Message Complexity</span>)</div><div class="prop-card-body">عدد الرسائل المطلوبة لكل تنفيذ واحد للـ <code>CS</code> بواسطة موقع (مثل رسائل التحقق والتأكيد والتحديث في تطبيق بنكي).</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> تأخير التزامن (<span class="en">Synchronization Delay — SD</span>)</div><div class="prop-card-body">الفترة الزمنية الفاصلة بين <strong>خروج آخر موقع من الـ CS</strong> وحتى <strong>دخول الموقع التالي للـ CS</strong> (<code>Figure 1</code>).</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> زمن الاستجابة (<span class="en">Response Time</span>)</div><div class="prop-card-body">الفترة الزمنية التي ينتظرها الطلب من لحظة <strong>إرسال رسائل طلبه</strong> وحتى <strong>انتهاء تنفيذه وخروجه من الـ CS</strong> (تشمل زمن الانتظار + زمن تنفيذ الـ CS — <code>Figure 2</code>، مثل انتظار ماكينة ATM من الضغط حتى خروج النقود).</div></div>
+              <div class="prop-card">
+                <div class="prop-card-head"><span class="prop-num">4</span> إنتاجية التزامن (<span class="en">Synchronization Throughput</span>)</div>
+                <div class="prop-card-body">
+                  معدل تنفيذ النظام لطلبات الـ CS (صورة سلايد 7):
+                  <div class="formula-box" style="margin:0.45rem 0 0;">$$\\text{System Throughput} = \\frac{1}{SD + E}$$ حيث $SD$ هو <span class="en">Synchronization Delay</span> و $E$ هو متوسط زمن تنفيذ المنطقة الحرجة (<span class="en">Average CS Execution Time</span>).</div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          title: '1. المنهجية المعتمدة على التوكن (Token-Based / Logical Ring) و 2. Non-Token-Based',
+          tocTitle: 'Token-Based و Non-Token-Based',
+          slides: 'Lec 8 · Slides 8–12',
+          html: `
+            <p><strong>1. المنهجية المعتمدة على التوكن (<span class="en">Token-Based Approaches</span> — سلايدات 8–11):</strong></p>
+            <ul>
+              <li>تُشارَك <strong>علامة فريدة واحدة (<span class="en">Unique Token</span>)</strong> بين المواقع؛ لا يدخل أي موقع للـ CS إلا إذا امتلك الـ Token ← يضمن الاستبعاد المتبادل ويمنع <strong>الجمود (<span class="en">Deadlock</span>)</strong> و<strong>التجويع (<span class="en">Starvation</span>)</strong>!</li>
+              <li><strong>آلية الحلقة المنطقية (<span class="en">Logical Ring</span> — سلايد 9–10):</strong> تُرتَّب العمليات برمجياً في حلقة (حتى لو متصلة فعلياً بـ <code>Bus</code>)، كل عملية تعرف خليفتها (<span class="en">Successor</span>) وتمرّر التوكن حول الحلقة. إذا لم تحتج العملية الـ CS أو كانت العقدة ميتة (<span class="en">Dead</span>)، تُتخطى وتُمرر التوكن لخليفتها!</li>
+              <li><strong>نموذج النظام في Token-Based (سلايد 11):</strong> تُضاف حالة رابعة وهي <strong><span class="en">Idle Token State</span></strong> (موقع يحمل التوكن وينفذ خارج الـ CS)، ويمكن للموقع تجميع طلباته المعلقة في طابور وخدمتها واحداً تلو الآخر.</li>
+            </ul>
+            <div class="pros-cons-grid">
+              <div class="pros-box"><div class="box-title">✓ مميزات Token-Based</div><ul><li>العدالة (<span class="en">Fairness</span>)، بلا تجويع (<span class="en">No Starvation</span>)، ولا تعارض (<span class="en">No Conflict</span>).</li><li>التعافي من أعطال العقد طالما لم يُفقد التوكن!</li></ul></div>
+              <div class="cons-box"><div class="box-title">✕ عيوب Token-Based</div><ul><li>إذا <strong>ضاع التوكن (<span class="en">Token Lost</span>)</strong> يجب إعادة توليده، ويصعب اكتشاف هل ضاع أم أن عقدة تستخدمه لوقت طويل!</li><li>تعطل العملية التي تحمل التوكن حالياً!</li></ul></div>
+            </div>
+            <div class="note-box"><strong>2. المنهجية غير المعتمدة على التوكن (<span class="en">Non-Token-Based Approaches</span> — سلايد 12):</strong> يتم تبادل <strong>جولتين متتاليتين أو أكثر (<span class="en">Two or more successive rounds</span>)</strong> من الرسائل بين المواقع لتحديد أي موقع سيدخل الـ CS تالياً.</div>
+          `
+        },
+        {
+          title: '3. المنهجية المعتمدة على الإذن (Permission-Based): المركزية (Centralized) مقابل الموزعة (Distributed)',
+          tocTitle: 'Permission-Based (Centralized vs. Distributed)',
+          slides: 'Lec 8 · Slides 13–20 (+ Images S15, S19)',
+          html: `
+            <div class="prop-grid">
+              <div class="prop-card">
+                <div class="prop-card-head"><span class="prop-num">A</span> الإذن المركزي (<span class="en">Centralized Permission</span> — سلايد 14–16)</div>
+                <div class="prop-card-body">
+                  تحاكي النظام أحادي المعالج: تُنتخب عملية واحدة كـ <strong>منسّق (<span class="en">Coordinator</span>)</strong> للمورد المشترك. عند طلب الـ CS تكون الردود المحتملة <strong>3</strong>: <code>Okay</code>، أو <code>Denied (ask again later)</code>، أو <code>None (caller waits)</code>.<br/>
+                  <strong>مثال <span class="en">Fig. 3-8</span> (سلايد 15 — العملية 3 هي المنسق):</strong> (a) العملية 1 تطلب الإذن فتُمنح <code>OK</code>، (b) العملية 2 تطلب الإذن فلا يرد المنسق ويضعها في الطابور، (c) عندما تخرج العملية 1 تُبلغ المنسق فيرد فوراً على العملية 2 لتدخل!
+                </div>
+              </div>
+              <div class="prop-card">
+                <div class="prop-card-head"><span class="prop-num">B</span> الإذن الموزع (<span class="en">Distributed Permission</span> — سلايد 17–20)</div>
+                <div class="prop-card-body">
+                  تستخدم <strong>ساعات <span class="en">Lamport</span> المنطقية</strong>: يرسل الطالب رسالة موثوقة لكل العمليات (بما فيها نفسه) تحمل <code>(Resource Name, Process #, Logical Time)</code> وينتظر رد <code>OK</code> من <strong>الجميع</strong>!
+                  <strong>حالات الرد الثلاث عند المستقبل:</strong>
+                  <ol style="margin:0.25rem 0;padding-right:1.1rem;">
+                    <li>غير مهتم بالمورد ← يرد <code>OK</code> فوراً.</li>
+                    <li>يستخدم المورد حالياً ← <strong>لا يرد</strong> ويضع الطلب في طابوره.</li>
+                    <li>مهتم بالمورد لكن لم يدخله بعد ← يقارن الطابع الزمني (<span class="en">Timestamp</span>): <strong>الأقل يفوز (<span class="en">Lowest Wins</span>)</strong>! إن كان القادم أقدم (أصغر) يرد <code>OK</code>، وإلا يضعه في الطابور!</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+            <div class="example-box">
+              <strong>مثال الإذن الموزع (صورة سلايد 19):</strong> العملية <code>0</code> (طابع زمني <code>8</code>) والعملية <code>2</code> (طابع زمني <code>12</code>) تريدان نفس المورد؛ العملية <code>1</code> غير مهتمة فترد <code>OK</code> للاثنين. تقارن العملية <code>2</code> الطابعين ($8 < 12$) فترد <code>OK</code> للعملية <code>0</code> ← فتدخل <strong>العملية 0</strong> أولاً، وعندما تخرج ترسل <code>OK</code> للعملية <code>2</code> فتدخل!
+            </div>
+            <div class="tbl-wrap">
+              <table class="doc-tbl">
+                <thead><tr><th>المقارنة</th><th>المركزي (<span class="en">Centralized</span>)</th><th>الموزع (<span class="en">Distributed</span>)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>المميزات</strong></td><td>يضمن الاستبعاد المتبادل، عادل بلا تجويع، وسهل التنفيذ.</td><td><strong>لا يوجد اختناق مركزي (<span class="en">No Central Bottleneck</span>)</strong>.</td></tr>
+                  <tr><td><strong>العيوب</strong></td><td><strong>نقطة فشل وحيدة (<span class="en">Single Point of Failure</span>)</strong> لو تعطل المنسق + <strong>اختناق أداء (<span class="en">Performance Bottleneck</span>)</strong> مع كثرة الطلبات (مثل 100 عملية معاً).</td><td><strong>$n$ نقاط فشل (<span class="en">n Points of Failure</span>)</strong>: فشل عقدة واحدة في الرد يُجمّد النظام كله (<span class="en">Locks up system</span>)!</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `
+        }
+      ]
+    },
+
+    // ==================== LESSON 6-2 (Lecture 8: Slides 21–26) ====================
+    {
+      id: 'ch6-2',
+      title: 'خوارزميات الانتخاب للتزامن: Bully Algorithm (1982) و Ring Algorithm',
+      slides: 'Lecture 8 · Slides 21–26',
+      overview: 'كيف تنتخب مجموعة عمليات منسقاً جديداً عند تعطل المنسق القديم: خوارزمية المتنمر (Bully Algorithm) بالخطوات والمثال المرسوم Fig. 3-12، وخوارزمية الحلقة (Ring Election Algorithm) بالخطوات والمثال المرسوم.',
+      sections: [
+        {
+          title: '1. خوارزمية المتنمر (Bully Election Algorithm — 1982)',
+          tocTitle: 'Bully Algorithm (Fig. 3-12)',
+          slides: 'Lec 8 · Slides 21–23 (+ Image S23)',
+          html: `
+            <p>تفترض خوارزميات الانتخاب أن لكل عملية رقماً مميزاً (<span class="en">Process Number</span>)، وتهدف لانتخاب العملية الحية صاحبة <strong>أعلى رقم</strong> كـ <strong>منسق (<span class="en">Coordinator</span>)</strong> جديد عند اكتشاف توقف المنسق الحالي.</p>
+            <p><strong>خطوات خوارزمية <span class="en">Bully (1982)</span> (سلايد 22):</strong></p>
+            <ol>
+              <li>عندما تلاحظ العملية $P$ أن المنسق لا يستجيب، ترسل رسالة <strong><code>ELECTION</code></strong> إلى <strong>جميع العمليات ذات الأرقام الأعلى منها فقط</strong>.</li>
+              <li>إذا لم يرد أحد ← تفوز $P$ وتصبح هي المنسق وتعلن فوزها للجميع.</li>
+              <li>إذا ردت عملية أعلى $A$ برسالة <strong><code>OK</code></strong> (أنا حية وسأتولى الأمر!) ← تنتهي مهمة $P$ وتتوقف.</li>
+              <li>تقوم $A$ بدورها بإجراء انتخاب للأعلى منها وهكذا حتى تستسلم كل العمليات وتبقى عملية حية واحدة صاحبة أعلى رقم، فترسل رسالة <strong><code>COORDINATOR</code></strong> للجميع!</li>
+            </ol>
+            <div class="example-box">
+              <strong>تتبع المثال الرسمي (<span class="en">Fig. 3-12</span> — صورة سلايد 23، العمليات 0..7 والمنسق السابق 7 تعطل):</strong>
+              <ol style="margin:0.3rem 0;">
+                <li><strong>(a)</strong> العملية <code>4</code> تكتشف تعطل <code>7</code> وترسل <code>ELECTION</code> إلى <code>5, 6, 7</code>.</li>
+                <li><strong>(b)</strong> ترد <code>5</code> و <code>6</code> برسالة <code>OK</code> إلى <code>4</code> (فتتوقف <code>4</code>!).</li>
+                <li><strong>(c)</strong> الآن تجري <code>5</code> انتخاباً إلى <code>6, 7</code>، وتجري <code>6</code> انتخاباً إلى <code>7</code> (المتعطل).</li>
+                <li><strong>(d)</strong> ترد <code>6</code> برسالة <code>OK</code> على <code>5</code> (فتتوقف <code>5</code>!).</li>
+                <li><strong>(e)</strong> لا أحد أعلى من <code>6</code> يرد ← <strong>تفوز <code>6</code></strong> وترسل <code>COORDINATOR</code> إلى <code>0, 1, 2, 3, 4, 5</code>!</li>
+              </ol>
+            </div>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 640 120" width="640">
+                <defs><marker id="bulArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#38bdf8"/></marker></defs>
+                <rect x="10" y="18" width="140" height="84" rx="10" fill="#131b2e" stroke="#3b82f6" stroke-width="1.5"/>
+                <text x="80" y="44" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">(a) P4 starts</text>
+                <text x="80" y="64" fill="#e2e8f0" font-size="10.5" text-anchor="middle" font-family="Inter,sans-serif">ELECTION → 5, 6, 7(X)</text>
+                <text x="80" y="84" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="Inter,sans-serif">7 has crashed</text>
+                <line x1="150" y1="60" x2="176" y2="60" stroke="#38bdf8" stroke-width="2" marker-end="url(#bulArr)"/>
+                <rect x="180" y="18" width="135" height="84" rx="10" fill="#131b2e" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="247" y="44" fill="#fde68a" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">(b) P5, P6 reply</text>
+                <text x="247" y="64" fill="#e2e8f0" font-size="10.5" text-anchor="middle" font-family="Inter,sans-serif">OK → P4 stops</text>
+                <text x="247" y="84" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="Inter,sans-serif">5 &amp; 6 take over</text>
+                <line x1="315" y1="60" x2="341" y2="60" stroke="#38bdf8" stroke-width="2" marker-end="url(#bulArr)"/>
+                <rect x="345" y="18" width="130" height="84" rx="10" fill="#131b2e" stroke="#a78bfa" stroke-width="1.5"/>
+                <text x="410" y="44" fill="#ddd6fe" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">(c-d) P6 &gt; P5</text>
+                <text x="410" y="64" fill="#e2e8f0" font-size="10.5" text-anchor="middle" font-family="Inter,sans-serif">P6 sends OK → P5</text>
+                <text x="410" y="84" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="Inter,sans-serif">P7 does not reply</text>
+                <line x1="475" y1="60" x2="501" y2="60" stroke="#38bdf8" stroke-width="2" marker-end="url(#bulArr)"/>
+                <rect x="505" y="18" width="125" height="84" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+                <text x="567" y="44" fill="#6ee7b7" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">(e) P6 Wins!</text>
+                <text x="567" y="64" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">COORDINATOR → All</text>
+                <text x="567" y="84" fill="#a7f3d0" font-size="9.5" text-anchor="middle" font-family="Inter,sans-serif">New Coord = P6</text>
+              </svg>
+              <div class="svg-caption">ملخص مراحل خوارزمية Bully (Fig. 3-12 — سلايد 23)</div>
+            </div>
+          `
+        },
+        {
+          title: '2. خوارزمية الحلقة (A Ring Election Algorithm)',
+          tocTitle: 'Ring Election Algorithm',
+          slides: 'Lec 8 · Slides 24–25 (+ Image S25)',
+          html: `
+            <p>نفترض أن العمليات مرتبة في <strong>حلقة منطقية (<span class="en">Ring</span>)</strong> حيث تعرف كل عقدة خليفتها (<span class="en">Successor</span>):</p>
+            <ol>
+              <li>عندما تلاحظ عملية أن المنسق متوقف، تبدأ الانتخاب بإرسال رسالة <strong><code>ELECTION</code></strong> تحتوي رقمها إلى خليفتها.</li>
+              <li>إذا كان الخليفة متعطلاً، <strong>تتخطاه (<span class="en">Skips</span>)</strong> إلى العقدة التالية في الحلقة.</li>
+              <li>في كل خطوة، تضيف كل عقدة حية <strong>رقمها الخاص إلى القائمة</strong> داخل الرسالة وتمررها للخليفة.</li>
+              <li>عندما تكتمل الدورة الكاملة وتعود الرسالة للعملية التي بدأتها، يكون الجميع قد سجّلوا أرقامهم فيتفقون على انتخاب <strong>أعلى رقم في القائمة</strong> كمنسق جديد!</li>
+              <li>ترسل العملية المبادِرة رسالة <strong><code>COORDINATOR</code></strong> حول الحلقة لإبلاغ الجميع بالمنسق الجديد.</li>
+            </ol>
+            <div class="example-box">
+              <strong>تتبع المثال الرسمي (صورة سلايد 25 — حلقة من 5 عقد <code>1, 2, 3, 4, 5</code> وتعطّل <code>5</code>):</strong><br/>
+              تبدأ العقدة <code>2</code> الانتخاب ← ترسل <code>ELECTION: 2</code> إلى <code>3</code> ← ترسل <code>3</code> <code>ELECTION: 2,3</code> إلى <code>4</code> ← تتخطى <code>4</code> العقدة المتعطلة <code>5</code> وترسل <code>ELECTION: 2,3,4</code> إلى <code>1</code> ← ترسل <code>1</code> <code>ELECTION: 2,3,4,1</code> عائدة إلى <code>2</code>! تعود القائمة كاملة لـ <code>2</code> (أعلى رقم حي هو <strong>4</strong>)، فتدور رسالة <code>COORDINATOR</code> حول الحلقة لإعلام جميع العقد الحية!
+            </div>
+          `
+        }
+      ]
+    }
+  ]
+};

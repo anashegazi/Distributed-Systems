@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <title>الأنظمة الموزعة — Distributed Systems (CCE4131 · د. أسماء علي حجر)</title>
+  <meta name="description" content="الشرح الشامل والمفصّل لمادة الأنظمة الموزعة CCE4131 (8 محاضرات · 6 شباتر · 260 سلايد) بدون تفويت معلومة واحدة."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="./styles/main.css"/>
+</head>
+<body>
+  <!-- Sticky Top Navigation Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <button id="mobile-nav-btn" class="icon-btn mobile-only" aria-label="قائمة الدروس">
+          <i data-lucide="menu" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="brand-badge">
+          <i data-lucide="server" style="width:18px;height:18px;"></i>
+        </div>
+        <div>
+          <h1 class="brand-title">الأنظمة الموزعة — <span class="en" dir="ltr">Distributed Systems</span></h1>
+          <div class="brand-meta">
+            <span><span class="en" dir="ltr">CCE4131</span> · د. أسماء علي حجر</span>
+            <span>·</span>
+            <span>6 شباتر · 8 محاضرات · 260 سلايد (تغطية 100%)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="open-search-btn" class="search-btn" title="بحث سريع في كل المحاضرات (Ctrl+K)">
+          <i data-lucide="search" style="width:15px;height:15px;"></i>
+          <span class="desktop-only">ابحث في كل الشباتر...</span>
+          <kbd class="kbd desktop-only">Ctrl K</kbd>
+        </button>
+        <div id="global-progress-pill" class="progress-pill" title="نسبة الدروس التي أنهيتها">
+          <span id="global-progress-text">0 / 14</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter Tabs Bar -->
+    <div class="chapter-bar-wrap">
+      <nav id="chapter-tabs" class="chapter-tabs custom-scroll" aria-label="الشباتر"></nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div class="app-layout">
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+    <!-- Lesson Sidebar (Right in RTL) -->
+    <aside id="lesson-sidebar" class="lesson-sidebar custom-scroll" aria-label="دروس الشابتر"></aside>
+
+    <!-- Active Lesson Content -->
+    <main id="lesson-root" class="lesson-main" tabindex="-1"></main>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="البحث الشامل">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <i data-lucide="search" style="width:16px;height:16px;color:#94a3b8;"></i>
+        <input id="search-input" type="text" autocomplete="off" placeholder="ابحث بالعربي أو الإنجليزي... (Flynn, Amdahl, EREW, Napster, DFS, Lamport, Bully, شفافية)"/>
+        <kbd class="kbd">Esc</kbd>
+      </div>
+      <div id="search-results" class="search-results custom-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

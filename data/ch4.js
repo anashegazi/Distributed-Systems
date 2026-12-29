@@ -1,0 +1,263 @@
+/**
+ * Chapter 4: Task Scheduler and Task Allocation
+ * Covers 100% of Lecture 6 (36 Slides total + Cost Matrices + Min-Cutset Graph + Speaker Notes)
+ */
+
+export const CH4 = {
+  id: 'ch4',
+  code: 'Ch.4',
+  shortTitle: 'جدولة وتعيين المهام',
+  title: 'جدولة وتعيين المهام (Task Scheduler & Task Allocation)',
+  lectures: 'Lecture 6',
+  totalSlides: 36,
+  lessons: [
+    // ==================== LESSON 4-1 (Lecture 6: Slides 1–16) ====================
+    {
+      id: 'ch4-1',
+      title: 'إدارة الموارد، دوال الهدف، والتصنيفات الـ 5 للمجدولات',
+      slides: 'Lecture 6 · Slides 1–16',
+      overview: 'مفهوم Resource Management و Task Scheduling وصياغة المسألة، دوال الهدف (Application-Specific vs System-Specific و Resource Utilization و Makespan)، والتصنيفات الخمسة للمجدولات (Static/Dynamic، Optimal/Suboptimal، Distributed/Centralized، Cooperative/Non-cooperative، Adaptive/Nonadaptive).',
+      sections: [
+        {
+          title: 'إدارة الموارد، تعريف جدولة المهام، وصياغة المسألة',
+          tocTitle: 'إدارة الموارد وصياغة المسألة',
+          slides: 'Lec 6 · Slides 4–6 (+ Images S6)',
+          html: `
+            <p><strong>المورد (<span class="en">Resource</span>):</strong> قد يكون كياناً <strong>منطقياً (<span class="en">Logical Entity</span>)</strong> مثل ملف مشترك، أو كياناً <strong>فيزيائياً (<span class="en">Physical Entity</span>)</strong> مثل معالج CPU (يُسمى <code>Node</code>).</p>
+            <p><strong>جدولة المهام (<span class="en">Distributed Task Scheduling</span>):</strong> هي عملية تقرير <strong>أين</strong> تُنفذ العملية في النظام الموزع (بسلطة مركزية واحدة أو موزعة بين المعالجات) لتحسين 4 عوامل: <code>Resource Usage</code>، <code>Response Time</code>، <code>Network Congestion</code>، و <code>Scheduling Overhead</code>.</p>
+            <div class="note-box">
+              <strong>صياغة مسألة الجدولة والتعيين (<span class="en">Problem Statement</span> — سلايد 5):</strong>
+              <ul>
+                <li><strong>المُعطى (<span class="en">Given</span>):</strong> مجموعة مهام بقيود أسبقية (<span class="en">Precedence Constraints</span>) ومتطلبات حساب واتصال + مجموعة معالجات متصلة بشبكة.</li>
+                <li><strong>المطلوب (<span class="en">Find</span>):</strong> تعيين المهام للمعالجات وترتيب تنفيذها بما <strong>يُقلل الزمن الكلي للتنفيذ (<span class="en">Minimizes Total Execution Time / Makespan</span>)</strong>.</li>
+              </ul>
+              <strong>هيكل المجدول (صورتا سلايد 6):</strong> <code>Consumers (Tasks)</code> ↔ <code>Scheduler (Task Queue + Scheduling Algorithm/Policies)</code> ↔ <code>Processor Queues → Processors (P1..Pm) / Resources</code>.
+            </div>
+          `
+        },
+        {
+          title: 'التصنيف الثنائي لدوال الهدف (Application-Specific vs. System-Specific) ومفاهيم أساسية',
+          tocTitle: 'دوال الهدف و Resource Utilization',
+          slides: 'Lec 6 · Slides 7–9 (+ Speaker Notes)',
+          html: `
+            <div class="prop-grid">
+              <div class="prop-card">
+                <div class="prop-card-head"><span class="prop-num">1</span> جدولة خاصة بالتطبيق (<span class="en">Application-Specific</span>)</div>
+                <div class="prop-card-body">
+                  هدفها تحسين زمن إتمام التطبيق وتقليل تكلفته الكلية، وتعتمد قراراتها على <strong>5 معاملات</strong> (سلايد 8): (1) <code>Application Performance</code>، (2) <code>Computational Requirements</code>، (3) <code>Task Inter-dependency</code>، (4) <code>Processing Load</code>، (5) <code>Availability of Resources</code>.
+                </div>
+              </div>
+              <div class="prop-card">
+                <div class="prop-card-head"><span class="prop-num">2</span> جدولة خاصة بالنظام (<span class="en">System-Specific</span>)</div>
+                <div class="prop-card-body">
+                  هدفها الأول لمزود الموارد هو <strong>استغلال الموارد (<span class="en">Resource Utilization</span>)</strong> وخاصة المعالجات والذاكرة (مع مراعاة الموارد غير المتجانسة)، إضافةً لأهداف مثل <code>Load Balancing</code> وعدد المعالجات (ثابت أم غير محدود).
+                </div>
+              </div>
+            </div>
+            <div class="warn-box">
+              <strong>تعريف <span class="en">Resource Utilization</span> وخطر <span class="en">Overutilization</span> (سلايد 9):</strong> <code>Resource Utilization</code> = نسبة الوقت التي يكون فيها المورد مشغولاً. لكن <strong>الاستغلال المفرط (<span class="en">Overutilization</span>)</strong> لمورد نادر يعني عدم توفره حين يحتاجه التطبيق ← مما <strong>يزيد زمن الانتظار (<span class="en">Waiting Time</span>)</strong> وبالتالي <strong>يزيد زمن الإتمام (<span class="en">Higher Completion Time</span>)</strong>!
+            </div>
+            <div class="note-box">
+              <strong>مصطلحات مهمة من ملاحظات الدكتورة (سلايد 2):</strong> <strong><span class="en">Makespan</span></strong> (الزمن الكلي لإنهاء جميع المهام — هدفنا تقليله)، <strong><span class="en">Scheduling Type</span></strong> (فورية/دورية/ذات أولوية)، <strong><span class="en">Economic Cost</span></strong> (التكلفة المالية خصوصاً في السحابة)، <strong><span class="en">Multiplicity of Resource</span></strong> (عدد وتنوع الموارد المتاحة).
+            </div>
+          `
+        },
+        {
+          title: 'التصنيفات الخمسة لأنواع المجدولات (5 Types of Schedulers)',
+          tocTitle: 'أنواع المجدولات الخمسة',
+          slides: 'Lec 6 · Slides 10–16',
+          html: `
+            <div class="tbl-wrap">
+              <table class="doc-tbl">
+                <thead><tr><th>#</th><th>التصنيف</th><th>النوع الأول</th><th>النوع الثاني</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1</strong></td>
+                    <td><strong><span class="en">Static</span> vs. <span class="en">Dynamic</span></strong> (سلايد 10–11)</td>
+                    <td><strong><span class="en">Static</span>:</strong> جميع معلومات المهام والموارد معروفة مسبقاً عند <strong>وقت الترجمة (<span class="en">Compile Time</span>)</strong>؛ <strong>غير استباقي (<span class="en">Nonpreemptive</span>)</strong> (تبقى المهمة على نفس المعالج)؛ ميزته أن كل الـ Overhead يحدث في وقت الترجمة فتكون بيئة التنفيذ أكفأ!</td>
+                    <td><strong><span class="en">Dynamic</span>:</strong> تُجدول المهام <strong>أثناء التشغيل (<span class="en">Runtime</span>)</strong> لحظة وصولها؛ ممتازة عندما يكون زمن التنفيذ أو عدد المهام/التكرارات أو أوقات الوصول عشوائية (تدعم <strong><span class="en">Nondeterminism</span></strong>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2</strong></td>
+                    <td><strong><span class="en">Optimal</span> vs. <span class="en">Suboptimal</span></strong> (سلايد 12–13)</td>
+                    <td><strong><span class="en">Optimal</span>:</strong> عند معرفة كل المتطلبات مسبقاً بناءً على دالة هدف (مثل <code>Makespan</code>). <strong>المشكلة:</strong> إيجاد الجدول الأمثل مسألة <strong><span class="en">NP-complete</span></strong> قد تكون مستحيلة حسابياً!</td>
+                    <td><strong><span class="en">Suboptimal</span> (تقريبي):</strong> يبحث في فضاء الحلول بـ <strong><code>DFS</code> أو <code>BFS</code></strong> ويتوقف فور الوصول لحل «جيد/مقبول» بدل البحث الشامل.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3</strong></td>
+                    <td><strong><span class="en">Distributed</span> vs. <span class="en">Non-distributed</span></strong> (سلايد 14)</td>
+                    <td><strong><span class="en">Distributed / Decentralized</span>:</strong> (تحت الجدولة الديناميكية) يتغلب على مشاكل المركزية ويدعم التوسع وموازنة الحمل واستغلال الموارد.</td>
+                    <td><strong><span class="en">Non-distributed / Centralized</span>:</strong> سهل التنفيذ لكنه يعاني <strong>ضعف التوسع، نقطة فشل وحيدة، واختناق الأداء</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4</strong></td>
+                    <td><strong><span class="en">Cooperative</span> vs. <span class="en">Non-cooperative</span></strong> (سلايد 15)</td>
+                    <td><strong><span class="en">Cooperative</span>:</strong> المعالجات تنسّق مع بعضها لتحقيق هدف واحد مشترك وتعظيم <strong>الـ <span class="en">Throughput</span></strong> للنظام.</td>
+                    <td><strong><span class="en">Non-cooperative</span>:</strong> كل معالج يعمل باستقلالية تامة ويتخذ قراره دون الاهتمام ببقية النظام.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5</strong></td>
+                    <td><strong><span class="en">Adaptive</span> vs. <span class="en">Nonadaptive</span></strong> (سلايد 16)</td>
+                    <td><strong><span class="en">Adaptive</span>:</strong> يعدّل سياسته ومعاملاته أثناء التشغيل استجابة لسلوك النظام (مثلاً لو سقطت عقدة يعيد توزيع مهمتها لعقدة أخرى!).</td>
+                    <td><strong><span class="en">Nonadaptive</span>:</strong> لا يغيّر آليته الأساسية مهما تغيّر نشاط النظام.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          `
+        }
+      ]
+    },
+
+    // ==================== LESSON 4-2 (Lecture 6: Slides 17–36) ====================
+    {
+      id: 'ch4-2',
+      title: 'موازنة الحمل، الخصائص الـ 7 للمجدول الجيد، مثال Task Assignment و Min Cutset، وهجرة المهام',
+      slides: 'Lecture 6 · Slides 17–36',
+      overview: 'مجدولات Load Balancing (المركزية والموزعة و Random) و Bidding Nodes (Cloud Brokers)، الخصائص الـ 7 ومشكلة Processor Thrashing، مثال Task Assignment الرقمي الكامل (58 مقابل 38) ورسمة Minimum Cutset، و Task Migration بخطواتها الـ 4.',
+      sections: [
+        {
+          title: 'مجدولات موازنة الحمل (Load Balancing) ومجدول المزايدة (Bidding Nodes)',
+          tocTitle: 'Load Balancing و Bidding Nodes',
+          slides: 'Lec 6 · Slides 17–23',
+          html: `
+            <p>اختلال الحمل (<span class="en">Load Imbalance</span>) يسبب ضعف استغلال الموارد وزيادة زمن التنفيذ وهبوط الـ Throughput، وتصعب موازنته في الأنظمة غير المتجانسة (اختلاف السرعة والذاكرة والاتصال).</p>
+            <div class="prop-grid">
+              <div class="prop-card">
+                <div class="prop-card-head"><span class="prop-num">1</span> <span class="en">Centralized Load Balancing</span> (سلايد 18–20)</div>
+                <div class="prop-card-body">عقدة رئيسية واحدة (<span class="en">Master Node / Load Scheduler</span>) تجمع أحمال كل المعالجات وتنقل المهام من المزدحم للخامل. <strong>عيبه:</strong> عند اختلال الحمل الشديد يصبح العقدة المركزية <strong>اختناقاً (<span class="en">Bottleneck</span>)</strong> بعبء كبير يدهور الأداء.</div>
+              </div>
+              <div class="prop-card">
+                <div class="prop-card-head"><span class="prop-num">2</span> <span class="en">Distributed Load Balancing</span> (سلايد 20–22)</div>
+                <div class="prop-card-body">
+                  كل معالج يحتفظ بصورة محلية لأحمال النظام:
+                  <ul>
+                    <li><strong><span class="en">Cooperative</span>:</strong> يرسل كل معالج حمله لجيرانه دورياً (انتشار سريع لكن <strong>اتصالات كثيرة</strong>).</li>
+                    <li><strong><span class="en">Non-cooperative (Random Scheduling)</span>:</strong> المعالج المزدحم يختار عشوائياً عقدة أخرى لنقل المهمة! <strong>متى يعمل جيداً؟</strong> عندما تكون أحمال جميع المعالجات مرتفعة نسبياً!</li>
+                  </ul>
+                  <em>ميزة Dynamic Load Balancing:</em> لا يحتاج معرفة مسبقة ويمتاز بتعظيم استغلال قوة المعالجة بدلاً من مجرد تقليل زمن تطبيق واحد.
+                </div>
+              </div>
+            </div>
+            <div class="note-box"><strong>مجدول عقد المزايدة (<span class="en">Bidding Nodes Scheduler</span> — سلايد 23):</strong> يعلن المجدول عن المهمة المنتظرة ← تقدم العقد المستقلة المتنافسة <strong>عروضاً (<span class="en">Bids</span> — غالباً بالمال)</strong> ← يختار المجدول بحرية، ويحق لأي عقدة <strong>رفض العمل</strong> إذا خالف أهداف أدائها المحلية! <strong>المثال: <span class="en">Cloud Brokers</span></strong> في الحوسبة السحابية.</div>
+          `
+        },
+        {
+          title: 'الخصائص الـ 7 المرغوبة في خوارزمية جدولة عالمية جيدة (ومشكلة Processor Thrashing)',
+          tocTitle: 'الخصائص الـ 7 للمجدول الجيد',
+          slides: 'Lec 6 · Slides 24–26',
+          html: `
+            <div class="prop-grid">
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">1</span> بلا معرفة مسبقة (<span class="en">No A Priori Knowledge</span>)</div><div class="prop-card-body">لا يُحمّل المستخدم عبء إدخال متطلبات وخصائص العمليات مسبقاً.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">2</span> ديناميكي (<span class="en">Dynamic in Nature</span>)</div><div class="prop-card-body">القرار حسب الحمل الحالي، مع مرونة <strong>هجرة العملية أكثر من مرة</strong> لتتكيف مع تغير الحمل.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">3</span> سرعة القرار (<span class="en">Quick Decision-Making</span>)</div><div class="prop-card-body">تفضيل الطرق الاستدلالية (<span class="en">Heuristic Methods</span>) السريعة شبه المثلى على البحث الشامل البطيء.</div></div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">4</span> توازن الأداء والعبء (<span class="en">Balanced Perf &amp; Overhead</span>)</div><div class="prop-card-body">موازنة الوصول لأداء شبه مثالي بأقل عبء لجمع معلومات حالة النظام (<span class="en">CPU Load</span>).</div></div>
+              <div class="prop-card">
+                <div class="prop-card-head"><span class="prop-num">5</span> الاستقرار (<span class="en">Stability</span> — منع <span class="en">Processor Thrashing</span>)</div>
+                <div class="prop-card-body">منع الهجرة الفاشلة المتكررة (<strong><span class="en">Processor Thrashing</span></strong>): مثل أن تلاحظ $n_1$ و $n_2$ أن $n_3$ خاملة فتُرسلا لها مهاماً معاً دون علم بعضهما، فتتكدس $n_3$ وتبدأ بنقل مهامها لغيرها!</div>
+              </div>
+              <div class="prop-card"><div class="prop-card-head"><span class="prop-num">6</span> قابلية التوسع (<span class="en">Scalability</span>)</div><div class="prop-card-body">سؤال كل العقد معاً واختيار الأخف يفشل عند زيادة $N$ بسبب طوفان الردود المتزامنة وطول وقت معالجتها.</div></div>
+              <div class="prop-card" style="grid-column:1 / -1;"><div class="prop-card-head"><span class="prop-num">7</span> تحمل الأعطال (<span class="en">Fault Tolerance</span>)</div><div class="prop-card-body">لا يتوقف المجدول عند سقوط عقدة أو انقسام الشبكة لمجموعات (<span class="en">Link Failures</span>)؛ والقرارات اللامركزية أعلى تحملاً للأعطال.</div></div>
+            </div>
+          `
+        },
+        {
+          title: 'منهج تعيين المهام (Task Assignment)، المثال الرقمي الكامل (58 مقابل 38)، و Minimum Cutset',
+          tocTitle: 'مثال Task Assignment و Min Cutset',
+          slides: 'Lec 6 · Slides 27–33 (+ Images S29, S33)',
+          html: `
+            <p><strong>الافتراضات الخمسة (<span class="en">5 Assumptions</span> — سلايد 27):</strong> (1) تقسيم العملية لمهام عند حدود طبيعية (مثل Methods) لتقليل نقل البيانات، (2) معرفة كمية حساب كل مهمة وسرعة كل CPU، (3) معرفة تكلفة تنفيذ كل مهمة على كل عقدة، (4) معرفة علاقات الأسبقية (<span class="en">Precedence</span>)، (5) <strong>عدم إمكانية إعادة تعيين المهام</strong>.</p>
+            <p><strong>الأهداف الأربعة المتعارضة (سلايد 28):</strong> (1) تقليل التكلفة (يميل لوضع الكل على عقدة واحدة!)، (2) سرعة الإتمام، (3) درجة توازي عالية (تُقيَّد بعلاقات الأسبقية!)، (4) استغلال كفء للموارد (يميل لتوزيع المهام بالتساوي).</p>
+
+            <div class="example-box">
+              <strong>المثال الرقمي الكامل (سلايد 29–30 — الجدولان من صورة سلايد 29):</strong> لدينا عقدتان $\\{n_1, n_2\\}$ و 6 مهام $\\{t_1..t_6\\}$، مع معامِلَي: تكلفة التنفيذ $x_{ab}$ وتكلفة الاتصال $c_{ij}$. لاحظ أن $t_6$ لا تعمل على $n_1$ ($\\infty$) و $t_2$ لا تعمل على $n_2$ ($\\infty$) لعدم توفر الموارد!
+              <div class="prop-grid" style="margin-top:0.65rem;">
+                <div class="tbl-wrap" style="margin:0;">
+                  <table class="doc-tbl" dir="ltr">
+                    <thead><tr><th>$c_{ij}$</th><th>$t_1$</th><th>$t_2$</th><th>$t_3$</th><th>$t_4$</th><th>$t_5$</th><th>$t_6$</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>$t_1$</strong></td><td>0</td><td>6</td><td>4</td><td>0</td><td>0</td><td>12</td></tr>
+                      <tr><td><strong>$t_2$</strong></td><td>6</td><td>0</td><td>8</td><td>12</td><td>3</td><td>0</td></tr>
+                      <tr><td><strong>$t_3$</strong></td><td>4</td><td>8</td><td>0</td><td>0</td><td>11</td><td>0</td></tr>
+                      <tr><td><strong>$t_4$</strong></td><td>0</td><td>12</td><td>0</td><td>0</td><td>5</td><td>0</td></tr>
+                      <tr><td><strong>$t_5$</strong></td><td>0</td><td>3</td><td>11</td><td>5</td><td>0</td><td>0</td></tr>
+                      <tr><td><strong>$t_6$</strong></td><td>12</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tbl-wrap" style="margin:0;">
+                  <table class="doc-tbl" dir="ltr">
+                    <thead><tr><th>$x_{ab}$</th><th>$n_1$</th><th>$n_2$</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>$t_1$</strong></td><td>5</td><td>10</td></tr>
+                      <tr><td><strong>$t_2$</strong></td><td>2</td><td>$\\infty$</td></tr>
+                      <tr><td><strong>$t_3$</strong></td><td>4</td><td>4</td></tr>
+                      <tr><td><strong>$t_4$</strong></td><td>6</td><td>3</td></tr>
+                      <tr><td><strong>$t_5$</strong></td><td>5</td><td>2</td></tr>
+                      <tr><td><strong>$t_6$</strong></td><td>$\\infty$</td><td>4</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <ul style="margin-top:0.75rem;">
+                <li><strong>التعيين 1 ($t_1,t_2,t_3 \\to n_1$ و $t_4,t_5,t_6 \\to n_2$):</strong><br/>
+                  تكلفة التنفيذ $x = x_{11}+x_{21}+x_{31}+x_{42}+x_{52}+x_{62} = 5+2+4+3+2+4 = \\mathbf{20}$.<br/>
+                  تكلفة الاتصال بين المجموعتين $c = c_{16}(12) + c_{24}(12) + c_{25}(3) + c_{35}(11) = \\mathbf{38}$. ← <strong>الإجمالي = $20 + 38 = \\mathbf{58}$</strong>!</li>
+                <li><strong>التعيين 2 — الأمثل ($t_1,t_2,t_3,t_4,t_5 \\to n_1$ و $t_6 \\to n_2$):</strong><br/>
+                  تكلفة التنفيذ $x = x_{11}+x_{21}+x_{31}+x_{41}+x_{51}+x_{62} = 5+2+4+6+5+4 = \\mathbf{26}$.<br/>
+                  تكلفة الاتصال $c = c_{16} = \\mathbf{12}$ (الباقي $0$). ← <strong>الإجمالي = $26 + 12 = \\mathbf{38}$</strong>!</li>
+              </ul>
+            </div>
+
+            <div class="note-box">
+              <strong>إيجاد التعيين الأمثل بالرسم البياني (<span class="en">Static Assignment Graph &amp; Minimum Cutset</span> — سلايد 31–33):</strong>
+              <ul>
+                <li><strong>قاعدة بناء الرسم (انتبه للعكس!):</strong> وزن الضلع بين مهمتين $= c_{ij}$ (تكلفة الاتصال). أما وزن الضلع الواصل بين مهمة $t_k$ والعقدة <strong>$n_1$</strong> فيساوي <strong>تكلفة تنفيذها على $n_2$ ($x_{k2}$)</strong>، والضلع الواصل لـ <strong>$n_2$</strong> يساوي <strong>تكلفة تنفيذها على $n_1$ ($x_{k1}$)</strong>!</li>
+                <li><strong>لماذا العكس؟</strong> حتى عندما نقطع الرسم بـ <strong><span class="en">Cutset</span></strong> يفصل المهام المنسوبة لـ $n_1$ عن المهام المنسوبة لـ $n_2$، يكون مجموع أوزان الأضلاع المقطوعة بالضبط $= \\text{Execution Cost} + \\text{Communication Cost}$!</li>
+                <li><strong>القطع الأصغر (<span class="en">Minimum Cutset</span> — صورة سلايد 33):</strong> يفصل $\\{n_1, t_1..t_5\\}$ عن $\\{t_6, n_2\\}$ بقطع الأضلاع: $(n_1,t_6)=4$, $(t_2,n_2)=2$, $(t_1,t_6)=12$, $(t_1,n_2)=5$, $(t_3,n_2)=4$, $(t_4,n_2)=6$, $(t_5,n_2)=5$ ← <strong>المجموع $= 4+2+12+5+4+6+5 = \\mathbf{38}$</strong>!</li>
+                <li><strong>مقياسا تقييم المجدولات (سلايد 32):</strong> (1) أداء الجدول الناتج (<code>Schedule Length</code>)، (2) كفاءة المجدول نفسه (الوقت الذي يستغرقه لتوليد الجدول).</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          title: 'هجرة المهام (Task Migration) مقابل وضع المهام (Task Placement) والخطوات الـ 4',
+          tocTitle: 'Task Migration وخطواتها الـ 4',
+          slides: 'Lec 6 · Slides 34–35',
+          html: `
+            <ul>
+              <li><strong><span class="en">Task Migration</span>:</strong> نقل مهمة <strong>قيد التنفيذ</strong> من معالج مصدر (<span class="en">Source</span>) إلى معالج وجهة (<span class="en">Destination</span>).</li>
+              <li><strong><span class="en">Task Placement</span>:</strong> اختيار مضيف لمهمة <strong>جديدة</strong> وإنشاؤها عليه.</li>
+            </ul>
+            <div class="prop-grid">
+              <div class="prop-card">
+                <div class="prop-card-head"><span class="prop-num">4</span> لماذا هجرة المهام؟ (<span class="en">Why Task Migration?</span>)</div>
+                <div class="prop-card-body">
+                  <ol style="margin:0.2rem 0;padding-right:1.1rem;">
+                    <li><strong><span class="en">Load Balancing</span>:</strong> توزيع الحمل بالتساوي لتحسين الأداء العام.</li>
+                    <li><strong><span class="en">Reduction in Communication Overhead</span>:</strong> تجميع المهام كثيفة التواصل معاً على نفس الجهاز.</li>
+                    <li><strong><span class="en">Resource Access</span>:</strong> الوصول لجهاز خاص أو ذاكرة فيزيائية كبيرة غير متاحة عبر الشبكة.</li>
+                    <li><strong><span class="en">Fault-Tolerance</span>:</strong> تمكين العمليات الطويلة من النجاة عند إيقاف مخطط أو تعطل مضيفها.</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="prop-card">
+                <div class="prop-card-head"><span class="prop-num">3+4</span> قضايا الهجرة الـ 3 وخطواتها الـ 4 بالترتيب</div>
+                <div class="prop-card-body">
+                  <strong>القضايا الـ 3:</strong> <code>State Transfer</code> · <code>Location Transparency</code> · <code>Structure of Migration Mechanism</code>.<br/>
+                  <strong>الخطوات الـ 4 (سلايد 35):</strong>
+                  <ol style="margin:0.3rem 0;padding-right:1.1rem;">
+                    <li>تجميد/إيقاف المهمة على المصدر (<code>Suspending / Freezing</code>).</li>
+                    <li>استخراج ونقل حالة المهمة للوجهة (<code>Extracting &amp; Transmitting State</code>).</li>
+                    <li>إعادة بناء الحالة على الوجهة (<code>Reconstructing State</code>).</li>
+                    <li>حذف المهمة من المصدر واستئناف تنفيذها على الوجهة (<code>Deleting &amp; Resuming</code>).</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          `
+        }
+      ]
+    }
+  ]
+};
