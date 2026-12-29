@@ -310,14 +310,14 @@ export const ESSAY_BANK_50 = [
       <p><strong>(a) مثال المحاضرة ($T_s = 8\\text{ s},\\; T_p = 2\\text{ s},\\; N = 5$):</strong></p>
       <ol class="v-list">
         <li><span class="v-num">1</span><div><strong>التسريع (<span class="en">Speedup</span>):</strong> $S = \\frac{8}{2} = \\mathbf{4}$ (أسرع 4 مرات).</div></li>
-        <li><span class="v-num">2</span><div><strong>الكفاءة (<span class="en">Efficiency</span>):</strong> $E = \\frac{4}{5} = \\mathbf{0.80 = 80\%}$.</div></li>
+        <li><span class="v-num">2</span><div><strong>الكفاءة (<span class="en">Efficiency</span>):</strong> $E = \\frac{4}{5} = \\mathbf{0.80 = 80\\%}$.</div></li>
       </ol>
       <p><strong>(b) مسألة تدريبية ($T_s = 20\\text{ s},\\; T_p = 4\\text{ s},\\; N = 8$):</strong></p>
       <ol class="v-list">
         <li><span class="v-num">1</span><div><strong>التسريع (<span class="en">Speedup</span>):</strong> $S = \\frac{20}{4} = \\mathbf{5}$.</div></li>
-        <li><span class="v-num">2</span><div><strong>الكفاءة (<span class="en">Efficiency</span>):</strong> $E = \\frac{5}{8} = \\mathbf{0.625 = 62.5\%}$.</div></li>
+        <li><span class="v-num">2</span><div><strong>الكفاءة (<span class="en">Efficiency</span>):</strong> $E = \\frac{5}{8} = \\mathbf{0.625 = 62.5\\%}$.</div></li>
       </ol>
-      <p><strong>لماذا الكفاءة عادةً أقل من $100\%$؟</strong> بسبب عبء التواصل والتزامن بين المعالجات (<span class="en">Communication &amp; Synchronization Overhead</span>)، والجزء التسلسلي الذي لا يقبل التوازي (<span class="en">Serial Fraction</span>)، وعدم توازن الحمل (<span class="en">Load Imbalance</span>).</p>
+      <p><strong>لماذا الكفاءة عادةً أقل من $100\\%$؟</strong> بسبب عبء التواصل والتزامن بين المعالجات (<span class="en">Communication &amp; Synchronization Overhead</span>)، والجزء التسلسلي الذي لا يقبل التوازي (<span class="en">Serial Fraction</span>)، وعدم توازن الحمل (<span class="en">Load Imbalance</span>).</p>
     `,
     tip: 'S = Ts / Tp (بدون وحدات) · E = S / N (نسبة مئوية ≤ 100%).'
   },
@@ -795,7 +795,7 @@ export const ESSAY_BANK_50 = [
       <p><strong>التعريفات الثلاثة:</strong></p>
       <ol class="v-list">
         <li><span class="v-num">1</span><div><strong><span class="en">Resource Utilization</span>:</strong> نسبة الوقت أو السعة التي يكون فيها المورد (<code>CPU/RAM</code>) مشغولاً بعمل مفيد.</div></li>
-        <li><span class="v-num">2</span><div><strong><span class="en">Overutilization</span>:</strong> تحميل المورد فوق طاقته (غالباً قرب $100\%$) مما يسبب طوابير انتظار طويلة وتدهوراً حاداً في زمن الاستجابة.</div></li>
+        <li><span class="v-num">2</span><div><strong><span class="en">Overutilization</span>:</strong> تحميل المورد فوق طاقته (غالباً قرب $100\\%$) مما يسبب طوابير انتظار طويلة وتدهوراً حاداً في زمن الاستجابة.</div></li>
         <li><span class="v-num">3</span><div><strong><span class="en">Makespan</span>:</strong> الزمن الكلي من بدء تنفيذ أول مهمة في التطبيق وحتى <strong>اكتمال آخر مهمة</strong> فيه.</div></li>
       </ol>
     `,
@@ -815,7 +815,7 @@ export const ESSAY_BANK_50 = [
       <div class="tbl-wrap"><table class="doc-tbl">
         <thead><tr><th>المعيار</th><th><span class="en">Optimal Scheduling</span></th><th><span class="en">Suboptimal (Heuristic / Approximate)</span></th></tr></thead>
         <tbody>
-          <tr><td><strong>الدقة</strong></td><td>تجد الحل الأفضل رياضياً بنسبة $100\%$.</td><td>تجد حلاً «جيداً جداً» قريباً من الأمثل في وقت قصير.</td></tr>
+          <tr><td><strong>الدقة</strong></td><td>تجد الحل الأفضل رياضياً بنسبة $100\\%$.</td><td>تجد حلاً «جيداً جداً» قريباً من الأمثل في وقت قصير.</td></tr>
           <tr><td><strong>التعقيد والسرعة</strong></td><td>مسألة <strong><code>NP-complete</code></strong> (تحتاج معرفة كاملة مسبقة ووقتاً أسياً غير عملي).</td><td>سريعة وعملية وتستخدم استدلالات (<span class="en">Heuristics</span>) وبحثاً مقيداً مثل <strong><code>DFS / BFS</code></strong>.</td></tr>
         </tbody>
       </table></div>
