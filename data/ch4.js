@@ -23,13 +23,6 @@ export const CH4 = {
           tocTitle: 'إدارة الموارد وصياغة المسألة',
           slides: 'Lec 6 · Slides 4–6 (+ Images S6)',
           html: `
-            <div class="note-box" style="margin-top:0;display:flex;flex-direction:column;gap:0.55rem;">
-              <div style="font-weight:700;color:#7dd3fc;">🎧 استمع للشرح الصوتي المبسط للدرس الأول (Ch.4 · Lesson 4-1 — باللهجة المصرية):</div>
-              <audio controls preload="metadata" style="width:100%;height:38px;border-radius:8px;">
-                <source src="./audio/ch4-1-explanation.mp3?v=2" type="audio/mpeg"/>
-                متصفحك لا يدعم تشغيل الصوت.
-              </audio>
-            </div>
             <p><strong>المورد (<span class="en">Resource</span>):</strong> قد يكون كياناً <strong>منطقياً (<span class="en">Logical Entity</span>)</strong> مثل ملف مشترك، أو كياناً <strong>فيزيائياً (<span class="en">Physical Entity</span>)</strong> مثل معالج CPU (يُسمى <code>Node</code>).</p>
             <p><strong>جدولة المهام (<span class="en">Distributed Task Scheduling</span>):</strong> هي عملية تقرير <strong>أين</strong> تُنفذ العملية في النظام الموزع (بسلطة مركزية واحدة أو موزعة بين المعالجات) لتحسين 4 عوامل: <code>Resource Usage</code>، <code>Response Time</code>، <code>Network Congestion</code>، و <code>Scheduling Overhead</code>.</p>
             <div class="note-box">
