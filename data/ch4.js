@@ -26,7 +26,7 @@ export const CH4 = {
             <div class="note-box" style="margin-top:0;display:flex;flex-direction:column;gap:0.55rem;">
               <div style="font-weight:700;color:#7dd3fc;">🎧 استمع للشرح الصوتي المبسط للدرس الأول (Ch.4 · Lesson 4-1 — باللهجة المصرية):</div>
               <audio controls preload="metadata" style="width:100%;height:38px;border-radius:8px;">
-                <source src="./audio/ch4-1-explanation.mp3" type="audio/mpeg"/>
+                <source src="./audio/ch4-1-explanation.mp3?v=2" type="audio/mpeg"/>
                 متصفحك لا يدعم تشغيل الصوت.
               </audio>
             </div>
