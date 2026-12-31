@@ -114,17 +114,13 @@ function updateGlobalProgress() {
   if (el) el.textContent = `${count} / ${ALL_LESSONS.length} ✓`;
 }
 
-function getLessonQuestions(lessonId, filter = 'all') {
-  const off = ALL_OFFICIAL.filter(q => q.lessonId === lessonId);
-  const b50 = ALL_BANK.filter(q => q.lessonId === lessonId);
-  if (filter === 'official') return off;
-  if (filter === 'bank50') return b50;
-  return [...off, ...b50];
+function getLessonQuestions(lessonId) {
+  return ALL_OFFICIAL.filter(q => q.lessonId === lessonId);
 }
 
 function getCarouselState(lessonId) {
   if (!carouselState.has(lessonId)) {
-    carouselState.set(lessonId, { filter: 'all', index: 0, showAns: false });
+    carouselState.set(lessonId, { index: 0, showAns: false });
   }
   return carouselState.get(lessonId);
 }
@@ -305,8 +301,8 @@ function renderSidebar(ch, lesson) {
     <div class="toc-box">
       <div class="toc-label">محتويات هذا الدرس (${lesson.sections.length} أقسام):</div>
       ${tocHtml}
-      <a class="toc-link" href="javascript:void(0)" data-scroll-sec="lesson-quiz-carousel" style="color:#93c5fd;font-weight:700;margin-top:0.2rem;">
-        📝 أسئلة الدرس المقالية (${totalLessonQs})
+      <a class="toc-link" href="javascript:void(0)" data-scroll-sec="lesson-quiz-carousel" style="color:#6ee7b7;font-weight:700;margin-top:0.2rem;">
+        📝 أسئلة الامتحانات للدرس (${totalLessonQs})
       </a>
     </div>
   `;
@@ -334,10 +330,7 @@ function renderLessonCarousel(lessonId) {
   if (!container) return;
 
   const st = getCarouselState(lessonId);
-  const allQs = getLessonQuestions(lessonId, 'all');
-  const offCnt = getLessonQuestions(lessonId, 'official').length;
-  const b50Cnt = getLessonQuestions(lessonId, 'bank50').length;
-  const list = getLessonQuestions(lessonId, st.filter);
+  const list = getLessonQuestions(lessonId);
 
   if (st.index >= list.length) st.index = Math.max(0, list.length - 1);
   const currentQ = list[st.index] || null;
@@ -352,15 +345,11 @@ function renderLessonCarousel(lessonId) {
   container.innerHTML = `
     <div class="carousel-head">
       <div class="carousel-title">
-        <i data-lucide="help-circle" style="width:20px;height:20px;color:#60a5fa;"></i>
-        <span>الأسئلة المقالية الخاصة بهذا الدرس</span>
-        <span class="badge badge-blue">${allQs.length} سؤال</span>
+        <i data-lucide="file-check-2" style="width:20px;height:20px;color:#34d399;"></i>
+        <span>أسئلة الامتحانات الرسمية الخاصة بهذا الدرس</span>
+        <span class="badge badge-emerald">${list.length} سؤال رسمي</span>
       </div>
-      <div class="filter-pills">
-        <button class="filter-pill ${st.filter === 'all' ? 'active' : ''}" data-car-filter="all">الكل (${allQs.length})</button>
-        <button class="filter-pill ${st.filter === 'official' ? 'active' : ''}" data-car-filter="official">امتحانات رسمية (${offCnt})</button>
-        <button class="filter-pill ${st.filter === 'bank50' ? 'active' : ''}" data-car-filter="bank50">بنك الـ 50 (${b50Cnt})</button>
-      </div>
+      <span class="badge badge-blue">Final 15/06/2026 &amp; 26/12/2026</span>
     </div>
 
     ${currentQ ? `
@@ -380,19 +369,10 @@ function renderLessonCarousel(lessonId) {
       </div>
 
       ${buildEssayCardHtml(currentQ, { isOpen: st.showAns, showLessonLink: false })}
-    ` : `<div style="padding:1rem;text-align:center;color:#94a3b8;font-size:0.88rem;">لا توجد أسئلة ضمن هذا التصنيف في هذا الدرس.</div>`}
+    ` : `<div style="padding:1rem;text-align:center;color:#94a3b8;font-size:0.88rem;">لا توجد أسئلة امتحانات رسمية على هذا الدرس.</div>`}
   `;
 
   // Bind carousel controls
-  container.querySelectorAll('[data-car-filter]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      st.filter = btn.dataset.carFilter;
-      st.index = 0;
-      st.showAns = false;
-      renderLessonCarousel(lessonId);
-    });
-  });
-
   container.querySelector('#car-prev-btn')?.addEventListener('click', () => {
     if (st.index > 0) {
       st.index--;
@@ -469,7 +449,7 @@ function renderLesson(lessonId) {
           <span class="badge badge-amber">${ch.code} · ${ch.title}</span>
           <span class="badge badge-blue" dir="ltr" style="font-family:'Inter',sans-serif;">${lesson.slides}</span>
           <span class="badge badge-emerald">تغطية 100% للسلايدات</span>
-          <button id="jump-carousel-btn" class="badge badge-violet" style="cursor:pointer;">📝 ${lessonQCount} أسئلة مقالية بالأسفل ↓</button>
+          <button id="jump-carousel-btn" class="badge badge-emerald" style="cursor:pointer;">📝 ${lessonQCount} أسئلة امتحانات بالأسفل ↓</button>
         </div>
         <button id="toggle-done-btn" class="btn ${isDone ? 'btn-emerald' : ''}">
           <i data-lucide="check-circle-2" style="width:15px;height:15px;"></i>
